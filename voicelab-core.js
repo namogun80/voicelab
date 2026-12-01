@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 134;   /* = VER below */
-  /* var VER = 134; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 135;   /* = VER below */
+  /* var VER = 135; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -33,7 +33,7 @@
   function main() {
   if (!document.body) return;
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.50';
+  var VERSION = '3.2.51';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -570,7 +570,7 @@
     '#vl_root .vl-tdel{color:#ff6b6b!important}#vl_root .tbtn.vl-tdel{border-color:#ff6b6b}#vl_root .vl-tdelask{background:#1a2135;border:1.5px solid #ff5252;border-radius:12px;padding:14px 16px;line-height:1.7;font-size:15px;margin:10px 0;max-width:760px}#vl_root .vl-tdelask h4{margin:0 0 6px;font-size:18px;color:#ff9a9a}#vl_root .vl-tdelask .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#vl_root .vl-tdelask .tbtn.r{background:#ff5252;color:#fff;border-color:#ff5252}' +
     '#vl_root .vl-stgsep{color:#8a93a8;font-size:13px;margin:0 2px 0 8px;align-self:center}#vl_root .vl-stgsep:first-child{margin-left:0}#vl_root .vl-stgs button.sum{background:#1b2338}#vl_root tr.rs-gh td{background:#0f1524;color:#c9d1e0;font-size:13px;padding:7px 8px;text-align:left!important;border-top:2px solid #2b3550}#vl_root tr.rs-gh small{color:#8a93a8;margin-left:6px}#vl_root .rs-mb{display:inline-block;border-radius:6px;padding:1px 9px;font-weight:700;font-size:14px;margin-right:8px;background:#22293d;color:#c9d1e0}#vl_root .rs-mb.mA{background:#3a2412;color:#ffb36b}#vl_root .rs-mb.mB{background:#13263f;color:#7fbfff}#vl_root .rs-mb.mC{background:#1f2a1a;color:#9fdc7f}' +
     '#vl_big .bc-rm{border:1.5px solid #7fd4ff;color:#7fd4ff;border-radius:999px;padding:1px 10px;font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:6px}#vl_big .bc-rm.lo{border-color:#ff9a4a;color:#ff9a4a}#vl_big .vl-bc.mine .bc-top{flex-wrap:wrap}#vl_big .bc-rm{order:9;flex-basis:100%;text-align:center;margin:6px 0 0;box-sizing:border-box}' +
-    '#vl_root:not(.vl-lx) #vl_passgrp,#vl_root.vl-pit #vl_passgrp,#vl_root:not(.vl-lx) #vl_passb,#vl_root.vl-pit #vl_passb{display:none!important}#vl_root .vl-psr{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px;flex-wrap:wrap}#vl_root .vl-psr>span{width:150px;color:#c9d1e0}#vl_root .vl-psr select{background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:4px 8px;font-size:15px;min-width:150px}#vl_passb{background:transparent;border:1px solid #2b3550;border-radius:8px;color:#9aa4b8;font-size:17px;padding:2px 8px;cursor:pointer;margin-right:6px}#vl_passb.on{border-color:#ff7a1a;color:#fff}' +
+    '#vl_root:not(.vl-lx) #vl_passgrp,#vl_root.vl-pit #vl_passgrp,#vl_root:not(.vl-lx) #vl_passb,#vl_root.vl-pit #vl_passb{display:none!important}#vl_root .vl-psr{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px;flex-wrap:wrap}#vl_root .vl-psr>span{width:150px;color:#c9d1e0}#vl_root .vl-psr select{background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:4px 8px;font-size:15px;min-width:150px}#vl_passb{background:transparent;border:1px solid #2b3550;border-radius:8px;color:#9aa4b8;font-size:17px;padding:2px 8px;cursor:pointer;margin-right:6px}#vl_passb.on{border-color:#ff7a1a;color:#fff}#vl_passb.lock{background:#3a2412;color:#ffb36b;font-size:14px;font-weight:700;animation:vlpl 1.4s ease-in-out infinite}@keyframes vlpl{50%{opacity:.6}}' +
     '#vl_ppk{display:none}#vl_root.vl-pit #vl_ppk{display:block;margin:4px 0 8px}#vl_root.vl-pit #vl_pchip,#vl_root.vl-pit #vl_pselbox,#vl_root.vl-pit #vl_tab_prac.vl-popen #vl_pselbox{display:none!important}#vl_ppk .pp-l{font-weight:700;font-size:15px;margin:2px 0 6px}#vl_ppk .pi-row{display:flex;gap:8px}#vl_ppq{flex:1;min-width:0;background:#141a2a;border:1px solid #2b3550;border-radius:12px;padding:12px;font-size:16px;color:#fff;font-family:inherit}#vl_ppq:focus{border-color:#ff7a1a;outline:none}#vl_ppadd{background:#ff7a1a;border:0;border-radius:12px;color:#fff;font-weight:800;font-size:15px;padding:0 16px;font-family:inherit}' +
     '#vl_ppsug{display:none;margin-top:8px;background:#141a2a;border:1px solid #ff7a1a;border-radius:12px;max-height:55vh;overflow:auto;padding:6px}#vl_ppsug .dp-sec,.pp-list .pi-lh{color:#ffb070;font-size:12px;font-weight:700;margin:8px 6px 2px}#vl_ppsug .dp-r,.pp-list .dp-r{display:flex;align-items:center;gap:6px;padding:10px;border-radius:10px;font-size:15px;color:#e8ecf4;cursor:pointer}#vl_ppsug .dp-r em,.pp-list .dp-r em{margin-left:auto;font-style:normal;color:#9aa4b8;font-size:13px}#vl_ppsug .dp-r.on{background:#2a1a0e}#vl_ppsug .dp-r.me,.pp-list .dp-r.me{color:#ff9a4a}#vl_ppsug .dp-r.no{color:#9aa4b8;cursor:default}.pp-list{background:#141a2a;border:1px solid #2b3550;border-radius:12px;padding:6px}.pp-list .dp-r{border-bottom:1px solid #1d2540}' +
     '#vl_ppchip .pc{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1.5px solid #ff7a1a;border-radius:999px;padding:6px 8px 6px 14px;font-weight:800;font-size:16px}#vl_ppchip .pc small{color:#9aa4b8;font-weight:400}#vl_ppchip button{background:transparent;border:0;color:#9aa4b8;font-size:16px;padding:0 6px;cursor:pointer}' +
@@ -1150,9 +1150,11 @@
     r.onchange = function () { audioOn(); playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); };
     bind('vl_pson', 'passOn', function () { passSum(); if (cfg.passOn) audioOn(); });
     root.querySelector('#vl_passgrp').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pst]'); if (!b) return; var i = +$('vl_' + b.getAttribute('data-pst')).value; if (i >= 0) { audioOn(); playTone(i, true); } });
-    $('vl_passb').onclick = function () { cfg.passOn = !cfg.passOn; save(); $('vl_pson').checked = !!cfg.passOn; passSum(); if (cfg.passOn) { audioOn(); playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); } };
+    $('vl_passb').onclick = function () { if (cfg.passOn && (!actx || actx.state !== 'running')) { passUnlock(); setTimeout(function () { playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); }, 80); return; } cfg.passOn = !cfg.passOn; save(); $('vl_pson').checked = !!cfg.passOn; passSum(); if (cfg.passOn) { audioOn(); playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); } };
     /* browsers start audio only after a touch / click */
-    document.addEventListener('pointerdown', function () { if (cfg.passOn && root.classList.contains('vl-lx')) try { audioOn(); if (actx && actx.state === 'suspended') actx.resume(); } catch (e) {} }, true);
+    /* iPad / iPhone Safari wake audio only on touchend / click (not touchstart / pointerdown), and only by really playing something then */
+    setInterval(function () { if (cfg.passOn && root.classList.contains('vl-lx')) passSum(); }, 2000);   /* iPad puts audio to sleep when the screen / app goes away: show the hint again */
+    ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (cfg.passOn && root.classList.contains('vl-lx')) passUnlock(); }, true); });
     passSum(); try { rpjSync(); } catch (e) {}
   })();
   (function () {
@@ -6649,8 +6651,20 @@
     var sc = SC(), d = sc ? list(sc.driverData).filter(function (x) { return keyOf(x) === k; })[0] : null, x = remTxt(d, k);
     return '<span class="bc-rm' + (x.lo ? ' lo' : '') + '" data-rm="' + esc(k) + '"' + (x.t ? '' : ' style="display:none"') + '>' + esc(x.t) + '</span>';
   }
+  function passUnlock() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';   /* iPadOS 17+: play even when the iPad is set to silent */
+    } catch (e) {}
+    try {
+      audioOn(); if (!actx) return;
+      if (actx.state !== 'running') actx.resume();
+      var b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination); s.start(0);   /* a silent sample inside the touch = audio unlocked */
+    } catch (e) {}
+    setTimeout(passSum, 150);
+  }
   function passSum() {
-    var b = $('vl_passb'); if (b) { b.textContent = cfg.passOn ? '🔔' : '🔕'; b.classList.toggle('on', !!cfg.passOn); b.title = '통과 알림음 ' + (cfg.passOn ? '켜짐' : '꺼짐') + ' · 누르면 ' + (cfg.passOn ? '끄기' : '켜기'); }
+    var lock = cfg.passOn && (!actx || actx.state !== 'running');
+    var b = $('vl_passb'); if (b) { b.textContent = cfg.passOn ? (lock ? '🔔 소리 켜기 · 화면 누르기' : '🔔') : '🔕'; b.classList.toggle('on', !!cfg.passOn); b.classList.toggle('lock', !!lock); b.title = '통과 알림음 ' + (cfg.passOn ? '켜짐' : '꺼짐') + (lock ? ' · 브라우저가 소리를 막는 중 — 화면을 한 번 누르면 켜져요' : '') + ' · 누르면 ' + (cfg.passOn ? '끄기' : '켜기'); }
     var g = $('vl_gs_pass'); if (g) g.textContent = cfg.passOn ? '켬 · 1위 ' + TONE_NAMES[+cfg.passLead >= 0 ? +cfg.passLead : 5] + (+cfg.passOther >= 0 ? ' · 나머지 ' + TONE_NAMES[+cfg.passOther] : ' · 나머지 없음') : '끔';
   }
   /* one sound per 0.15 s burst: leader > picked driver > the rest */
@@ -6659,7 +6673,7 @@
     if (!(tone >= 0)) return;
     if (passQ) { if (pri > passQ.pri) { passQ.pri = pri; passQ.tone = tone; } return; }
     passQ = { pri: pri, tone: tone };
-    setTimeout(function () { var q = passQ; passQ = null; try { playTone(q.tone, true); } catch (e) {} }, 150);
+    setTimeout(function () { var q = passQ; passQ = null; try { if (actx && actx.state !== 'running') { actx.resume(); passSum(); } playTone(q.tone, true); } catch (e) {} }, 150);
   }
   function remWord(T) { return T >= 60 ? (T % 60 ? Math.floor(T / 60) + '분 ' + (T % 60) + '초' : T / 60 + '분') : T + '초'; }
   function fixD(x) { return x.toFixed(Math.max(1, Math.min(2, +cfg.dec || 1))); }
