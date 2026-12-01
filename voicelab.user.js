@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.51
+// @version      3.2.52
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 135;   /* = VER below */
-  /* var VER = 135; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 136;   /* = VER below */
+  /* var VER = 136; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -53,8 +53,9 @@ window.__vlAuto = true;
   main();
   function main() {
   if (!document.body) return;
+  var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.51';
+  var VERSION = '3.2.52';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -758,7 +759,7 @@ window.__vlAuto = true;
     '<div id="vl_pitin"><div class="pi-cls" id="vl_picls"></div><div class="pi-row"><input id="vl_piq" type="search" autocomplete="off" placeholder="선수 한 명 · 이름 또는 초성 (예: ㄴㅎ)"><button id="vl_piadd">등록</button></div><div id="vl_pisug"></div><div id="vl_pichip"></div><div id="vl_pifuel"></div><div id="vl_pitire"></div><div id="vl_piempty"></div></div>' +
     '<div id="vl_tms"></div><div id="vl_ovt"></div><div id="vl_mstrip"></div><div id="vl_lxR"><div id="vl_big"></div><div id="vl_lxl"></div></div><div id="vl_lxL"><div class="tw"><table><thead id="vl_rbh"></thead><tbody id="vl_rbb"></tbody></table></div><div id="vl_lxg"></div>' +
     '<div id="vl_qual"></div><div id="vl_lxm"></div>' +
-    '<div class="lgd"><span id="vl_lgfin" style="display:none">🏁 완주 (남은 시간 0 뒤 통과)</span><span><i style="background:#2b250f;outline:1px solid #ffd54a"></i>안내 중인 선수</span><span><i style="background:#17351f"></i>방금 통과</span><span><b class="pb">하늘색</b> 개인 베스트</span><span><b class="rf">보라</b> 레이스 최고</span><span><b style="color:#ffb74d">+1L</b> Behind 랩 차이</span><span id="vl_lgcl"><i id="vl_lgclc" class="vl-cbk">↑</i>접전 (뒤 선수 → 앞 선수, 설정한 초 이내)</span><span id="vl_lgpc"></span><span id="vl_lgbd">Behind <b class="pu">줄어듦</b>/<b class="pd">늘어남</b> (변한 초)</span></div>' +
+    '<div class="lgd"><span id="vl_lgfin" style="display:none">🏁 (진행 중 칸) 완주 · 남은 시간 0 뒤 통과</span><span><i style="background:#2b250f;outline:1px solid #ffd54a"></i>안내 중인 선수</span><span><i style="background:#17351f"></i>방금 통과</span><span><b class="pb">하늘색</b> 개인 베스트</span><span><b class="rf">보라</b> 레이스 최고</span><span><b style="color:#ffb74d">+1L</b> Behind 랩 차이</span><span id="vl_lgcl"><i id="vl_lgclc" class="vl-cbk">↑</i>접전 (뒤 선수 → 앞 선수, 설정한 초 이내)</span><span id="vl_lgpc"></span><span id="vl_lgbd">Behind <b class="pu">줄어듦</b>/<b class="pd">늘어남</b> (변한 초)</span></div>' +
     '<div id="vl_team"></div>' +
     '<div id="vl_gbar"><span>그래프</span><button class="gch" data-g="pos">순위</button><button class="gch" data-g="lap">랩타임</button><button class="gch" data-g="avg">평균 랩</button><button class="gch" data-g="list">랩타임 표</button>' +
     '<span id="vl_ghint" style="margin-left:4px"></span></div>' +
@@ -823,7 +824,7 @@ window.__vlAuto = true;
     '<div class="lim" style="flex-wrap:wrap">평소 <input type="color" id="vl_lvok" class="vlcol"> · 베스트 <input type="number" id="vl_lvs" min="0" max="30" step="0.1" style="width:60px;background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 6px;font-size:15px">초 전부터 <input type="color" id="vl_lvnr" class="vlcol"> · 베스트를 넘으면 <input type="color" id="vl_lvov" class="vlcol"></div>' +
     '<details class="inf"><summary>ⓘ 설명</summary><div>그 선수의 베스트 랩(F:) 기준 · 페이지를 연 뒤 첫 통과 전에는 “-” · 레이스가 끝나면 멈춤 · 끄면 LAPS는 숫자만</div></details></div>' +
     '<div class="sub"><span>🏁 레이스 종료</span></div>' +
-    '<div class="gap"><label><input type="checkbox" id="vl_fin">남은 시간이 끝난 뒤 라인을 통과한 선수 이름 앞에 🏁 표시</label>' +
+    '<div class="gap"><label><input type="checkbox" id="vl_fin">남은 시간이 끝난 뒤 라인을 통과한 선수의 「진행 중」 칸에 🏁 표시</label>' +
     '<div class="lim"><label><input type="checkbox" id="vl_finsay">안내 선수가 끝나면 음성 알림</label></div>' +
     '<div class="lim">알림 문구 <input type="text" id="vl_finw" style="width:140px;background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 6px;font-size:15px"> <label><input type="checkbox" id="vl_finpos">최종 순위도 함께 <small style="color:#999">(“레이스 종료, 3등”)</small></label></div>' +
     '<details class="inf"><summary>ⓘ 설명</summary><div>남은 시간이 0 아래(마이너스)로 내려간 뒤 처음 라인을 통과하면 그 선수는 끝 · 마지막 랩 안내 뒤에 이어서 말하고 그 뒤 랩은 안내하지 않음 · 끝난 선수끼리는 접전 화살표 없음 · Open Practice에서는 표시·알림 없음</div></details></div>' +
@@ -881,6 +882,7 @@ window.__vlAuto = true;
     '<div class="vl-psr"><span>🏎 고른 선수 통과</span><select id="vl_psm"></select><button class="pb2" data-pst="psm">▶ 듣기</button></div>' +
     '<div class="vl-psr"><span>언제</span><select id="vl_psw"><option value="all">대회 · 연습 모두</option><option value="race">대회만</option></select></div>' +
     '<div class="vl-psr"><span>소리 크기</span><input type="range" id="vl_psv" min="20" max="100" step="5" style="flex:1;max-width:260px;accent-color:#ff7a1a"><b id="vl_psvv"></b></div>' +
+    '<div id="vl_psdiag" style="font-size:15px;color:#d8deea;margin:4px 0 6px"></div>' +
     '<details class="inf"><summary>ⓘ 설명</summary><div>1위 = 레이스 보드 1위(연습은 베스트 랩 1위). 고른 선수가 1위면 1위 소리. 여러 명이 거의 같이(0.15초 안) 지나가면 소리 하나 — 1위 · 고른 선수가 끼면 그 소리. 브라우저는 화면을 한 번 누른 뒤부터 소리가 나요(PC 앱은 바로).</div></details>' +
     '</div></div>' +
     '<div class="sec grp" data-g="board"><div class="gh"><span class="ar"></span><span class="sech">🏁 레이스 보드 화면</span><span class="gs" id="vl_gs_board"></span></div><div class="gb">' +
@@ -1171,7 +1173,7 @@ window.__vlAuto = true;
     r.onchange = function () { audioOn(); playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); };
     bind('vl_pson', 'passOn', function () { passSum(); if (cfg.passOn) audioOn(); });
     root.querySelector('#vl_passgrp').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pst]'); if (!b) return; var i = +$('vl_' + b.getAttribute('data-pst')).value; if (i >= 0) { audioOn(); playTone(i, true); } });
-    $('vl_passb').onclick = function () { if (cfg.passOn && (!actx || actx.state !== 'running')) { passUnlock(); setTimeout(function () { playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); }, 80); return; } cfg.passOn = !cfg.passOn; save(); $('vl_pson').checked = !!cfg.passOn; passSum(); if (cfg.passOn) { audioOn(); playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); } };
+    $('vl_passb').onclick = function () { if (cfg.passOn && (medOn() ? !tMed.ok : (!actx || actx.state !== 'running'))) { passUnlock(); setTimeout(function () { playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); }, 80); return; } cfg.passOn = !cfg.passOn; save(); $('vl_pson').checked = !!cfg.passOn; passSum(); if (cfg.passOn) { audioOn(); playTone(+cfg.passLead >= 0 ? +cfg.passLead : 5, true); } };
     /* browsers start audio only after a touch / click */
     /* iPad / iPhone Safari wake audio only on touchend / click (not touchstart / pointerdown), and only by really playing something then */
     setInterval(function () { if (cfg.passOn && root.classList.contains('vl-lx')) passSum(); }, 2000);   /* iPad puts audio to sleep when the screen / app goes away: show the hint again */
@@ -1899,8 +1901,39 @@ window.__vlAuto = true;
     return Math.round(e * 1000) + 20;
   }
   /* plays tone #i and returns its length in ms (speech waits for it) */
+  /* iPad (LAP X): Web Audio can stay silent there, so the tone is rendered once into a small WAV and played as media (media volume) */
+  function medOn() { return IOS && root.classList.contains('vl-lx') && !root.classList.contains('vl-pit'); }
+  function wavURL(buf) {
+    var d = buf.getChannelData(0), n = d.length, sr = buf.sampleRate, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer);
+    var ws = function (o, t) { for (var k = 0; k < t.length; k++) b[o + k] = t.charCodeAt(k); };
+    ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 2, true);
+    for (var k = 0; k < n; k++) { var x = Math.max(-1, Math.min(1, d[k])); v.setInt16(44 + k * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+    var str = ''; for (var j = 0; j < b.length; j += 8192) str += String.fromCharCode.apply(null, b.subarray(j, j + 8192));
+    return 'data:audio/wav;base64,' + btoa(str);
+  }
+  function medURL(i, cb) {
+    var vol = Math.round(toneVol() * 100), key = i + '|' + vol; if (tMed.url[key]) return cb(tMed.url[key]);
+    var OAC = W.OfflineAudioContext || W.webkitOfflineAudioContext || window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) { tMed.err = 'OfflineAudioContext 없음'; return; }
+    var tn = TONES[Math.max(0, Math.min(TONES.length - 1, +i || 0))], len = 1.2, sr = 22050;
+    try {
+      var c = new OAC(1, Math.ceil(sr * len), sr), lpf = c.createBiquadFilter(), vg = c.createGain();
+      lpf.type = 'lowpass'; lpf.frequency.value = 3000; lpf.Q.value = 0.5; vg.gain.value = vol / 100 * 1.6; lpf.connect(vg); vg.connect(c.destination);
+      var end = toneGraph(c, lpf, tn, 0.01), done = function (buf) { try { var u = wavURL(buf); tMed.url[key] = u; cb(u); } catch (e) { tMed.err = 'WAV ' + e; } };
+      var pr = c.startRendering(); if (pr && pr.then) pr.then(done, function (e) { tMed.err = '렌더 ' + e; }); else c.oncomplete = function (ev) { done(ev.renderedBuffer); };
+    } catch (e) { tMed.err = '렌더 ' + e; }
+  }
+  function medEl() { if (!tMed.el) { tMed.el = new Audio(); tMed.el.preload = 'auto'; tMed.el.setAttribute('playsinline', ''); } return tMed.el; }
+  var SILENT = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQIAAAAAAA==';
+  function medUnlock() { try { ['passLead', 'passMe', 'passOther'].forEach(function (k) { if (+cfg[k] >= 0) medURL(+cfg[k], function () {}); }); var el = medEl(); if (tMed.ok) return; el.src = SILENT; var pr = el.play(); if (pr && pr.then) pr.then(function () { tMed.ok = 1; }, function (e) { tMed.err = '잠김 ' + (e && e.name || e); }); } catch (e) {} }
+  function medPlay(i) {
+    medURL(i, function (u) {
+      try { var el = medEl(); el.src = u; el.currentTime = 0; var pr = el.play(); tMed.last = Date.now(); if (pr && pr.then) pr.then(function () { tMed.err = ''; tMed.ok = 1; passSum(); }, function (e) { tMed.err = (e && e.name === 'NotAllowedError' ? '화면을 한 번 눌러야 해요' : String(e && e.name || e)); tMed.ok = 0; passSum(); }); } catch (e) { tMed.err = String(e); }
+    });
+    return 600;
+  }
   function playTone(i, force) {
     if (!voiceOK() && !force) return;
+    if (force && medOn()) return medPlay(i);
     var tn = TONES[Math.max(0, Math.min(TONES.length - 1, +i || 0))];
     audioOn(); if (!actx) return 0;
     var end = 0;
@@ -1911,12 +1944,17 @@ window.__vlAuto = true;
         toneOut = { lp: lpf, vol: vg }; toneCtxOf = actx;
       }
       toneOut.vol.gain.value = toneVol();
-      var c = actx, t0 = c.currentTime + 0.02;
+      end = toneGraph(actx, toneOut.lp, tn, actx.currentTime + 0.02);
+    } catch (e) {}
+    return Math.round(end * 1000) + 20;
+  }
+  function toneGraph(c, out, tn, t0) {
+    var end = 0;
       (tn.p || []).forEach(function (p) {
         var s0 = t0 + (p.t || 0), o = c.createOscillator(), g = c.createGain();
         o.type = p.w; o.frequency.setValueAtTime(p.f, s0); if (p.f2) o.frequency.exponentialRampToValueAtTime(p.f2, s0 + p.gl);
         g.gain.setValueAtTime(0.0001, s0); g.gain.linearRampToValueAtTime(p.g, s0 + p.a); g.gain.exponentialRampToValueAtTime(0.0001, s0 + p.a + p.r);
-        o.connect(g); g.connect(toneOut.lp); o.start(s0); o.stop(s0 + p.a + p.r + 0.05);
+        o.connect(g); g.connect(out); o.start(s0); o.stop(s0 + p.a + p.r + 0.05);
         end = Math.max(end, (p.t || 0) + p.a + p.r);
       });
       (tn.nz || []).forEach(function (z) {
@@ -1925,11 +1963,10 @@ window.__vlAuto = true;
         var src = c.createBufferSource(); src.buffer = buf;
         var f = c.createBiquadFilter(); f.type = z.bp ? 'bandpass' : 'lowpass'; f.frequency.value = z.bp || z.lp; f.Q.value = z.q || 0.7;
         var g = c.createGain(); g.gain.setValueAtTime(0.0001, s0); g.gain.linearRampToValueAtTime(z.g, s0 + z.a); g.gain.exponentialRampToValueAtTime(0.0001, s0 + z.a + z.r);
-        src.connect(f); f.connect(g); g.connect(toneOut.lp); src.start(s0);
+        src.connect(f); f.connect(g); g.connect(out); src.start(s0);
         end = Math.max(end, (z.t || 0) + z.a + z.r);
       });
-    } catch (e) {}
-    return Math.round(end * 1000) + 20;
+    return end;
   }
   /* silent utterance used as lead-in / tail so the engine and speaker are ready before the words and don't stop on the last one */
   var PAD = ['', '음', '음 음', '음 음 음 음'];
@@ -2675,7 +2712,7 @@ window.__vlAuto = true;
     };
     var rival = function (r, cls, lab, gap, st, ahead) {
       var cl = / cl\b/.test(' ' + cls);
-      return '<div class="vl-bc rv ' + cls + '" style="--cc:' + closeCol + '"><div class="rv-h"><span>' + lab + '</span><span class="rv-p">P' + esc(r.p || '-') + '</span>' + cnH(r.car) + '<span class="rv-n">' + (r.fin ? '🏁 ' : '') + nmH(r.nm) + '</span></div>' +
+      return '<div class="vl-bc rv ' + cls + '" style="--cc:' + closeCol + '"><div class="rv-h"><span>' + lab + '</span><span class="rv-p">P' + esc(r.p || '-') + '</span>' + cnH(r.car) + '<span class="rv-n">' + nmH(r.nm) + '</span></div>' +
         '<div class="rv-m"><span class="rv-t" style="color:' + col(r) + '">' + esc(r.last) + '</span><span class="rv-g">' + esc(gap) + '</span>' + (cl ? gcMsg(st, ahead) : '') + '</div></div>';
     };
     var gapLab = function (g, w) { g = String(g || ''); return /L$/.test(g) ? g + ' ' + w : g + '초 ' + w; };
@@ -2693,7 +2730,7 @@ window.__vlAuto = true;
         (nbOn && ahead ? rival(ahead, 'ah' + (r.closeTo ? ' cl' : ''), '▲ 앞차', gapLab(r.bhd, '앞'), bhdSt[r.key], true) :
           nbOn && r.p == 1 ? '<div class="vl-bc rv ah lead"><div class="rv-h"><span>▲ 선두</span><span class="rv-n" style="color:#bbb">앞차 없음</span></div></div>' : '') +
         '<div class="vl-bc mine">' +
-        '<div class="bc-top"><span class="bc-p"><small>P</small>' + esc(r.p || '-') + '</span>' + (nbOn ? cnH(r.car) : '') + '<span class="bc-nm">' + (r.held ? '<span class="bc-held">지난 런 · 다시 찍히면 새로</span>' : '') + (r.tc ? '<i class="tmd" style="background:' + esc(r.tc) + ';width:.6em;height:.6em"></i>' : '') + (r.fin ? '🏁 ' : '') + nmH(r.nm) + '</span>' + (q && q.rank === 1 ? '<span class="bc-tq">TQ 예상</span>' : '') + (nbOn ? remChip(r.key) : '') + '<span class="bc-l">' + (+r.l || 0) + '랩</span></div>' + qTxt +
+        '<div class="bc-top"><span class="bc-p"><small>P</small>' + esc(r.p || '-') + '</span>' + (nbOn ? cnH(r.car) : '') + '<span class="bc-nm">' + (r.held ? '<span class="bc-held">지난 런 · 다시 찍히면 새로</span>' : '') + (r.tc ? '<i class="tmd" style="background:' + esc(r.tc) + ';width:.6em;height:.6em"></i>' : '') + nmH(r.nm) + '</span>' + (q && q.rank === 1 ? '<span class="bc-tq">TQ 예상</span>' : '') + (nbOn ? remChip(r.key) : '') + '<span class="bc-l">' + (+r.l || 0) + '랩</span></div>' + qTxt +
         '<div class="bc-main"><div class="bc-k">LAST LAP</div><div class="bc-last" style="color:' + lc + '">' + esc(r.last) + '</div><div class="bc-d" style="color:' + lc + '">' + dTxt + '</div></div>' +
         '<div class="bc-row' + (!nbOn ? ' pr' : '') + '">' + (!nbOn ? cell(bst('베스트'), bst(esc(r.fast))) + cell('Top 3', esc(t3Fmt(r.t3))) + cell('<span style="color:#7fd4ff">' + (+cfg.projMin || 5) + '분 예상</span>', '<span style="color:#7fd4ff">' + esc(pjCard(r)) + '</span>') : (function () { var v = liveOf(r.key); return cell('진행 중', v.t, 'lt', ' data-lt="' + esc(r.key) + '"' + (v.c ? ' style="color:' + v.c + '"' : '')); })() +
           cell(bst('베스트'), bst(esc(r.fast))) +
@@ -3127,7 +3164,7 @@ window.__vlAuto = true;
         if (c.k === 'avg') return '<td class="c-avg ' + r.avgCls + '"' + cs + '>' + esc(r.avg) + '</td>';
         var dtx = r.bhdD === r.bhdD ? '<small class="' + r.bhdCls + '">(' + (r.bhdD > 0 ? '+' : '−') + Math.abs(r.bhdD).toFixed(3) + ')</small>' : '';
         if (c.k === 'bhd' && r.closeTo) return '<td class="c-bhd"' + cs + '><b style="color:' + closeCol + '">' + esc(r.bhd) + '</b>' + dtx + '</td>';
-        if (c.k === 'nm') return '<td class="c-nm" title="' + (voiceOK() ? '눌러서 음성 안내 켜기/끄기' : '누르면 이 선수로 · 다시 누르면 해제') + '"' + cs + '>' + (r.tc ? '<i class="tmd tmdb" style="background:' + esc(r.tc) + '" title="팀 — 눌러서 바꾸기"></i>' : '') + (r.bmp ? '<span class="vl-bmp" title="위 메인으로 범프 업">⬆</span>' : '') + (r.fin ? '<span class="vl-fin" title="완주 — 남은 시간이 끝난 뒤 라인 통과 (' + r.fin + '등)">🏁</span>' : '') + (r.mine ? '<span class="vo">' + MK() + '</span>' : '') + nmH(r.nm) + (r.car && prc ? '<small>#' + esc(r.car) + '</small>' : '') + '</td>';
+        if (c.k === 'nm') return '<td class="c-nm" title="' + (voiceOK() ? '눌러서 음성 안내 켜기/끄기' : '누르면 이 선수로 · 다시 누르면 해제') + '"' + cs + '>' + (r.tc ? '<i class="tmd tmdb" style="background:' + esc(r.tc) + '" title="팀 — 눌러서 바꾸기"></i>' : '') + (r.bmp ? '<span class="vl-bmp" title="위 메인으로 범프 업">⬆</span>' : '') + (r.mine ? '<span class="vo">' + MK() + '</span>' : '') + nmH(r.nm) + (r.car && prc ? '<small>#' + esc(r.car) + '</small>' : '') + '</td>';
         if (c.k === 'last' && r.lastBC) return '<td class="c-last"' + cs + '><b style="color:' + r.lastBC + '">' + esc(r.last) + '</b><small style="color:' + r.lastBC + '">(' + (r.lastBD < 0.0005 ? '베스트' : '+' + r.lastBD.toFixed(3)) + ')</small>' +
           (r.lastD === r.lastD ? '<small class="' + (r.lastD < 0 ? 'pu' : (r.lastD > 0 ? 'pd' : '')) + '">(평균 ' + (r.lastD > 0 ? '+' : (r.lastD < 0 ? '−' : '±')) + Math.abs(r.lastD).toFixed(3) + ')</small>' : '') + '</td>';
         if (c.k === 'last') return '<td class="c-last ' + r.lastCls + '"' + cs + '>' + esc(r.last) + (r.lastD === r.lastD ? '<small class="' + (r.lastD < 0 ? 'pu' : (r.lastD > 0 ? 'pd' : '')) + '">(' + (r.lastD > 0 ? '+' : (r.lastD < 0 ? '−' : '±')) + Math.abs(r.lastD).toFixed(3) + ')</small>' : '') + '</td>';
@@ -3952,7 +3989,7 @@ window.__vlAuto = true;
   }
   /* running time of the lap in progress: green, orange within liveSec of the driver's best, red past the best; stops when the race is over */
   function liveOf(k) {
-    if (rs && rs.fin && rs.fin[k]) return { t: '🏁', c: '' };
+    if (rs && rs.fin && rs.fin[k]) return { t: cfg.finOn !== false ? '🏁' : '', c: '' };
     var t0 = lastCross[k], sc = SC(), d = null; if (!t0 || !sc) return { t: '', c: '' };
     list(sc.driverData).some(function (x) { if (keyOf(x) === k) { d = x; return true; } return false; }); if (!d || !(+d.laps > 0)) return { t: '', c: '' };   /* 0 laps: a crossing from an earlier race doesn't count */
     var t = (Date.now() - t0) / 1000, best = siteFast(d), ns = +cfg.liveSec; if (!(ns >= 0)) ns = 2;
@@ -3970,7 +4007,7 @@ window.__vlAuto = true;
     var now = Date.now(), ns = +cfg.liveSec; if (!(ns >= 0)) ns = 2;
     els.forEach(function (el) {
       var k = el.getAttribute('data-lt'), t0 = lastCross[k], d = byKey[k];
-      if (!t0 || !d || !(+d.laps > 0) || (rs && rs.fin[k])) { el.textContent = rs && rs.fin[k] ? '🏁' : ''; el.style.color = ''; return; }   /* finished: the clock stops; not known yet: blank */
+      if (!t0 || !d || !(+d.laps > 0) || (rs && rs.fin[k])) { el.textContent = rs && rs.fin[k] && cfg.finOn !== false ? '🏁' : ''; el.style.color = ''; return; }   /* finished: the clock stops; not known yet: blank */
       var t = (now - t0) / 1000, best = siteFast(d);
       el.textContent = fmtRun(t);
       el.style.color = best > 0 && t > best ? (cfg.liveOver || '#ff5252') : best > 0 && t >= best - ns ? (cfg.liveNear || '#ffa94d') : (cfg.liveOk || '#3ddc84');
@@ -6676,6 +6713,7 @@ window.__vlAuto = true;
     try {
       if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';   /* iPadOS 17+: play even when the iPad is set to silent */
     } catch (e) {}
+    if (medOn()) medUnlock();
     try {
       audioOn(); if (!actx) return;
       if (actx.state !== 'running') actx.resume();
@@ -6684,8 +6722,9 @@ window.__vlAuto = true;
     setTimeout(passSum, 150);
   }
   function passSum() {
-    var lock = cfg.passOn && (!actx || actx.state !== 'running');
+    var lock = cfg.passOn && (medOn() ? !tMed.ok : (!actx || actx.state !== 'running'));
     var b = $('vl_passb'); if (b) { b.textContent = cfg.passOn ? (lock ? '🔔 소리 켜기 · 화면 누르기' : '🔔') : '🔕'; b.classList.toggle('on', !!cfg.passOn); b.classList.toggle('lock', !!lock); b.title = '통과 알림음 ' + (cfg.passOn ? '켜짐' : '꺼짐') + (lock ? ' · 브라우저가 소리를 막는 중 — 화면을 한 번 누르면 켜져요' : '') + ' · 누르면 ' + (cfg.passOn ? '끄기' : '켜기'); }
+    var dg = $('vl_psdiag'); if (dg) dg.textContent = '소리 방식: ' + (medOn() ? '미디어(오디오 파일) · ' + (tMed.ok ? '켜짐' : '화면을 한 번 누르면 켜짐') : 'Web Audio · ' + (actx ? actx.state : '아직 없음')) + (tMed.last ? ' · 마지막 재생 ' + new Date(tMed.last).toTimeString().slice(0, 8) : '') + (tMed.err ? ' · ⚠ ' + tMed.err : '');
     var g = $('vl_gs_pass'); if (g) g.textContent = cfg.passOn ? '켬 · 1위 ' + TONE_NAMES[+cfg.passLead >= 0 ? +cfg.passLead : 5] + (+cfg.passOther >= 0 ? ' · 나머지 ' + TONE_NAMES[+cfg.passOther] : ' · 나머지 없음') : '끔';
   }
   /* one sound per 0.15 s burst: leader > picked driver > the rest */
