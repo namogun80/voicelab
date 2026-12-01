@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.48
+// @version      3.2.49
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 132;   /* = VER below */
-  /* var VER = 132; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 133;   /* = VER below */
+  /* var VER = 133; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -54,7 +54,7 @@ window.__vlAuto = true;
   function main() {
   if (!document.body) return;
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.48';
+  var VERSION = '3.2.49';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -596,6 +596,11 @@ window.__vlAuto = true;
     '#vl_ppsug{display:none;margin-top:8px;background:#141a2a;border:1px solid #ff7a1a;border-radius:12px;max-height:55vh;overflow:auto;padding:6px}#vl_ppsug .dp-sec,.pp-list .pi-lh{color:#ffb070;font-size:12px;font-weight:700;margin:8px 6px 2px}#vl_ppsug .dp-r,.pp-list .dp-r{display:flex;align-items:center;gap:6px;padding:10px;border-radius:10px;font-size:15px;color:#e8ecf4;cursor:pointer}#vl_ppsug .dp-r em,.pp-list .dp-r em{margin-left:auto;font-style:normal;color:#9aa4b8;font-size:13px}#vl_ppsug .dp-r.on{background:#2a1a0e}#vl_ppsug .dp-r.me,.pp-list .dp-r.me{color:#ff9a4a}#vl_ppsug .dp-r.no{color:#9aa4b8;cursor:default}.pp-list{background:#141a2a;border:1px solid #2b3550;border-radius:12px;padding:6px}.pp-list .dp-r{border-bottom:1px solid #1d2540}' +
     '#vl_ppchip .pc{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1.5px solid #ff7a1a;border-radius:999px;padding:6px 8px 6px 14px;font-weight:800;font-size:16px}#vl_ppchip .pc small{color:#9aa4b8;font-weight:400}#vl_ppchip button{background:transparent;border:0;color:#9aa4b8;font-size:16px;padding:0 6px;cursor:pointer}' +
     '#vl_root .vl-ls .pjk{padding:1px 8px;border:1.5px solid #7fd4ff;color:#7fd4ff;background:#0f2230;border-radius:999px}#vl_root .vl-ls .pjk b{color:#7fd4ff}#vl_root .vl-ls .pjk small{color:#9fd8f5}#vl_root .vl-ls .pjk.bw{border-color:#ffd54a;background:#2a2410}#vl_root .vl-ls .pjk.bw b{color:#ffd54a}#vl_root .vl-ls .pjk.bw small{color:#e8d48a}' +
+    '#vl_root.vl-lx .vl-plx.lxa:not(.pit){grid-template-columns:170px 480px minmax(0,1fr)}#vl_root.vl-lx.vl-lxmd .vl-plx.lxa:not(.pit){grid-template-columns:445px minmax(0,1fr)}#vl_root.vl-lx.vl-lxmd .vl-plx.lxa .px-days{grid-column:1/-1;position:static;max-height:none;display:flex;gap:8px;overflow-x:auto;padding:8px 10px}#vl_root.vl-lx.vl-lxmd .vl-plx.lxa .px-days h5{display:none}#vl_root.vl-lx.vl-lxmd .vl-plx.lxa .px-day{flex:none;min-width:150px}.px-kpt{margin:0 0 10px}.px-kpt .px-kp{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:10px}.px-kpt .px-kp>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:0;padding:8px 14px}.px-kpt .px-kp>div>small{flex-basis:100%}' +
+    '.px-trf{margin:0 0 12px}.px-trh{display:flex;align-items:center;gap:10px;width:100%;background:#141a2a;border:1px solid #2b3550;border-radius:10px;color:#e8ecf4;font:700 15px/1.3 inherit;font-family:inherit;padding:8px 14px;cursor:pointer;text-align:left}.px-trh b{color:#ff9a4a}.px-trh small{color:#9aa4b8;font-weight:400;font-size:13px}.px-trf.open .px-trh{margin-bottom:10px}' +
+    '.px-sta td,.px-sta th{white-space:nowrap;padding:5px 5px !important}.px-sta .px-car2{display:block;color:#9aa4b8;font-size:12px}.px-sta .vl-tc{max-width:150px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}#vl_root.vl-lxmd .px-sta .vl-tc{max-width:112px}.px-sta tr.on td{background:#1d1a17}.px-sta tr.on td:first-child{box-shadow:inset 3px 0 #ff7a1a}' +
+    '.px-sel .px-split{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.px-gbig h6{margin:0 0 6px;font-size:13px;color:#9aa4b8;font-weight:400}.px-gbig svg{width:100%;height:auto}.px-sel h5 small{white-space:normal}' +
+    '.vl-tc{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}' +
     '#vl_root .vl-fi{display:inline-flex;align-items:center;gap:6px;background:#0b0f1a;border:1px solid #2b3550;border-radius:8px;padding:3px 8px;min-width:0}#vl_root .vl-fi i{font-style:normal;color:#b8c0d0;font-size:14px;white-space:nowrap}#vl_root .vl-fi input{background:transparent;border:0;outline:0;color:#fff;font-size:15px;font-weight:700;padding:3px 0;min-width:0}#vl_root .vl-fi:focus-within{border-color:#ff7a1a}' +
     '#vl_root .vl-trg{margin:0}#vl_root .vl-ttb td,#vl_root .vl-ttb th{padding-left:5px !important;padding-right:5px !important}#vl_root .vl-tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:14px}#vl_root .vl-race{color:#ffb070;font-size:14px;white-space:normal}#vl_root .vl-mr h5{flex-wrap:wrap}#vl_root .vl-mrt{margin:0 0 8px}#vl_root .vl-rd{display:inline-block;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800}#vl_root .vl-rd.q{background:#4fc3f722;color:#4fc3f7}#vl_root .vl-rd.mn{background:#ff7a1a22;color:#ffb070}' +
     '#vl_root .vl-mrt2 tr.mr1 td{border-top:1px solid #232b40;cursor:pointer;white-space:nowrap}#vl_root .vl-mrt2 tr.mr2 td{padding-top:0;border-bottom:0;cursor:pointer}#vl_root .vl-mrt2 tr.on td{background:rgba(255,122,26,.07)}#vl_root .vl-mrt2 tr.mr1.on td:first-child{box-shadow:inset 3px 0 #ff7a1a}#vl_root .vl-mrt2 tr.mrx td{padding:2px 0 10px;white-space:normal;text-align:left}#vl_root .vl-mrt2 td.r,#vl_root .vl-mrt2 th.r{text-align:right}' +
@@ -5858,9 +5863,14 @@ window.__vlAuto = true;
   function tCell(x, short) {
     if (x && x.nmo) return '<span class="vl-tc nmo">📝 ' + esc(tNmTxt(x.nmo) || '이름만 기록') + '</span>';
     if (!x || !x.t) return '<span class="vl-tc add">＋ 타이어</span>';
-    var t = tireById(x.t), nm = short ? '#' + (t ? t.no || 1 : '?') : tShort(t);
+    var t = tireById(x.t);
+    if (short === 'c') {   /* narrow table cell: name + number · use */
+      var cn = (t ? (t.nm || t.mk ? (t.nm || t.mk) + ' ' : '') + '#' + (t.no || 1) : '#?') + '·' + x.k;
+      return tChip(t, (x.inh ? '↓' : '') + cn, x.inh) + (x.again && !x.inh ? ' <small class="vl-tag">↩</small>' : '');
+    }
+    var nm = t ? tFull(t) : '#?';   /* maker · name · compound #no */
     var cl = x.cl ? ' · ' + x.cl + '랩' : '';
-    return x.inh ? tChip(t, '↓ #' + (t ? t.no || 1 : '?') + ' · ' + x.k + '회' + cl, true) : tChip(t, nm + ' · ' + x.k + '회' + cl) + (x.again ? ' <small class="vl-tag">↩' + (short ? '' : ' 다시') + '</small>' : '');
+    return x.inh ? tChip(t, '↓ ' + nm + ' · ' + x.k + '회' + cl, true) : tChip(t, nm + ' · ' + x.k + '회' + cl) + (x.again ? ' <small class="vl-tag">↩' + (short ? '' : ' 다시') + '</small>' : '');
   }
   /* sessions of a tire across everything loaded (all cars of the person) */
   function tSessOf(tid, rows, TL) { return rows.filter(function (r) { return TL[r[0]] && TL[r[0]].t === tid; }).sort(function (a, b) { return a[4] < b[4] ? -1 : 1; }); }
@@ -6175,7 +6185,7 @@ window.__vlAuto = true;
   function tNowLine(owner, rs, TL, pit) {
     var N = tNext(owner, rs, TL), t = tireById(N.t), pv = tireById(N.prev), act = tires().filter(function (q) { return !q.ret; });
     var nmP = N.pend && N.pend.t === '~' ? ((cfg.tireOf || {})[owner] || {})[N.pend.k] || {} : null;
-    var h = '<div class="vl-tnow" data-tow="' + esc(owner) + '" data-tlast="' + esc(N.last ? N.last[4] : '') + '"><span class="tnl">🛞 ' + (N.pend ? '다음 세션 타이어' : '지금 타이어') + '</span>' + (nmP ? '<span class="vl-tc nmo">📝 ' + esc(tNmTxt(nmP) || '이름만 기록') + '</span>' : t ? tChip(t, tShort(t) + (rs.length ? ' · ' + N.k + '회' : '')) : '<span class="mut">없음</span>') +
+    var h = '<div class="vl-tnow" data-tow="' + esc(owner) + '" data-tlast="' + esc(N.last ? N.last[4] : '') + '"><span class="tnl">🛞 ' + (N.pend ? '다음 세션 타이어' : '지금 타이어') + '</span>' + (nmP ? '<span class="vl-tc nmo">📝 ' + esc(tNmTxt(nmP) || '이름만 기록') + '</span>' : t ? tChip(t, tFull(t) + (rs.length ? ' · ' + N.k + '회' : '')) : '<span class="mut">없음</span>') +
       (N.lx || N.g || (N.w !== null && N.w !== undefined) ? prepChips({ g: N.g, gn: '', w: N.w, wt: N.wt }, pit) : '') +
       '<span class="tnb">' + (pv && !pit ? '<button class="tbtn" data-tnset="' + esc(pv.id) + '">⇄ 바로 전 ' + esc(tShort(pv)) + '</button>' : '') + '<button class="tbtn" data-tnext="1">' + (pit ? '🛞 바꾸기' : '다음 세션부터 바꾸기') + '</button>' + (pit ? '' : '<button class="tbtn" data-trec="1">💡 추천 보기</button>') + '</span></div>';
     if (tPick === 'next') h += '<div class="vl-tblk tnx" data-tow="' + esc(owner) + '" data-tlast="' + esc(N.last ? N.last[4] : '') + '"><div class="tpk">' + (t ? '<button data-tnset="' + esc(t.id) + '" class="on">' + tChip(t, '그대로 ' + tShort(t)) + '</button>' : '') + (pv ? '<button data-tnset="' + esc(pv.id) + '">' + tChip(pv, '⇄ 바로 전 ' + tShort(pv)) + '</button>' : '') +
@@ -6315,7 +6325,7 @@ window.__vlAuto = true;
       return '<svg viewBox="0 0 ' + W2 + ' ' + H + '">' + tr + '</svg>';
     };
     var keyH = '<small><span style="color:' + C.B + '">━ 베스트</span> · <span style="color:#ff7a1a">━ 평균</span> · 위로 갈수록 빠름</small>';
-    var asc = dl.slice().reverse(), half = !pit, W2 = half ? (root.classList.contains('vl-lxmd') ? 215 : 300) : (root.classList.contains('vl-lxmd') ? 520 : 760);
+    var asc = dl.slice().reverse(), half = !pit, W2 = half ? (root.classList.contains('vl-lxmd') ? 440 : 560) : (root.classList.contains('vl-lxmd') ? 520 : 760);
     var trDay = bavSvg(asc.map(function (d) { return d.slice(5).replace('-', '/'); }), asc.map(function (d) { return pstats(days[d]); }), W2, asc.indexOf(pxs.day));
     if (half) keyH = '<small><span style="color:' + C.B + '">━ 베스트</span> · <span style="color:#ff7a1a">━ 평균</span> · 위 = 빠름</small>';
     var trend = '<div class="vl-lxc"><h5>📈 날짜별 베스트 · 평균' + keyH + '</h5>' + (trDay || '<div style="color:#999;padding:10px">기록이 없어요</div>') + '</div>';
@@ -6380,12 +6390,26 @@ window.__vlAuto = true;
     else if (!lp || !lp.length) lapsH = '<div style="color:#999;padding:10px 2px">이 세션의 랩타임이 없어요</div>';
     else { var lst = lp.map(function (v, i) { return { n: i + 1, v: v }; }); lapsH = '<div class="px-g">' + lapSvg(lst, 320, 200) + lapKey('') + '</div>' + lapSum(lst, {}) + '<div class="vl-lts">' + pracLapTbl(lst) + '</div>'; }
     var right = '<div class="vl-lxc"><h5>' + (sr ? esc(sr[4].slice(11, 16)) + ' 세션' : '세션') + '<small>' + (lp ? lp.length + '랩 · ' : '') + '첫 랩 위 · <a href="/practice/?p=view_session&id=' + esc(pxs.sid) + '" target="_blank" rel="noopener" style="color:#8ab4ff">LiveRC ↗</a></small></h5>' + (sr ? tireBlock(sr, TL[sr[0]]) : '') + lapsH + '</div>';
+    if (!pit) {   /* A: the picked session big — table of the day with the few columns that pick a session */
+      sess = '<div class="vl-lxc"><h5>세션 · ' + pdate(pxs.day).slice(0, 5) + '<small>누르면 오른쪽</small></h5><div class="px-sw"><table class="vl-lt px-st px-sta"><thead><tr><th>시각</th><th>🛞</th><th class="px-n">랩</th><th>베스트</th><th>Top 3</th><th>' + pm + '분 예상</th></tr></thead><tbody>' +
+        dr.map(function (r) {
+          var f = secs(r[7]), t3 = secs(pc.t3[r[0]]), pj = projOf(r[0]), top = function (v, b) { return v > 0 && Math.abs(v - b) < 0.0005 ? ' style="color:' + C.B + ';font-weight:800"' : ''; };
+          return '<tr data-psid="' + esc(r[0]) + '" data-tow="' + esc(tOwner(r[1])) + '" class="' + (r[0] === pxs.sid ? 'on' : '') + '"><td>' + esc(r[4].slice(11, 16)) + (showCar ? '<small class="px-car2">' + esc(splitName(r[1]).c) + '</small>' : '') + '</td><td class="tz" data-ttc="' + esc(r[0]) + '">' + tCell(TL[r[0]], 'c') + '</td><td>' + (+r[5] || 0) + '</td><td' + top(f, S.best) + '>' + (f > 0 ? fmtS(f) : '-') + '</td><td' + top(t3, S.t3) + '>' + (t3 > 0 ? fmtS(t3) : pc.t3[r[0]] === undefined ? '…' : '-') + '</td><td>' + (pj ? (pj.est ? '≈' : '') + pj.n + '/' + Math.floor(pj.t / 60) + ':' + ('0' + (pj.t % 60).toFixed(1)).slice(-4) : pj === undefined ? '…' : '-') + '</td></tr>';
+        }).join('') + '</tbody></table></div></div>';
+      var srq = sr ? lapStat(sr[0]) : null, scs = sr ? pc.cons[sr[0]] : null;
+      var meta = sr ? [splitName(sr[1]).c, (+sr[5] || 0) + '랩', sr[6] ? '시간 ' + sr[6] : '', srq ? '가운데값 ' + fmtS(srq.med) : '', scs ? 'Consistency ' + scs + '%' : ''].filter(Boolean).join(' · ') : '';
+      var lapsA = lp === undefined ? '<div style="color:#999;padding:10px 2px">랩타임 불러오는 중…</div>' : !lp || !lp.length ? '<div style="color:#999;padding:10px 2px">이 세션의 랩타임이 없어요</div>' :
+        (function () { var l2 = lp.map(function (v, i) { return { n: i + 1, v: v }; }); return lapSum(l2, {}) + '<div class="px-split"><div class="px-g px-gbig"><h6>📈 랩타임 · 위 = 빠름 · 점선 = 베스트 + ' + lapCols().dev + '초</h6>' + lapSvg(l2, 560, 300) + lapKey('') + '</div><div class="vl-lts">' + pracLapTbl(l2) + '</div></div>'; })();
+      right = '<div class="vl-lxc px-sel"><h5>' + (sr ? esc(sr[4].slice(11, 16)) + ' 세션' : '세션') + '<small>' + esc(meta) + (meta ? ' · ' : '') + '<a href="/practice/?p=view_session&id=' + esc(pxs.sid) + '" target="_blank" rel="noopener" style="color:#8ab4ff">LiveRC ↗</a></small></h5>' + (sr ? tireBlock(sr, TL[sr[0]]) : '') + lapsA + '</div>';
+      var trOpen = !!cfg.pxTrend;
+      trend = '<div class="px-trf' + (trOpen ? ' open' : '') + '"><button class="px-trh" data-ptrf="1">📈 추세 <b>' + (trOpen ? '▾ 접기' : '▸ 펼치기') + '</b><small>날짜별 · ' + pdate(pxs.day).slice(0, 5) + ' 세션별 — 베스트 · Top 3 · 가운데값 · ' + pm + '분 예상</small></button>' + (trOpen ? trend : '') + '</div>';
+    }
     var dayL = '<div class="vl-lxc px-days"><h5>날짜<small>세션 · 랩 · 베스트</small></h5>' + dl.map(function (d) {
       var x = pstats(days[d]);
       return '<div class="px-day' + (d === pxs.day ? ' on' : '') + '" data-pday="' + d + '"><span><b>' + pdate(d) + '</b><small>세션 ' + days[d].length + '개</small></span><span class="r">' + x.laps + '랩<b' + (x.best > 0 && Math.abs(x.best - all.best) < 0.0005 ? ' style="color:' + C.B + '"' : '') + '>' + fmtS(x.best) + '</b></span></div>';
     }).join('') + '</div>';
     if (pit) box.innerHTML = '<div class="vl-plx pit">' + carBar + ptab + dayL + '<div class="px-mid">' + nowL + kp + sess + trend + '</div></div>' + tUndoH();
-    else { box.innerHTML = carBar + ptab + '<div class="vl-plx">' + dayL + '<div class="px-mid">' + nowL + kp + trend + sess + '</div><div class="px-right">' + right + '</div></div>' + tUndoH(); oneFit(box); }
+    else { box.innerHTML = carBar + ptab + '<div class="px-kpt">' + kp + '</div>' + trend + '<div class="vl-plx lxa">' + dayL + '<div class="px-mid">' + nowL + sess + '</div><div class="px-right">' + right + '</div></div>' + tUndoH(); oneFit(box); }
   }
   $('vl_tire').addEventListener('click', function (e) {
     var q = function (s) { return e.target.closest && e.target.closest(s); }, el;
@@ -6415,6 +6439,7 @@ window.__vlAuto = true;
     var tp0 = tPick; if (tClick(e, function () { renderPracLx(lastPrac[0][0], lastPrac[1]); })) return;
     var d = e.target.closest && e.target.closest('[data-pday]'), r = e.target.closest && e.target.closest('[data-psid]');
     if (d) { pxs.day = d.getAttribute('data-pday'); pxs.sid = ''; renderPracLx(lastPrac[0][0], lastPrac[1]); }
+    else if (e.target.closest && e.target.closest('[data-ptrf]')) { cfg.pxTrend = !cfg.pxTrend; save(); renderPracLx(lastPrac[0][0], lastPrac[1]); }
     else if (e.target.closest && e.target.closest('[data-pgv]')) { cfg.pgV = e.target.closest('[data-pgv]').getAttribute('data-pgv'); save(); renderPracLx(lastPrac[0][0], lastPrac[1]); }
     else if (e.target.closest && e.target.closest('[data-pgm]')) { cfg.pgM = e.target.closest('[data-pgm]').getAttribute('data-pgm'); save(); renderPracLx(lastPrac[0][0], lastPrac[1]); }
     else if (r) { if (tPick === tp0) tPick = ''; var sid = r.getAttribute('data-psid'); pxs.sid = root.classList.contains('vl-pit') && pxs.sid === sid ? '' : sid; renderPracLx(lastPrac[0][0], lastPrac[1]); }
