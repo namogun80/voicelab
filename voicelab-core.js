@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 129;   /* = VER below */
-  /* var VER = 129; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 130;   /* = VER below */
+  /* var VER = 130; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -33,7 +33,7 @@
   function main() {
   if (!document.body) return;
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.45';
+  var VERSION = '3.2.46';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -568,6 +568,7 @@
     '#vl_root:not(.vl-lx) #vl_ttire,#vl_root.vl-pit #vl_ttire{display:none!important}#vl_tire .vl-ttop2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}#vl_tire .vl-ttop2 .h{font-size:20px;margin-right:6px}#vl_tire .vl-ttop2 .k{color:#9aa4b8;font-size:14px;margin-left:8px}#vl_tire .vl-ttop2 .pc{background:#141a2a;border:1.5px solid #ff7a1a;border-radius:999px;color:#fff;padding:4px 14px;font-weight:700;cursor:pointer}' +
     '#vl_tire .vl-tsave{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#111a2c;border:1px solid #2b3550;border-radius:10px;padding:8px 14px;margin-bottom:12px;font-size:15px;color:#c9d1e0}#vl_tire .vl-tsave b{color:#fff}#vl_tire .vl-tsave .tbtn{margin-left:auto}' +
     '#vl_root .vl-tdel{color:#ff6b6b!important}#vl_root .tbtn.vl-tdel{border-color:#ff6b6b}#vl_root .vl-tdelask{background:#1a2135;border:1.5px solid #ff5252;border-radius:12px;padding:14px 16px;line-height:1.7;font-size:15px;margin:10px 0;max-width:760px}#vl_root .vl-tdelask h4{margin:0 0 6px;font-size:18px;color:#ff9a9a}#vl_root .vl-tdelask .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#vl_root .vl-tdelask .tbtn.r{background:#ff5252;color:#fff;border-color:#ff5252}' +
+    '#vl_root .vl-stgsep{color:#8a93a8;font-size:13px;margin:0 2px 0 8px;align-self:center}#vl_root .vl-stgsep:first-child{margin-left:0}#vl_root .vl-stgs button.sum{background:#1b2338}#vl_root tr.rs-gh td{background:#0f1524;color:#c9d1e0;font-size:13px;padding:7px 8px;text-align:left!important;border-top:2px solid #2b3550}#vl_root tr.rs-gh small{color:#8a93a8;margin-left:6px}#vl_root .rs-mb{display:inline-block;border-radius:6px;padding:1px 9px;font-weight:700;font-size:14px;margin-right:8px;background:#22293d;color:#c9d1e0}#vl_root .rs-mb.mA{background:#3a2412;color:#ffb36b}#vl_root .rs-mb.mB{background:#13263f;color:#7fbfff}#vl_root .rs-mb.mC{background:#1f2a1a;color:#9fdc7f}' +
     '#vl_root .vl-fi{display:inline-flex;align-items:center;gap:6px;background:#0b0f1a;border:1px solid #2b3550;border-radius:8px;padding:3px 8px;min-width:0}#vl_root .vl-fi i{font-style:normal;color:#b8c0d0;font-size:14px;white-space:nowrap}#vl_root .vl-fi input{background:transparent;border:0;outline:0;color:#fff;font-size:15px;font-weight:700;padding:3px 0;min-width:0}#vl_root .vl-fi:focus-within{border-color:#ff7a1a}' +
     '#vl_root .vl-trg{margin:0}#vl_root .vl-ttb td,#vl_root .vl-ttb th{padding-left:5px !important;padding-right:5px !important}#vl_root .vl-tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:14px}#vl_root .vl-race{color:#ffb070;font-size:14px;white-space:normal}#vl_root .vl-mr h5{flex-wrap:wrap}#vl_root .vl-mrt{margin:0 0 8px}#vl_root .vl-rd{display:inline-block;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800}#vl_root .vl-rd.q{background:#4fc3f722;color:#4fc3f7}#vl_root .vl-rd.mn{background:#ff7a1a22;color:#ffb070}' +
     '#vl_root .vl-mrt2 tr.mr1 td{border-top:1px solid #232b40;cursor:pointer;white-space:nowrap}#vl_root .vl-mrt2 tr.mr2 td{padding-top:0;border-bottom:0;cursor:pointer}#vl_root .vl-mrt2 tr.on td{background:rgba(255,122,26,.07)}#vl_root .vl-mrt2 tr.mr1.on td:first-child{box-shadow:inset 3px 0 #ff7a1a}#vl_root .vl-mrt2 tr.mrx td{padding:2px 0 10px;white-space:normal;text-align:left}#vl_root .vl-mrt2 td.r,#vl_root .vl-mrt2 th.r{text-align:right}' +
@@ -4703,7 +4704,13 @@
       return { pos: +td[0].textContent.trim() || 0, name: (nm ? nm.textContent : cellTxt(td[iD]).replace(/view laps/i, '')).replace(/\s+/g, ' ').trim(), lt: iL >= 0 && td[iL] ? td[iL].textContent.trim() : '', fast: f ? f.textContent.trim() : '', t3: iT >= 0 && td[iT] ? cellTxt(td[iT]) : '' };
     }).filter(function (r) { return r && r.name; });
   }
-  function evGet(id, cache) { return ev.data[id] || (cache && cache[id] && cache[id].v === 3 && !evIsToday((ev.list || []).filter(function (x) { return x.id === id; })[0]) ? cache[id] : null); }
+  /* a saved event is taken out once and kept (rankings · race tables read later go into the same object and the cache) */
+  function evGet(id, cache) {
+    if (ev.data[id]) return ev.data[id];
+    var c = cache && cache[id];
+    if (c && c.v === 4 && !evIsToday((ev.list || []).filter(function (x) { return x.id === id; })[0])) { ev.data[id] = c; return c; }
+    return null;
+  }
   function evLoad(id, cb, force) {
     if (!force && ev.data[id]) { if (cb) cb(ev.data[id]); return; }
     var c = force ? null : evCacheGet()[id]; if (c && c.v === 3) { ev.data[id] = c; if (cb) cb(c); return; }
@@ -4712,7 +4719,7 @@
     ev.loading[id] = 1;
     getDoc('/results/?p=view_event&id=' + id).then(function (doc) {
       var fin = doc.querySelector('a[href*="event_overall_ranking"]'), pts = doc.querySelector('a[href*="view_points"]');
-      var o = { v: 3, t: Date.now(), name: ((doc.querySelectorAll('h2,h3')[1] || {}).textContent || '').trim(), classes: [], points: {}, multi: {}, races: {}, mainRaces: [], rows: [], lineups: [], ranks: [],
+      var o = { v: 4, t: Date.now(), name: ((doc.querySelectorAll('h2,h3')[1] || {}).textContent || '').trim(), classes: [], points: {}, multi: {}, multiL: {}, races: {}, mainRaces: [], rows: [], lineups: [], ranks: [],
         mains: [].map.call(doc.querySelectorAll('a[href*="view_race_result"]'), function (a) { return a.textContent.replace(/\s+/g, ' ').trim(); }).filter(function (x) { return /main/i.test(x); }) };
       /* the race list: every race with its round ("Main Events", "Qualifier Round 3" …) and time; mains top (latest) first */
       var sec = '';
@@ -4729,9 +4736,8 @@
       if (pts) { o.ptsName = pts.textContent.replace(/\s+/g, ' ').trim(); jobs.push(getDoc(pts.getAttribute('href')).then(function (d) { o.points = evParsePoints(d); }, function () {})); }
       [].forEach.call(doc.querySelectorAll('a[href*="view_multi_main_result"]'), function (a) {
         var tx0 = a.textContent.replace(/\s+/g, ' ').trim(), lm0 = tx0.match(/\s*(?:double|triple|quad\w*|multi)?\s*([a-z])-?main results?$/i);
-        if (lm0 && lm0[1].toUpperCase() !== 'A') return;
-        var cls = lm0 ? tx0.slice(0, lm0.index).trim() : tx0;
-        jobs.push(getDoc(a.getAttribute('href')).then(function (d) { var m = evParseMulti(d); if (m) { m.name = cls; o.multi[nmKey(cls)] = m; } }, function () {}));
+        var L0 = lm0 ? lm0[1].toUpperCase() : 'A', cls = lm0 ? tx0.slice(0, lm0.index).trim() : tx0;
+        jobs.push(getDoc(a.getAttribute('href')).then(function (d) { var m = evParseMulti(d); if (!m) return; m.name = cls; m.letter = L0; if (L0 === 'A') o.multi[nmKey(cls)] = m; else (o.multiL[nmKey(cls)] = o.multiL[nmKey(cls)] || {})[L0] = m; }, function () {}));
       });
       return Promise.all(jobs).then(function () { return o; });
     }).then(function (o) {
@@ -4759,6 +4765,13 @@
     return true;
   }
   /* legs that count in a Triple/Double A-Main total (the worse ones drop out) */
+  /* every multi-main of a class: { A: m, B: m, C: m } top first */
+  function muAll(o, cls) {
+    var k = nmKey(cls), out = {}, a = (o.multi || {})[k], l = (o.multiL || {})[k] || {};
+    if (a) out.A = a; Object.keys(l).sort().forEach(function (L) { out[L] = l[L]; });
+    return out;
+  }
+  function raceL(t) { var m = String(t || '').match(/\b([A-Z])\s*-?\s*main/i) || String(t || '').match(/^([A-Z])\d/); return m ? m[1].toUpperCase() : ''; }
   function multiUsed(m, row) {
     var legs = row.legs.map(function (l, i) { return { i: i, l: l }; }).filter(function (x) { return x.l && x.l.L > 0; }), n = m.of || row.legs.length, k = n >= 3 ? n - 1 : n, used = {};
     legs.sort(function (a, b) { return a.l.pts - b.l.pts; }).slice(0, k).forEach(function (x) { used[x.i] = 1; });
@@ -4817,14 +4830,15 @@
     /* a picked tab stays (any event); a live event opens on the stage running now (the latest one with results) */
     var want = stgPk && (!A.live || stgPk.ev === A.evId) ? stgPk.k : '';
     var cur = av[want] ? want : STG.map(function (x) { return x[0]; }).filter(function (k) { return av[k] && !(k === 'fin' && A.finWait); })[0] || STG.map(function (x) { return x[0]; }).filter(function (k) { return av[k]; })[0];
-    var sm = { main: cm.length ? cm.slice(0, 3).map(function (r) { return mainKo(r.label).replace(/메인$/, ''); }).reverse().join(' · ') + (cm.length > 3 ? ' …' : '') : '', qual: qr.length ? qr.map(function (r) { return 'R' + rnum(r.name); }).reverse().join(' · ') + (A.ptsT ? ' · 포인트' : '') : A.ptsT ? '포인트' : '', seed: sr.map(function (r) { return 'R' + rnum(r.name); }).reverse().join(' · ') };
+    var muLs = A.mu ? Object.keys(A.muL || { A: 1 }).sort() : [];
+    var sm = { main: muLs.length ? muLs.join(' · ') : cm.length ? cm.slice(0, 3).map(function (r) { return mainKo(r.label).replace(/메인$/, ''); }).reverse().join(' · ') + (cm.length > 3 ? ' …' : '') : '', qual: qr.length ? qr.map(function (r) { return 'R' + rnum(r.name); }).reverse().join(' · ') + (A.ptsT ? ' · 포인트' : '') : A.ptsT ? '포인트' : '', seed: sr.map(function (r) { return 'R' + rnum(r.name); }).reverse().join(' · ') };
     var h = '<div class="vl-stg' + (av.seed ? '' : ' s3') + '">' + STG.filter(function (x) { return x[0] !== 'seed' || av.seed; }).map(function (x) {
       return '<button data-stg="' + x[0] + '" class="' + (x[0] === cur ? 'on' : '') + (av[x[0]] ? '' : ' dim') + '"' + (av[x[0]] ? '' : ' disabled') + '>' + x[1] + (sm[x[0]] && !A.pit ? '<small>' + esc(sm[x[0]]) + '</small>' : '') + '</button>';
     }).join('') + '</div>';
     if (!A.pit) h += '<div class="vl-stgn">← 최근 · 시간 순서</div>';
-    var ctx = A.evId + '|' + ck + '|' + cur, subBar = function (L) {
-      var s = L.some(function (x) { return x.k === stgSub[ctx]; }) ? stgSub[ctx] : (L[0] || {}).k;
-      return { s: s, h: L.length > 1 ? '<div class="vl-stgs">' + L.map(function (x) { return '<button data-stgs="' + esc(x.k) + '" data-ctx="' + esc(ctx) + '" class="' + (x.k === s ? 'on' : '') + '">' + esc(x.t) + '</button>'; }).join('') + '</div>' : '' };
+    var ctx = A.evId + '|' + ck + '|' + cur, subBar = function (L, def) {
+      var K = L.filter(function (x) { return x.k; }), s = K.some(function (x) { return x.k === stgSub[ctx]; }) ? stgSub[ctx] : K.some(function (x) { return x.k === def; }) ? def : (K[0] || {}).k;
+      return { s: s, h: K.length > 1 ? '<div class="vl-stgs">' + L.map(function (x) { return x.sep ? '<span class="vl-stgsep">' + esc(x.sep) + '</span>' : '<button data-stgs="' + esc(x.k) + '" data-ctx="' + esc(ctx) + '" class="' + (x.k === s ? 'on' : '') + (x.sum ? ' sum' : '') + '">' + esc(x.t) + '</button>'; }).join('') + '</div>' : '' };
     };
     var me = A.me, mk = me ? pKey(me) : '', mark = function (n) { return me && pKey(n) === mk ? ' class="me"' : ''; }, who = function (n) { return (me && pKey(n) === mk ? MK() : '') + (A.pit ? esc(pName(n)) : nmH(n)); };
     var card = function (t, body) { return '<div class="vl-lxc' + (A.pit ? ' my-tb' : '') + '">' + (t ? '<h5>' + t + '</h5>' : '') + body + '</div>'; };
@@ -4839,9 +4853,14 @@
     if (me && cur !== 'fin' && A.clsAll && A.clsAll.length) h += myRacesH(A.evId, o, A.cls, A.clsAll, me, A.pit, A.again, cur);
     if (cur === 'fin') h += A.finT;
     else if (cur === 'main') {
-      var LM = cm.map(function (r) { return { k: String(r.id), t: mainKo(r.label) }; }); if (A.mu) LM.push({ k: 'sum', t: '합계' });
-      var sb = subBar(LM); h += sb.h;
-      if (sb.s === 'sum') h += A.muT || A.finT;
+      var LM = [], defM = '';
+      if (A.mu) {   /* multi-mains: A total · A3 · A2 · A1 | B total · B3 … top main first, each total in front */
+        var Ls = Object.keys(A.muL || { A: 1 }); cm.forEach(function (r) { var l = raceL(r.label); if (l && Ls.indexOf(l) < 0) Ls.push(l); }); Ls.sort();
+        Ls.forEach(function (l, gi) { var rs = cm.filter(function (r) { return raceL(r.label) === l; }); if (!rs.length && !(A.muL || {})[l]) return; LM.push({ sep: l + '메인' }); if ((A.muL || {})[l] || (l === 'A' && A.muT)) LM.push({ k: 'sum' + l, t: l + ' 합계', sum: 1 }); rs.forEach(function (r) { LM.push({ k: String(r.id), t: mainKo(r.label).replace(/메인$/, '') }); }); });
+        defM = A.live && cm[0] ? String(cm[0].id) : 'sum' + (A.myL && Ls.indexOf(A.myL) >= 0 ? A.myL : 'A');   /* live: the leg running now */
+      } else LM = cm.map(function (r) { return { k: String(r.id), t: mainKo(r.label) }; });
+      var sb = subBar(LM, defM); h += sb.h;
+      if (/^sum/.test(sb.s || '')) { var sl = sb.s.slice(3) || 'A'; h += (A.muL || {})[sl] || (sl === 'A' ? A.muT || A.finT : ''); }
       else if (cm.length) {
         var r0 = cm.filter(function (r) { return String(r.id) === sb.s; })[0] || cm[0], rows = (o.races || {})[r0.id];
         if (!rows) { evRacesLoad(A.evId, o, [r0], A.again); h += '<div class="vl-pnone">메인 결과를 읽는 중…</div>'; }
@@ -5006,8 +5025,24 @@
           : '<div class="rs-me no">' + MK() + esc(me) + ' — 이 대회 기록 없음</div>';
       }
       var finWait = false, isMe = function (n) { return me && pKey(n) === mk; }, mark = function (n) { return isMe(n) ? ' class="me"' : ''; }, who = function (n) { return (isMe(n) ? MK() : '') + nmH(n); };
-      var finT = '';
-      if (mu) {   /* electric: each A-Main leg (points · laps/time), dropped legs struck through */
+      var finT = '', MU = muAll(o, ev.cls);
+      var legTd = function (m, r) { var used = multiUsed(m, r); return r.legs.map(function (l, i) { return !l || !(l.L > 0) ? '<td class="x">' + (l ? '<b>' + l.pts + '</b><small>0랩</small>' : '-') + '</td>' : '<td' + (used[i] ? ' class="u"' : ' class="x"') + '><b>' + l.pts + '</b><small>' + fmtLegLT(l) + '</small></td>'; }).join(''); };
+      var muSum = function (m, L) {   /* one main's total: its legs · points · final place */
+        return '<div class="vl-lxc"><h5>' + L + '메인 합계<small>' + L + '메인 ' + m.legN.length + '레그' + (m.legN.length >= 3 ? ' · 좋은 ' + (m.legN.length - 1) + ' 합계' : ' · 합계') + (m.of > m.done ? ' · ' + m.done + '/' + m.of + ' 끝남' : '') + '</small></h5><div class="px-sw"><table class="vl-lt rs-t rs-m"><thead><tr><th>#</th><th>선수</th>' + m.legN.map(function (n) { return '<th>' + esc(n) + '</th>'; }).join('') + '<th>합계</th><th>' + (cl ? '최종' : '기록') + '</th></tr></thead><tbody>' +
+          m.rows.map(function (r) { var f = cl ? cl.rows.filter(function (x) { return pKey(x.name) === pKey(r.name); })[0] : null; return '<tr' + mark(r.name) + '><td>' + r.pos + '</td><td>' + who(r.name) + '</td>' + legTd(m, r) + '<td><b>' + r.points + '</b></td><td>' + (f ? f.pos + '위' : '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+      };
+      var muL = {}; Object.keys(MU).forEach(function (L) { muL[L] = muSum(MU[L], L); });
+      var nLeg = Math.max.apply(null, Object.keys(MU).map(function (L) { return MU[L].legN.length; }).concat([0]));
+      if (mu && cl && cl.rows.some(function (r) { return raceL(r.race); })) {   /* final: everyone, grouped by the main they ran, legs of that main */
+        var gL = '';
+        finT = '<div class="vl-lxc"><h5>최종 결과<small>LiveRC 최종 순서 · 메인마다 그 메인 레그 · 초록 = 합계에 듦</small></h5><div class="px-sw"><table class="vl-lt rs-t rs-m"><thead><tr><th>#</th><th>선수</th>' + Array.apply(null, Array(nLeg)).map(function (_, i) { return '<th>레그 ' + (i + 1) + '</th>'; }).join('') + '<th>합계</th><th>기록</th></tr></thead><tbody>' +
+          cl.rows.map(function (r) {
+            var L = raceL(r.race), m = MU[L], mr = m ? m.rows.filter(function (x) { return pKey(x.name) === pKey(r.name); })[0] : null, gh = '';
+            if (L !== gL) { gL = L; var g = cl.rows.filter(function (x) { return raceL(x.race) === L; }); gh = '<tr class="rs-gh"><td colspan="' + (nLeg + 4) + '"><span class="rs-mb m' + (L || '-') + '">' + (L ? L + '메인' : esc(r.race || '-')) + '</span>최종 ' + g[0].pos + '~' + g[g.length - 1].pos + '위' + (m ? ' · ' + L + '메인 ' + m.legN.length + '레그' + (m.legN.length >= 3 ? ' · 좋은 ' + (m.legN.length - 1) + ' 합계' : '') + ' <small>' + esc(m.legN.join(' · ')) + '</small>' : '') + '</td></tr>'; }
+            var cells = mr ? legTd(m, mr) + Array.apply(null, Array(Math.max(0, nLeg - mr.legs.length))).map(function () { return '<td></td>'; }).join('') : Array.apply(null, Array(nLeg)).map(function () { return '<td class="x">-</td>'; }).join('');
+            return gh + '<tr' + mark(r.name) + '><td>' + r.pos + '</td><td>' + who(r.name) + '</td>' + cells + '<td><b>' + (mr ? mr.points : '') + '</b></td><td>' + esc(resNoBr(r.res)) + '</td></tr>';
+          }).join('') + '</tbody></table></div></div>';
+      } else if (mu) {   /* electric: each A-Main leg (points · laps/time), dropped legs struck through */
         finT = '<div class="vl-lxc"><h5>최종 결과<small>A메인 ' + mu.legN.length + '레그' + (mu.legN.length >= 3 ? ' · 좋은 ' + (mu.legN.length - 1) + ' 합계' : ' · 합계') + (mu.of > mu.done ? ' · ' + mu.done + '/' + mu.of + ' 끝남' : '') + '</small></h5><div class="px-sw"><table class="vl-lt rs-t rs-m"><thead><tr><th>#</th><th>선수</th>' + mu.legN.map(function (n) { return '<th>' + esc(n) + '</th>'; }).join('') + '<th>합계</th><th>기록</th></tr></thead><tbody>' +
           mu.rows.map(function (r) {
             var used = multiUsed(mu, r), f = cl ? cl.rows.filter(function (x) { return pKey(x.name) === pKey(r.name); })[0] : null;
@@ -5025,7 +5060,7 @@
       }).join('') + (waitR ? '<div class="vl-pnone">메인 결과를 읽는 중…</div>' : '');
       var ptsT = pt ? '<div class="vl-lxc"><h5>예선 포인트<small>' + (o.ptsName ? esc(o.ptsName) + ' · ' : '') + '초록 = 합계에 들어감 · 회색 취소선 = 빠짐</small></h5><div class="px-sw"><table class="vl-lt rs-t rs-m"><thead><tr><th>#</th><th>선수</th>' + (hasEntry ? '<th>메인</th>' : '') + '<th>합계</th>' + pt.rounds.map(function (r) { return '<th>' + r + '</th>'; }).join('') + '</tr></thead><tbody>' +
         pt.rows.map(function (r) { return '<tr' + mark(r.name) + '><td>' + r.pos + '</td><td>' + who(r.name) + '</td>' + (hasEntry ? '<td class="mn">' + esc(entry[pKey(r.name)] || '') + '</td>' : '') + '<td><b>' + esc(r.tot) + '</b></td>' + r.r.map(function (x) { return !x || x.none ? '<td class="x">-</td>' : '<td' + (x.u ? ' class="u"' : ' class="x"') + '><b>' + esc(x.p) + '</b><small>' + esc(x.lt) + '</small></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>' : '';
-      right += resStages({ live: live, finWait: finWait, evId: ev.sel, o: o, cls: ev.cls, me: me, clsAll: ms.map(function (x) { return x.cls; }), pit: false, again: again, finT: finT, mainT: mainT, ptsT: ptsT, mu: mu });
+      right += resStages({ live: live, finWait: finWait, evId: ev.sel, o: o, cls: ev.cls, me: me, clsAll: ms.map(function (x) { return x.cls; }), pit: false, again: again, finT: finT, mainT: mainT, ptsT: ptsT, mu: mu, muL: muL, myL: me && cl ? raceL((cl.rows.filter(function (x) { return pKey(x.name) === mk; })[0] || {}).race) : '' });
     }
     var foc = document.activeElement && document.activeElement.id === 'vl_rsq', ss = foc ? document.activeElement.selectionStart : 0;
     var ol = box.querySelector('.rs-l'), st = ol ? ol.scrollTop : 0;
@@ -5310,14 +5345,16 @@
     var tr = function (rows, cols) { return '<table><tr>' + cols.map(function (c) { return '<th' + (c[2] ? ' class="r"' : '') + '>' + c[0] + '</th>'; }).join('') + '</tr>' + rows.map(function (r) { return '<tr' + (pKey(r.name) === k ? ' class="me"' : '') + '>' + cols.map(function (c) { return '<td' + (c[2] ? ' class="r"' : '') + '>' + esc(c[1](r)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; };
     var againM = function () { if (cfg.tab === 'my') renderMy(); };
     var mu = (o.multi || {})[ck], muT = '', finT = '', ptsT = '';
-    if (mu) muT = '<div class="vl-lxc my-tb"><div class="th"><span class="my-tg m">메인</span>A메인 합계</div>' + tr(mu.rows, [['#', function (r) { return r.pos; }], ['선수', function (r) { return pName(r.name); }], ['레그', function (r) { return r.legs.map(function (l) { return l && l.L > 0 ? l.pos : '-'; }).join('·'); }, 1], ['점수', function (r) { return r.points; }, 1]]) + '</div>';
+    var MUp = muAll(o, cls), muLp = {};
+    Object.keys(MUp).forEach(function (L) { var m = MUp[L]; muLp[L] = '<div class="vl-lxc my-tb"><div class="th"><span class="my-tg m">메인</span>' + L + '메인 합계</div>' + tr(m.rows, [['#', function (r) { return r.pos; }], ['선수', function (r) { return pName(r.name); }], ['레그', function (r) { return r.legs.map(function (l) { return l && l.L > 0 ? l.pos : '-'; }).join('·'); }, 1], ['점수', function (r) { return r.points; }, 1]]) + '</div>'; });
+    if (mu) muT = muLp.A || '';
     var fc = o.classes.filter(function (c) { return nmKey(c.name) === ck; })[0], fMain = fc && fc.rows.some(function (r) { return /main/i.test(r.race); });
     if (fc && fMain) finT = '<div class="vl-lxc my-tb"><div class="th"><span class="my-tg f">최종</span>최종 순위</div>' + tr(fc.rows, [['#', function (x) { return x.pos; }], ['선수', function (x) { return pName(x.name); }], ['메인', function (x) { return mainKo(x.race); }], ['기록', function (x) { return resNoBr(x.res); }, 1]]) + '</div>';
     else if (mu) finT = muT;
     var pt = (o.points || {})[ck], rt = (o.ptsName || '').match(/\((\d+)\s*of\s*(\d+)\)/i);
     if (pt) ptsT = '<div class="vl-lxc my-tb"><div class="th"><span class="my-tg q">예선</span>예선 포인트' + (rt ? ' · ' + rt[1] + '/' + rt[2] : '') + '</div>' + tr(pt.rows, [['#', function (x) { return x.pos; }], ['선수', function (x) { return pName(x.name); }], ['기록', function (x) { return x.tot; }, 1]]) + '</div>';
     else if (fc && !fMain) ptsT = '<div class="vl-lxc my-tb"><div class="th"><span class="my-tg q">예선</span>예선 순위</div>' + tr(fc.rows, [['#', function (x) { return x.pos; }], ['선수', function (x) { return pName(x.name); }], ['기록', function (x) { return resNoBr(x.res); }, 1]]) + '</div>';
-    h += resStages({ live: lvE, evId: myDet, o: o, cls: cls, me: me, clsAll: mine.length ? mine : [cls], pit: true, again: againM, finT: finT, mainT: '', ptsT: ptsT, mu: mu, muT: muT });
+    h += resStages({ live: lvE, evId: myDet, o: o, cls: cls, me: me, clsAll: mine.length ? mine : [cls], pit: true, again: againM, finT: finT, mainT: '', ptsT: ptsT, mu: mu, muT: muT, muL: muLp, myL: (function () { var f0 = o.classes.filter(function (c) { return nmKey(c.name) === ck; })[0], x = f0 && f0.rows.filter(function (r) { return pKey(r.name) === k; })[0]; return x ? raceL(x.race) : ''; })() });
     box.innerHTML = h;
   }
   setInterval(function () { try { if (cfg.tab === 'my' && root.classList.contains('vl-pit') && panel.style.display !== 'none' && myLiveEv()) renderMy(); } catch (e) {} }, 30000);
