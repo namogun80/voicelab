@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.47
+// @version      3.2.48
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 131;   /* = VER below */
-  /* var VER = 131; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 132;   /* = VER below */
+  /* var VER = 132; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -54,7 +54,7 @@ window.__vlAuto = true;
   function main() {
   if (!document.body) return;
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.47';
+  var VERSION = '3.2.48';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -595,6 +595,7 @@ window.__vlAuto = true;
     '#vl_ppk{display:none}#vl_root.vl-pit #vl_ppk{display:block;margin:4px 0 8px}#vl_root.vl-pit #vl_pchip,#vl_root.vl-pit #vl_pselbox,#vl_root.vl-pit #vl_tab_prac.vl-popen #vl_pselbox{display:none!important}#vl_ppk .pp-l{font-weight:700;font-size:15px;margin:2px 0 6px}#vl_ppk .pi-row{display:flex;gap:8px}#vl_ppq{flex:1;min-width:0;background:#141a2a;border:1px solid #2b3550;border-radius:12px;padding:12px;font-size:16px;color:#fff;font-family:inherit}#vl_ppq:focus{border-color:#ff7a1a;outline:none}#vl_ppadd{background:#ff7a1a;border:0;border-radius:12px;color:#fff;font-weight:800;font-size:15px;padding:0 16px;font-family:inherit}' +
     '#vl_ppsug{display:none;margin-top:8px;background:#141a2a;border:1px solid #ff7a1a;border-radius:12px;max-height:55vh;overflow:auto;padding:6px}#vl_ppsug .dp-sec,.pp-list .pi-lh{color:#ffb070;font-size:12px;font-weight:700;margin:8px 6px 2px}#vl_ppsug .dp-r,.pp-list .dp-r{display:flex;align-items:center;gap:6px;padding:10px;border-radius:10px;font-size:15px;color:#e8ecf4;cursor:pointer}#vl_ppsug .dp-r em,.pp-list .dp-r em{margin-left:auto;font-style:normal;color:#9aa4b8;font-size:13px}#vl_ppsug .dp-r.on{background:#2a1a0e}#vl_ppsug .dp-r.me,.pp-list .dp-r.me{color:#ff9a4a}#vl_ppsug .dp-r.no{color:#9aa4b8;cursor:default}.pp-list{background:#141a2a;border:1px solid #2b3550;border-radius:12px;padding:6px}.pp-list .dp-r{border-bottom:1px solid #1d2540}' +
     '#vl_ppchip .pc{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1.5px solid #ff7a1a;border-radius:999px;padding:6px 8px 6px 14px;font-weight:800;font-size:16px}#vl_ppchip .pc small{color:#9aa4b8;font-weight:400}#vl_ppchip button{background:transparent;border:0;color:#9aa4b8;font-size:16px;padding:0 6px;cursor:pointer}' +
+    '#vl_root .vl-ls .pjk{padding:1px 8px;border:1.5px solid #7fd4ff;color:#7fd4ff;background:#0f2230;border-radius:999px}#vl_root .vl-ls .pjk b{color:#7fd4ff}#vl_root .vl-ls .pjk small{color:#9fd8f5}#vl_root .vl-ls .pjk.bw{border-color:#ffd54a;background:#2a2410}#vl_root .vl-ls .pjk.bw b{color:#ffd54a}#vl_root .vl-ls .pjk.bw small{color:#e8d48a}' +
     '#vl_root .vl-fi{display:inline-flex;align-items:center;gap:6px;background:#0b0f1a;border:1px solid #2b3550;border-radius:8px;padding:3px 8px;min-width:0}#vl_root .vl-fi i{font-style:normal;color:#b8c0d0;font-size:14px;white-space:nowrap}#vl_root .vl-fi input{background:transparent;border:0;outline:0;color:#fff;font-size:15px;font-weight:700;padding:3px 0;min-width:0}#vl_root .vl-fi:focus-within{border-color:#ff7a1a}' +
     '#vl_root .vl-trg{margin:0}#vl_root .vl-ttb td,#vl_root .vl-ttb th{padding-left:5px !important;padding-right:5px !important}#vl_root .vl-tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:14px}#vl_root .vl-race{color:#ffb070;font-size:14px;white-space:normal}#vl_root .vl-mr h5{flex-wrap:wrap}#vl_root .vl-mrt{margin:0 0 8px}#vl_root .vl-rd{display:inline-block;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800}#vl_root .vl-rd.q{background:#4fc3f722;color:#4fc3f7}#vl_root .vl-rd.mn{background:#ff7a1a22;color:#ffb070}' +
     '#vl_root .vl-mrt2 tr.mr1 td{border-top:1px solid #232b40;cursor:pointer;white-space:nowrap}#vl_root .vl-mrt2 tr.mr2 td{padding-top:0;border-bottom:0;cursor:pointer}#vl_root .vl-mrt2 tr.on td{background:rgba(255,122,26,.07)}#vl_root .vl-mrt2 tr.mr1.on td:first-child{box-shadow:inset 3px 0 #ff7a1a}#vl_root .vl-mrt2 tr.mrx td{padding:2px 0 10px;white-space:normal;text-align:left}#vl_root .vl-mrt2 td.r,#vl_root .vl-mrt2 th.r{text-align:right}' +
@@ -2955,7 +2956,7 @@ window.__vlAuto = true;
       var lst = hOf(mine.key).filter(function (e) { return e.t > 0; }).map(function (e) { return { n: e.l, v: e.t, p: e.p, e: e.e }; });
       lst.best = mine.bn > 0 ? mine.bn : NaN;
       if (!(lst.best > 0)) for (var q = lst.length - 1, hh = hOf(mine.key); q >= 0; q--) if (hh[q] && hh[q].b > 0) { lst.best = hh[q].b; break; }
-      var tbl = lst.length ? lapSum(lst) + liveLapTbl(lst, !prc, prc ? (+cfg.projMin || 5) * 60 : D, prc) : '<div style="color:#999;padding:10px 2px">라인을 지나면 랩이 쌓여요</div>';
+      var tbl = lst.length ? lapSum(lst, prc ? { live: true } : null) + liveLapTbl(lst, !prc, prc ? (+cfg.projMin || 5) * 60 : D, prc) : '<div style="color:#999;padding:10px 2px">라인을 지나면 랩이 쌓여요</div>';
       if (pit) {
         /* this run (practice): when it started, a note when the same driver starts a new run; table or lap graph like 연습 기록 */
         var h0 = hOf(mine.key)[0], st = h0 && h0.w > 0 && h0.e > 0 ? h0.w - h0.e * 1000 : 0;
@@ -4354,7 +4355,19 @@ window.__vlAuto = true;
     for (var n = nMin; n <= nMax; n += step) h += '<text x="' + X(n).toFixed(1) + '" y="' + (H - 6) + '" fill="#9aa4b8" font-size="11" text-anchor="middle">' + n + '</text>';
     return h + '</svg>';
   }
-  function lapSum(list) {
+  /* 🏁 chips under Top 3: the lap table's flag row (first lap past N minutes) + the best N-minute stretch of the session */
+  function pjChips(list, live) {
+    var N = +cfg.projMin || 5, pj = pracProj(list, N * 60), fi = -1, bw = null, h = '';
+    pj.forEach(function (p, i) {
+      if (p.fin) fi = i;
+      if ((p.fin || p.from) && p.L > 0) { var w = { L: p.L, T: p.T, a: p.fin ? list[0].n : p.from, b: list[i].n }; if (!bw || w.L > bw.L || (w.L === bw.L && w.T < bw.T - 1e-9)) bw = w; }
+    });
+    if (fi >= 0) h += '<span class="pjk" title="랩 표 🏁 줄 — 예상 ' + N + '분을 처음 넘긴 랩">🏁 <b>' + N + '분 ' + fmtLT(pj[fi]) + '</b> <small>' + list[fi].n + '랩째</small></span>';
+    else if (live) { var lp = null; for (var i = pj.length - 1; i >= 0; i--) if (pj[i].L > 0 && !pj[i].from) { lp = pj[i]; break; } if (lp) h += '<span class="pjk" title="지금 랩으로 본 예상">🏁 <b>' + N + '분 ' + fmtLT(lp) + '</b> <small>예상 · 진행 중</small></span>'; }
+    if (bw && fi >= 0 && pj.some(function (p) { return p.from; })) h += '<span class="pjk bw" title="세션 안에서 가장 잘 탄 ' + N + '분 구간">⭐ <b>가장 좋은 ' + N + '분 ' + fmtLT(bw) + '</b> <small>' + bw.a + '~' + bw.b + '랩</small></span>';
+    return h;
+  }
+  function lapSum(list, pjo) {
     var C = lapCols(), best = lapBest(list), nb = 0, nn = 0, nf = 0, nx = 0, ns = 0, bn = 0;
     list.forEach(function (x) {
       if (!(x.v > 0)) { nx++; return; }
@@ -4370,6 +4383,7 @@ window.__vlAuto = true;
       '<span title="베스트 + ' + C.dev + '초 이내">' + sw(C.N) + '<b>' + nn + '랩</b> <small>' + pc(nn) + '%</small></span>' +
       '<span title="그보다 느린 랩">' + sw(C.F) + '<b>' + nf + '랩</b> <small>' + pc(nf) + '%</small></span>' +
       (function () { var t = top3Of(list); return t ? '<span class="t3c" title="Top 3 연속 (보라 원 랩)"><i></i><b>Top 3 ' + fmtS(t.sum) + '</b> <small>' + list[t.s].n + '~' + list[t.s + 2].n + '랩</small></span>' : ''; })() +
+      (pjo ? (function () { try { return pjChips(list, pjo.live); } catch (e) { return ''; } })() : '') +
       (nx ? '<span class="lx">무효 ' + nx + '랩</span>' : '') + (ns ? '<span class="lx" title="LiveRC Fast Lap보다 짧은 랩 (출발 직후 등)">제외 ' + ns + '랩</span>' : '') + '</div>' +
       '<div class="lsb"><i style="width:' + (nb / tot * 100) + '%;background:' + C.B + '"></i><i style="width:' + (nn / tot * 100) + '%;background:' + C.N + '"></i><i style="width:' + (nf / tot * 100) + '%;background:' + C.F + '"></i></div></div>';
   }
@@ -4407,7 +4421,7 @@ window.__vlAuto = true;
     if (laps === undefined) return '<div style="color:#888;padding:6px">랩타임 불러오는 중…</div>';
     if (!laps || !laps.length) return '<div style="color:#888;padding:6px">이 세션의 랩타임이 없습니다</div>' + (link ? '<div class="lk"><a href="' + link + '" target="_blank" rel="noopener">LiveRC 원본 ↗</a></div>' : '');
     var list = laps.map(function (v, i) { return { n: i + 1, v: v }; });
-    return lapSum(list) + '<div class="vl-ld"><div class="ll">' + lapTbl(list, false, true) + '</div><div class="lc">' + lapSvg(list) + lapKey(link) + '</div></div>';
+    return lapSum(list, {}) + '<div class="vl-ld"><div class="ll">' + lapTbl(list, false, true) + '</div><div class="lc">' + lapSvg(list) + lapKey(link) + '</div></div>';
   }
   var psOpen = null;   /* session whose laps are unfolded in the session list */
   var dgOpen = {};   /* date groups the user collapsed: key name|date → false */
@@ -4638,7 +4652,7 @@ window.__vlAuto = true;
 
   /* ---------- 📋 대회 결과: LiveRC events of this track (/events/), one event = final results + qual points per class ---------- */
   var ev = { list: null, at: 0, busy: false, err: '', sel: '', cls: '', q: '', data: {}, loading: {}, cbs: {}, fail: {} };
-  var EVK = 'vlEvCache';
+  var EVK = 'vlEvCache', EVV = 5;   /* saved-event format: raise when what an event keeps changes */
   function evCacheGet() { try { return JSON.parse(localStorage.getItem(EVK) || '{}') || {}; } catch (e) { return {}; } }
   function evCachePut(id, d) { if (d && (d.inc || d.incM)) return; try { var o = evCacheGet(); o[id] = d; var ks = Object.keys(o); if (ks.length > 120) ks.sort(function (a, b) { return (o[a].t || 0) - (o[b].t || 0); }).slice(0, ks.length - 120).forEach(function (k) { delete o[k]; }); localStorage.setItem(EVK, JSON.stringify(o)); } catch (e) {} }
   function evListLoad(cb) {
@@ -4764,18 +4778,18 @@ window.__vlAuto = true;
   function evGet(id, cache) {
     if (ev.data[id]) return ev.data[id];
     var c = cache && cache[id];
-    if (c && c.v === 5 && !evIsToday((ev.list || []).filter(function (x) { return x.id === id; })[0])) { ev.data[id] = c; return c; }
+    if (c && c.v === EVV && !evIsToday((ev.list || []).filter(function (x) { return x.id === id; })[0])) { ev.data[id] = c; return c; }
     return null;
   }
   function evLoad(id, cb, force) {
     if (!force && ev.data[id]) { if (cb) cb(ev.data[id]); return; }
-    var c = force ? null : evCacheGet()[id]; if (c && c.v === 3) { ev.data[id] = c; if (cb) cb(c); return; }
+    var c = force ? null : evCacheGet()[id]; if (c && c.v === EVV && !evIsToday((ev.list || []).filter(function (x) { return x.id === id; })[0])) { ev.data[id] = c; if (cb) cb(c); return; }   /* only saves of this format (older ones are read again) */
     if (ev.loading[id]) { if (cb) (ev.cbs[id] = ev.cbs[id] || []).push(cb); return; }   /* already loading (background): tell this caller too when it's done */
     if (!force && ev.fail && Date.now() - (ev.fail[id] || 0) < 30000) return;   /* failed a moment ago (offline): don't retry in a loop */
     ev.loading[id] = 1;
     getDoc('/results/?p=view_event&id=' + id).then(function (doc) {
       var fin = doc.querySelector('a[href*="event_overall_ranking"]'), pts = doc.querySelector('a[href*="view_points"]');
-      var o = { v: 5, t: Date.now(), mlinks: [], name: ((doc.querySelectorAll('h2,h3')[1] || {}).textContent || '').trim(), classes: [], points: {}, multi: {}, multiL: {}, races: {}, mainRaces: [], rows: [], lineups: [], ranks: [],
+      var o = { v: EVV, t: Date.now(), mlinks: [], name: ((doc.querySelectorAll('h2,h3')[1] || {}).textContent || '').trim(), classes: [], points: {}, multi: {}, multiL: {}, races: {}, mainRaces: [], rows: [], lineups: [], ranks: [],
         mains: [].map.call(doc.querySelectorAll('a[href*="view_race_result"]'), function (a) { return a.textContent.replace(/\s+/g, ' ').trim(); }).filter(function (x) { return /main/i.test(x); }) };
       /* the race list: every race with its round ("Main Events", "Qualifier Round 3" …) and time; mains top (latest) first */
       var sec = '';
@@ -6349,7 +6363,7 @@ window.__vlAuto = true;
     var pitDet = function (id) {
       var l = lapList(id); if (pc.laps[id] === undefined) return '<div class="px-wait">랩타임 불러오는 중…</div>'; if (!l) return '<div class="px-wait">랩타임이 없어요</div>';
       var g = cfg.pitPv === 'svg';
-      return '<div class="px-seg"><button data-pv="tbl" class="' + (g ? '' : 'on') + '">📋 랩 표</button><button data-pv="svg" class="' + (g ? 'on' : '') + '">📈 랩타임 그래프</button></div>' + (g ? lapSvg(l, 360, 230) + lapKey('') : lapSum(l) + pracLapTbl(l));
+      return '<div class="px-seg"><button data-pv="tbl" class="' + (g ? '' : 'on') + '">📋 랩 표</button><button data-pv="svg" class="' + (g ? 'on' : '') + '">📈 랩타임 그래프</button></div>' + (g ? lapSvg(l, 360, 230) + lapKey('') : lapSum(l, {}) + pracLapTbl(l));
     };
     var pm = +cfg.projMin || 5;
     var sess = '<div class="vl-lxc"><h5>세션별 요약<small>' + pdate(pxs.day) + (pit ? ' · 누르면 랩 표 / 그래프' : ' · 줄을 누르면 오른쪽에 랩') + '</small></h5><div class="px-sw"><table class="vl-lt px-st' + (pit ? '' : ' vl-one') + '"><thead><tr>' + (pit ? '' : '<th colspan="3" class="tzh">🛞 타이어 · 세션 준비</th>') + '<th>시각</th>' + (showCar ? '<th>차</th>' : '') + '<th class="px-n">랩</th>' + (pit ? '' : '<th>시간</th>') + '<th>베스트</th><th class="px-x">가운데값</th><th>Top 3</th><th class="px-x">' + pm + '분 예상</th><th class="px-x">Consistency</th></tr></thead><tbody>' +
@@ -6364,7 +6378,7 @@ window.__vlAuto = true;
     var sr = dr.filter(function (r) { return r[0] === pxs.sid; })[0], lp = pc.laps[pxs.sid], lapsH;
     if (lp === undefined) lapsH = '<div style="color:#999;padding:10px 2px">랩타임 불러오는 중…</div>';
     else if (!lp || !lp.length) lapsH = '<div style="color:#999;padding:10px 2px">이 세션의 랩타임이 없어요</div>';
-    else { var lst = lp.map(function (v, i) { return { n: i + 1, v: v }; }); lapsH = '<div class="px-g">' + lapSvg(lst, 320, 200) + lapKey('') + '</div>' + lapSum(lst) + '<div class="vl-lts">' + pracLapTbl(lst) + '</div>'; }
+    else { var lst = lp.map(function (v, i) { return { n: i + 1, v: v }; }); lapsH = '<div class="px-g">' + lapSvg(lst, 320, 200) + lapKey('') + '</div>' + lapSum(lst, {}) + '<div class="vl-lts">' + pracLapTbl(lst) + '</div>'; }
     var right = '<div class="vl-lxc"><h5>' + (sr ? esc(sr[4].slice(11, 16)) + ' 세션' : '세션') + '<small>' + (lp ? lp.length + '랩 · ' : '') + '첫 랩 위 · <a href="/practice/?p=view_session&id=' + esc(pxs.sid) + '" target="_blank" rel="noopener" style="color:#8ab4ff">LiveRC ↗</a></small></h5>' + (sr ? tireBlock(sr, TL[sr[0]]) : '') + lapsH + '</div>';
     var dayL = '<div class="vl-lxc px-days"><h5>날짜<small>세션 · 랩 · 베스트</small></h5>' + dl.map(function (d) {
       var x = pstats(days[d]);
