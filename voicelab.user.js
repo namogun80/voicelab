@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.44
+// @version      3.2.45
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 128;   /* = VER below */
-  /* var VER = 128; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 129;   /* = VER below */
+  /* var VER = 129; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -54,7 +54,7 @@ window.__vlAuto = true;
   function main() {
   if (!document.body) return;
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.44';
+  var VERSION = '3.2.45';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -3266,6 +3266,15 @@ window.__vlAuto = true;
     });
     return Object.keys(by).map(function (k) { return by[k]; });
   }
+  /* LiveRC tie-breaker (IFMAR, used for every event): counted scores best first, one by one → counted rounds' laps/time best first */
+  function tbKey(e) { return (e.tbP || []).slice().sort(function (x, y) { return x - y; }).join(','); }
+  function tieCmp(a, b, low) {
+    var pa = a.tbP.slice().sort(function (x, y) { return low ? x - y : y - x; }), pb = b.tbP.slice().sort(function (x, y) { return low ? x - y : y - x; });
+    for (var i = 0; i < Math.min(pa.length, pb.length); i++) if (pa[i] !== pb[i]) { return low ? pa[i] - pb[i] : pb[i] - pa[i]; }
+    var la = a.tbL.filter(Boolean).sort(ltCmp), lb = b.tbL.filter(Boolean).sort(ltCmp);
+    for (var j = 0; j < Math.max(la.length, lb.length); j++) { var c = ltCmp(la[j], lb[j]); if (c) return c; }
+    return 0;
+  }
   function bestOf(e, R) { var b = null, bn = 0; for (var n = 1; n <= R; n++) if (e.r[n] && ltCmp(e.r[n], b) < 0) { b = e.r[n]; bn = n; } return { lt: b, n: bn }; }
   function qualRank(list, R, mode) {
     list.forEach(function (e) { var b = bestOf(e, R); e.best = b.lt; e.bestN = b.n; e.pts = {}; e.tot = 0; e.wait = !e.r[R]; });
@@ -3282,7 +3291,8 @@ window.__vlAuto = true;
         e.drop = {}; ks.forEach(function (k) { if (use.indexOf(k) < 0) e.drop[k] = 1; });
         e.tot = use.reduce(function (t, k) { return t + e.pts[k]; }, 0);
       });
-      return list.filter(function (e) { return Object.keys(e.pts).length; }).sort(function (a, b) { return a.tot !== b.tot ? (PR.low ? a.tot - b.tot : b.tot - a.tot) : ltCmp(a.best, b.best); })
+      list.forEach(function (e) { var ks = Object.keys(e.pts).filter(function (k) { return !e.drop[k]; }); e.tbP = ks.map(function (k) { return e.pts[k]; }); e.tbL = ks.map(function (k) { return e.r[k]; }); });
+      return list.filter(function (e) { return Object.keys(e.pts).length; }).sort(function (a, b) { return a.tot !== b.tot ? (PR.low ? a.tot - b.tot : b.tot - a.tot) : tieCmp(a, b, PR.low) || ltCmp(a.best, b.best); })
         .concat(list.filter(function (e) { return !Object.keys(e.pts).length; }));
     }
     return list.slice().sort(function (a, b) { return ltCmp(a.best, b.best); });
@@ -3647,27 +3657,27 @@ window.__vlAuto = true;
   /* standings: finished legs from the results + the leg on track (live order) */
   function mainStand(c, liveLeg, override) {
     var R = mainRule(c), K = mainBestK(c), by = {}, nLegs = Math.max(c.mains.filter(function (m) { return m.leg > 0; }).length, c.multi ? c.multi.of : 0);
-    var get = function (nm) { var k = nmKey(nm); return by[k] || (by[k] = { name: nm, legs: [], L: 0, T: 0, est: {} }); };
+    var get = function (nm) { var k = nmKey(nm); return by[k] || (by[k] = { name: nm, legs: [], lt: [], L: 0, T: 0, est: {} }); };
     var doneN = c.multi ? c.multi.done : 0;
-    if (c.multi) c.multi.rows.forEach(function (r) { var e = get(r.name); e.off = r.pos; for (var i = 0; i < doneN; i++) if (r.legs[i]) { e.legs[i] = r.legs[i].pts; e.L += r.legs[i].L; e.T += r.legs[i].T; } });
+    if (c.multi) c.multi.rows.forEach(function (r) { var e = get(r.name); e.off = r.pos; for (var i = 0; i < doneN; i++) if (r.legs[i]) { e.legs[i] = r.legs[i].pts; e.lt[i] = r.legs[i].L ? { L: r.legs[i].L, T: r.legs[i].T } : null; e.L += r.legs[i].L; e.T += r.legs[i].T; } });
     var li = -1;
     if (liveLeg && liveLeg.length) {
       li = doneN;
       var order = override || liveLeg;
-      order.forEach(function (x, i) { var e = get(x.name); e.legs[li] = R.at(i + 1); e.est[li] = true; e.L += x.L || 0; e.T += x.T || 0; e.live = true; e.lpos = i + 1; e.voice = x.voice; });
+      order.forEach(function (x, i) { var e = get(x.name); e.legs[li] = R.at(i + 1); e.est[li] = true; e.lt[li] = x.L ? { L: x.L, T: x.T || 0 } : null; e.L += x.L || 0; e.T += x.T || 0; e.live = true; e.lpos = i + 1; e.voice = x.voice; });
     }
     var arr = Object.keys(by).map(function (k) {
       var e = by[k], got = e.legs.map(function (v, i) { return { v: v, i: i }; }).filter(function (x) { return x.v !== undefined; });
       got.sort(function (a, b) { return R.low ? a.v - b.v : b.v - a.v; });
       var use = got.slice(0, Math.min(K, got.length)); e.use = {}; use.forEach(function (x) { e.use[x.i] = 1; });
-      e.tot = use.reduce(function (s, x) { return s + x.v; }, 0); e.n = got.length; return e;
+      e.tot = use.reduce(function (s, x) { return s + x.v; }, 0); e.n = got.length; e.tbP = use.map(function (x) { return x.v; }); e.tbL = use.map(function (x) { return e.lt[x.i]; }); return e;
     });
     var allDone = doneN && doneN >= nLegs && li < 0;
     arr.sort(function (a, b) {
       if (allDone && a.off && b.off) return a.off - b.off;   /* final: the event's own order (its tie-breaker) */
       if (b.n !== a.n) return b.n - a.n;
       if (a.tot !== b.tot) return R.low ? a.tot - b.tot : b.tot - a.tot;
-      return b.L !== a.L ? b.L - a.L : a.T - b.T;
+      return tieCmp(a, b, R.low) || (b.L !== a.L ? b.L - a.L : a.T - b.T);
     });
     return { list: arr, rule: R, K: K, nLegs: nLegs, done: doneN, li: li };
   }
@@ -3850,7 +3860,7 @@ window.__vlAuto = true;
       var t2 = '<div class="vl-qs"><div class="vl-qsh">포인트 합계 예상 순위 <small>— 합계 ' + (PR.low ? '적은' : '많은') + ' 순' + (PR.best ? ' · 좋은 ' + PR.best + '라운드만' : '') + ' · 동점이면 최고 랩/시간</small></div><table class="vl-qt"><tr><th>예상</th><th>변동</th><th class="vl-qn">NAME</th>' + rs.map(function (n) { return '<th>R' + n + '</th>'; }).join('') + '<th>합계</th><th>최고 기록</th></tr>' +
         now.map(function (e, i) {
           var has = Object.keys(e.pts).length, tie = has && !e.wait && now.filter(function (x) { return Object.keys(x.pts).length && !x.wait && x.tot === e.tot; });
-          var tieTxt = tie && tie.length > 1 ? '<small class="vl-qtie">동점 ' + e.tot + ' → 기록 ' + (tie.indexOf(e) + 1) + '위</small>' : '';
+          var tieTxt = tie && tie.length > 1 ? '<small class="vl-qtie">동점 ' + e.tot + ' → ' + (tie.some(function (x) { return x !== e && tbKey(x) === tbKey(e); }) ? '기록' : '포인트') + ' ' + (tie.indexOf(e) + 1) + '위</small>' : '';
           return '<tr' + rowCls(e) + '><td class="vl-qp">' + (has ? i + 1 : '-') + '</td>' + chg(e, i) + nmCell(e, i === 0 && has) +
             rs.map(function (n) { return e.pts[n] !== undefined ? '<td class="' + (e.est[n] ? 'vl-qe' : '') + (e.drop && e.drop[n] ? ' vl-qx' : '') + '"' + (e.drop && e.drop[n] ? ' title="합계에 안 들어감 (좋은 ' + qd.bestN + '라운드만)"' : '') + '>' + e.pts[n] + '</td>' : '<td class="vl-qw">' + (n === R ? '대기' : '-') + '</td>'; }).join('') +
             '<td><b>' + (has ? e.tot + (e.wait ? '+' : '') : '-') + '</b></td><td>' + (e.best ? esc(e.best.s) : '-') + tieTxt + '</td></tr>';
@@ -5619,9 +5629,22 @@ window.__vlAuto = true;
     return h + '</div>';
   }
   function tAll(rows) {   /* sid → timeline info, for every owner in these rows */
-    var by = {}, o = {}; rows.forEach(function (r) { var ow = tOwner(r[1]); (by[ow] = by[ow] || []).push(r); });
+    var ps = {}; rows.forEach(function (r) { ps[pKey(r[1])] = 1; });
+    var all = rows; try { Object.keys(ps).forEach(function (pk) { all = tMerge(all, tRecRows(pk)); }); } catch (e) {}   /* saved sessions too: counts don't depend on what is loaded */
+    var by = {}, o = {}; all.forEach(function (r) { var ow = tOwner(r[1]); (by[ow] = by[ow] || []).push(r); });
     Object.keys(by).forEach(function (ow) { var tl = tireTL(ow, by[ow]); Object.keys(tl).forEach(function (s) { tl[s].ow = ow; o[s] = tl[s]; }); });
-    try { tRecSave(rows, o); } catch (e) {}
+    /* one tire = one count: uses · laps · time over all cars of the driver (which tire a car runs stays per car) */
+    var at = {}, pp = {}; all.forEach(function (r) { at[r[0]] = r[4]; });
+    Object.keys(o).forEach(function (sid) { var p = o[sid].ow.split('|')[0]; (pp[p] = pp[p] || []).push(sid); });
+    Object.keys(pp).forEach(function (p) {
+      var c = {}, L = {}, T = {}, rw = {}; all.forEach(function (r) { rw[r[0]] = r; });
+      pp[p].sort(function (a, b) { return at[a] < at[b] ? -1 : at[a] > at[b] ? 1 : 0; }).forEach(function (sid) {
+        var x = o[sid], t = x.t, r = rw[sid]; if (!t) return;
+        c[t] = (c[t] || 0) + 1; L[t] = (L[t] || 0) + (+r[5] || 0); T[t] = (T[t] || 0) + (secs(r[6]) || 0);
+        x.k = c[t]; x.cl = L[t]; x.ct = T[t]; x.again = x.exp && x.k > 1;
+      });
+    });
+    try { tRecSave(all, o); } catch (e) {}
     return o;
   }
   /* 💾 every session run on a tire is kept with its laps (cfg.tireSess, synced) — the 🛞 tab works without loading practice or results */
@@ -5659,7 +5682,8 @@ window.__vlAuto = true;
     var all = tMerge(fresh, tRecRows(pk)), cars = {}, carN = {};
     all.forEach(function (r) { var c = splitName(r[1]).c, k = c.toLowerCase(); if (!c) return; cars[k] = cars[k] || c; carN[k] = (carN[k] || 0) + 1; });
     var CAR = cars[cfg.car] ? cfg.car : '', per = cfg.tirePer || 'all', lim = per === 'all' ? '' : addDays(todayS(), -(+per));
-    var rows = all.filter(function (r) { return (!CAR || splitName(r[1]).c.toLowerCase() === CAR) && (!lim || r[4].slice(0, 10) >= lim); }).sort(function (a, b) { return a[4] < b[4] ? -1 : 1; });
+    var visF = function (r) { return (!CAR || splitName(r[1]).c.toLowerCase() === CAR) && (!lim || r[4].slice(0, 10) >= lim); };
+    var rows = all.filter(visF);
     var saved = tRecRows(pk).filter(function (r) { return !CAR || splitName(r[1]).c.toLowerCase() === CAR; }), nR = saved.filter(isRace).length, last = saved.map(function (r) { return r[4]; }).sort().pop() || '';
     var busy = prac.busy || prac.aBusy || (tFetchAt && Date.now() - tFetchAt < 4000);
     var h = '<div class="vl-ttop2"><b class="h">🛞 타이어</b><span class="k">선수</span><button class="pc" data-dpk="1">🏎 ' + esc(name) + ' ▾</button>' +
@@ -5668,7 +5692,8 @@ window.__vlAuto = true;
       '<div class="vl-tsave">💾 저장된 세션 기록 <b>' + saved.length + '개</b> (연습 ' + (saved.length - nR) + ' · 대회 ' + nR + ')' + (last ? ' · 마지막 <b>' + esc(last.slice(5, 16).replace('-', '/')) + '</b>' : '') + ' · ☁ 드라이브 동기화' +
       '<button class="tbtn" data-tfetch="1"' + (busy ? ' disabled' : '') + '>' + (busy ? '⏳ 가져오는 중…' : '🔄 새 세션 가져오기') + '</button></div>';
     if (!rows.length) { box.innerHTML = h + '<div class="vl-pnone">아직 타이어를 등록한 세션이 없어요. 연습 기록에서 세션에 타이어를 고르거나 🔄 새 세션 가져오기를 눌러 주세요.</div>'; return; }
-    box.innerHTML = h + renderTireTab(name, rows, false) + tUndoH(); oneFit(box);
+    all.sort(function (a, b) { return a[4] < b[4] ? -1 : 1; });
+    box.innerHTML = h + renderTireTab(name, all, false, CAR || lim ? visF : null) + tUndoH(); oneFit(box);
   }
 
   function tSet(owner, key, at, tid) { tSnap(); cfg.tireOf = cfg.tireOf || {}; var m = cfg.tireOf[owner] = cfg.tireOf[owner] || {}; if (tid) { var old = m[key]; m[key] = { t: tid, at: at }; if (tid === '~' && old && old.t === '~') { m[key].mk = old.mk; m[key].nm = old.nm; m[key].cp = old.cp; } } else delete m[key]; tSave(); }
@@ -5857,7 +5882,7 @@ window.__vlAuto = true;
     return '<div class="vl-lxc"><h5>🕒 하루 흐름 · ' + pdate(day) + ' 모든 세션 가운데값<small>타이어 색 · 위 = 빠름</small></h5><svg viewBox="0 0 ' + W + ' ' + H + '">' + g + '</svg><div class="tw">트랙이 하루 동안 빨라지거나 느려지면 타이어 그래프도 같이 움직여요 — 마모는 같은 시간대 다른 타이어와 같이 보세요.</div></div>';
   }
   /* the 🛞 tire tab (PC · iPad and Pit) */
-  function renderTireTab(name, rows, pit) {
+  function renderTireTab(name, rows, pit, vis) {
     var TL = tAll(rows); tUseC = {}; rows.forEach(function (r) { var x = TL[r[0]]; if (x && x.t) tUseC[x.t] = (tUseC[x.t] || 0) + 1; });
     var hasRace = rows.some(isRace), rowsA = rows; if (hasRace && cfg.tireRace === 'prac') rows = rows.filter(function (r) { return !isRace(r); });
     var R = tRecommend(rows, TL), C = lapCols(), F = cfg.tireF || 'use';
@@ -5919,10 +5944,11 @@ window.__vlAuto = true;
       /* sessions driven on this tire */
       var rowsAll = rows.slice().sort(function (a, b) { return a[4] < b[4] ? -1 : 1; });
       var betw = function (r0, r1) { if (!r0) return ''; var o = {}; rowsAll.forEach(function (q) { if (q[4] > r0[4] && q[4] < r1[4] && tOwner(q[1]) === tOwner(r1[1])) { var x = TL[q[0]]; var k = x && x.t ? x.t : x && x.nmo ? '~' : '-'; o[k] = (o[k] || 0) + 1; } }); return Object.keys(o).map(function (k) { var q = tireById(k); return q ? tChip(q, '#' + (q.no || 1) + ' ' + o[k] + '세션', true) : k === '~' ? '<span class="vl-tc nmo">📝 ' + o[k] + '세션</span>' : '<span class="mut">없음 ' + o[k] + '</span>'; }).join(' '); };
-      var rowsH = ss.map(function (r, i) {
-        var x = TL[r[0]], pj = projOf(r[0]), pjs = pj ? pj.n + '/' + Math.floor(pj.t / 60) + ':' + ('0' + (pj.t % 60).toFixed(1)).slice(-4) : '-', b = betw(ss[i - 1], r), f = secs(r[7]), ls = lapStat(r[0]), me = ls ? ls.med : NaN;
+      var ssV = vis ? ss.filter(vis) : ss;
+      var rowsH = ssV.map(function (r) { var i = ss.indexOf(r);
+        var x = TL[r[0]], pj = projOf(r[0]), pjs = pj ? pj.n + '/' + Math.floor(pj.t / 60) + ':' + ('0' + (pj.t % 60).toFixed(1)).slice(-4) : '-', b = betw(ss[ss.indexOf(r) - 1], r), f = secs(r[7]), ls = lapStat(r[0]), me = ls ? ls.med : NaN;
         var bs = f > 0 && Math.abs(f - st.best) < 0.0005 ? ' style="color:' + C.B + ';font-weight:800"' : '', top = wr && wr.li !== wr.bi && i === wr.bi, nh = tNearH(r, rows, TL, me, pit);
-        var op = tNx === r[0], det = op ? tNearDet(r, ss[i - 1], ss[i - 1] && TL[ss[i - 1][0]] ? TL[ss[i - 1][0]].k : i, rows, TL) : '', tnx = ' data-tnx="' + esc(r[0]) + '"';
+        var op = tNx === r[0], det = op ? tNearDet(r, ss[ss.indexOf(r) - 1], ss[ss.indexOf(r) - 1] && TL[ss[ss.indexOf(r) - 1][0]] ? TL[ss[ss.indexOf(r) - 1][0]].k : i, rows, TL) : '', tnx = ' data-tnx="' + esc(r[0]) + '"';
         var medH = ls === undefined ? '…' : me > 0 ? '<b>' + me.toFixed(3) + '</b>' + (top ? ' ★' : '') : '-';
         var kk = x ? x.k : i + 1, rcH = isRace(r) ? '<div class="vl-race">🏁 ' + esc(r[9].ev) + ' · ' + esc(r[9].t) + ' · ' + r[9].pos + '위</div>' : '';
         var cuL = x ? x.cl : 0, cuT = x ? x.ct : 0;
@@ -6107,9 +6133,9 @@ window.__vlAuto = true;
     var races0 = mrRows(name).filter(function (r) { return pKey(r[1]) === pk0; }), racesC = races0.filter(function (r) { return !CAR || splitName(r[1]).c.toLowerCase() === CAR; }), allT = mine0.concat(races0);
     var TL = tAll(allT); tUseC = {}; allT.forEach(function (r) { var x = TL[r[0]]; if (x && x.t) tUseC[x.t] = (tUseC[x.t] || 0) + 1; });
     var ptab = '<div class="px-seg vl-ptab"><button data-ptab="ses" class="' + (cfg.pxTab !== 'tire' ? 'on' : '') + '">📊 세션</button><button data-ptab="tire" class="' + (cfg.pxTab === 'tire' ? 'on' : '') + '">🛞 타이어 ' + tires().filter(function (t) { return !t.ret; }).length + '</button></div>';
-    var tRows = tMerge(my.concat(racesC), tRecRows(pk0).filter(function (r) { return !CAR || splitName(r[1]).c.toLowerCase() === CAR; })).sort(function (a, b) { return a[4] < b[4] ? -1 : 1; });
+    var tRows = tMerge(mine0.concat(races0), tRecRows(pk0)).sort(function (a, b) { return a[4] < b[4] ? -1 : 1; }), tVis = CAR ? function (r) { return splitName(r[1]).c.toLowerCase() === CAR; } : null;
     if (cfg.pxTab === 'tire' && lxTire()) cfg.pxTab = 'ses';
-    if (cfg.pxTab === 'tire') { box.innerHTML = (pit ? '<div class="vl-plx pit">' + carBar + ptab + renderTireTab(name, tRows, true) + '</div>' : carBar + ptab + renderTireTab(name, my.concat(racesC), false)) + tUndoH(); oneFit(box); return; }
+    if (cfg.pxTab === 'tire') { box.innerHTML = (pit ? '<div class="vl-plx pit">' + carBar + ptab + renderTireTab(name, tRows, true, tVis) + '</div>' : carBar + ptab + renderTireTab(name, tRows, false, tVis)) + tUndoH(); oneFit(box); return; }
     var nowL = tNowLine(tOwner(my[my.length - 1][1]), allT, TL, pit);
     prac.sum = name + (CAR ? ' (' + cars[CAR] + ')' : '') + ' · 연습한 날 ' + dl.length + '일 · 세션 ' + my.length + '개 · 총 ' + all.laps + '랩 · 총 ' + hms(all.time);
     if (prac.sum && !prac.aBusy) pstat(prac.sum);
