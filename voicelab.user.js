@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.53
+// @version      3.2.54
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 137;   /* = VER below */
-  /* var VER = 137; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 138;   /* = VER below */
+  /* var VER = 138; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.53';
+  var VERSION = '3.2.54';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -1008,6 +1008,7 @@ window.__vlAuto = true;
     root.classList.toggle('full', on);
     root.classList.toggle('vl-lx', on && isLx());
     try { ovPlace(); } catch (e) {}
+    clearTimeout(pxGT); pxGT = setTimeout(function () { try { pxGFit(); } catch (e) {} }, 60);
     root.classList.toggle('vl-lxmd', on && isLx() && (W.innerWidth || 0) < 1300);
     root.classList.toggle('vl-lxall', !!cfg.lxAll);
     try { navApply(); } catch (e) {}
@@ -4456,6 +4457,18 @@ window.__vlAuto = true;
       '<div class="lsb"><i style="width:' + (nb / tot * 100) + '%;background:' + C.B + '"></i><i style="width:' + (nn / tot * 100) + '%;background:' + C.N + '"></i><i style="width:' + (nf / tot * 100) + '%;background:' + C.F + '"></i></div></div>';
   }
   /* chart in the same colours: x = lap, faster higher; values outside the range sit on the edge as hollow dots */
+  /* practice lap graph: redrawn at the box's real width; its height fits what is left of the first screen below it (legend included), never taller than 0.6 × width, at least 240px — text 13px, dots ×1.6 */
+  var pxGL = null, pxGT = 0;
+  function pxGFit() {
+    var g = root.querySelector('.px-gbig'), sv = g && g.querySelector('svg'); if (!sv || !pxGL || !g.offsetWidth) return;
+    var w = Math.round(g.clientWidth), sc = (g.getBoundingClientRect().width / (g.offsetWidth || 1)) || 1, bd = $('vl_body'), top = sv.getBoundingClientRect().top + (bd ? bd.scrollTop : 0);
+    var h = Math.round(Math.max(240, Math.min(innerHeight - top - 44, w * sc * 0.6)) / sc);
+    if (w < 200) return; var t = document.createElement('div'); t.innerHTML = lapSvg(pxGL, w, h); var n = t.querySelector('svg'); if (!n) return;
+    [].forEach.call(n.querySelectorAll('text'), function (e) { e.setAttribute('font-size', Math.max(13, (+e.getAttribute('font-size') || 10) + 3)); });
+    [].forEach.call(n.querySelectorAll('circle'), function (e) { e.setAttribute('r', (+e.getAttribute('r') || 3) * 1.6); });
+    n.style.maxWidth = w + 'px'; sv.replaceWith(n);
+  }
+  window.addEventListener('resize', function () { clearTimeout(pxGT); pxGT = setTimeout(function () { try { pxGFit(); } catch (e) {} }, 200); });
   function lapSvg(list, W2, H) {
     W2 = W2 || 420; H = H || 220;
     var C = lapCols(), best = lapBest(list), L = 50, R = 10, T = 10, B = 24;
@@ -6467,7 +6480,7 @@ window.__vlAuto = true;
       var srq = sr ? lapStat(sr[0]) : null, scs = sr ? pc.cons[sr[0]] : null;
       var meta = sr ? [splitName(sr[1]).c, (+sr[5] || 0) + '랩', sr[6] ? '시간 ' + sr[6] : '', srq ? '가운데값 ' + fmtS(srq.med) : '', scs ? 'Consistency ' + scs + '%' : ''].filter(Boolean).join(' · ') : '';
       var lapsA = lp === undefined ? '<div style="color:#999;padding:10px 2px">랩타임 불러오는 중…</div>' : !lp || !lp.length ? '<div style="color:#999;padding:10px 2px">이 세션의 랩타임이 없어요</div>' :
-        (function () { var l2 = lp.map(function (v, i) { return { n: i + 1, v: v }; }); var gH = '<div class="px-g px-gbig"><h6>📈 랩타임 · 위 = 빠름 · 점선 = 베스트 + ' + lapCols().dev + '초</h6>' + lapSvg(l2, 380, 280) + lapKey('') + '</div>', tH = '<div class="vl-lts">' + pracLapTbl(l2) + '</div>';
+        (function () { var l2 = lp.map(function (v, i) { return { n: i + 1, v: v }; }); pxGL = l2; setTimeout(pxGFit, 0); var gH = '<div class="px-g px-gbig"><h6>📈 랩타임 · 위 = 빠름 · 점선 = 베스트 + ' + lapCols().dev + '초</h6>' + lapSvg(l2, 380, 280) + lapKey('') + '</div>', tH = '<div class="vl-lts">' + pracLapTbl(l2) + '</div>';
           if (root.classList.contains('vl-lxmd')) { var g1 = cfg.pitPv === 'svg'; return lapSum(l2, {}) + '<div class="px-seg"><button data-pv="tbl" class="' + (g1 ? '' : 'on') + '">📋 랩 표</button><button data-pv="svg" class="' + (g1 ? 'on' : '') + '">📈 랩타임 그래프</button></div>' + (g1 ? gH : tH); }   /* iPad: one at a time, like Pit */
           return lapSum(l2, {}) + '<div class="px-split">' + gH + tH + '</div>'; })();
       var xT = sr ? TL[sr[0]] : null; if (sr && (tPick === sr[0] || (xT && xT.nmo && !xT.nmo.nm))) pxTO[sr[0]] = 1;   /* once opened to change it, stays open until ▴ 접기 */
