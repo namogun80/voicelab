@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 141;   /* = VER below */
-  /* var VER = 141; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 142;   /* = VER below */
+  /* var VER = 142; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.57';
+  var VERSION = '3.2.58';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -234,6 +234,7 @@
     '#vl_upddot{display:none;position:absolute;top:6px;right:2px;width:9px;height:9px;border-radius:50%;background:#ff5252;box-shadow:0 0 0 2px #111}#vl_upddot.on{display:block}' +
     '#vl_unl{display:none;background:#3a2a06;border-bottom:1px solid #6a5212;color:#ffd54a;font-weight:800;font-size:14px;padding:8px 12px;text-align:center;cursor:pointer}#vl_unl.on{display:block}' +
     '#vl_go .vl-ps{display:none}@media (max-width:430px){#vl_go .vl-pl{display:none}#vl_go .vl-ps{display:inline}#vl_go.vl-st{padding:5px 8px !important}}@media (max-width:350px){#vl_go.vl-st{padding:4px 5px !important;font-size:12px !important}}#vl_go.vl-st{border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800;border:1px solid transparent}#vl_go.vl-st.on{background:#123a22 !important;color:#3ddc84 !important;border-color:#2f6b3d}#vl_go.vl-st.mu{background:#3a1a1a !important;color:#ff9a9a !important;border-color:#6b2f2f}#vl_go.vl-st.no{background:#2a2a30 !important;color:#999 !important;border-color:#444}' +
+    '.vl-trmx{display:inline-flex;align-items:center;border:1px solid #33406a;border-radius:999px;overflow:hidden}.vl-trmx button{background:#182036;color:#fff;border:0;padding:4px 12px;font-size:16px;cursor:pointer}.vl-trmx b{padding:0 12px}' +
     '#vl_upd .ub{padding:6px 12px;border-radius:8px;border:1px solid #555;background:#2a2a32;color:#fff;font-size:14px;font-weight:700;cursor:pointer}#vl_upd .ub.go{background:#3ddc84;color:#06240f;border:0;font-weight:800}#vl_updi .nw{margin-top:8px;background:#16261a;border:1px solid #2f6b3d;border-radius:10px;padding:8px 10px;line-height:1.6}#vl_updi ul{margin:4px 0 6px 18px;padding:0;color:#ddd;font-size:13px}' +
     '#vl_qual .vl-qmore{display:none}#vl_panel.wide #vl_qual .vl-qbox.vl-qo{max-width:none}#vl_panel.wide #vl_qual .vl-qo .vl-qt{width:100%}' +
     '#vl_panel.wide #vl_qual .vl-qsc{max-height:var(--qh,none);overflow:auto;overscroll-behavior:contain}#vl_panel.wide #vl_qual .vl-qsc .vl-qt tr:first-child th{position:sticky;top:0;z-index:2}' +
@@ -909,6 +910,7 @@
     '<div style="color:#999;font-size:12px;margin-top:4px">레이스 보드 랩타임 표 · 세션 랩타임 · PC 앱 저장된 기록에 공통</div></div>' +
     '</div></div>' +
     '<div class="sec grp" data-g="gen"><div class="gh"><span class="ar"></span><span class="sech">⚙ 일반</span><span class="gs" id="vl_gs_gen"></span></div><div class="gb">' +
+    '<div id="vl_trmx" style="display:none;margin:4px 0 10px;padding:10px 12px;border:1px solid #2c3a62;border-radius:10px"><div style="font-weight:700;margin-bottom:6px">📍 최근 트랙 <small style="color:#9aa4b8;font-weight:400">PC 앱</small></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">첫 화면 · 트랙 탭 최근 트랙 <span class="vl-trmx"><button data-trmx="-1">−</button><b id="vl_trmxn">5개</b><button data-trmx="1">+</button></span><small id="vl_trmxl" style="color:#9aa4b8"></small></div></div>' +
     '<div class="gap" id="vl_upd"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">🔄 업데이트</b><span style="color:#bbb" id="vl_updv"></span><button class="ub" id="vl_updb" style="margin-left:auto">업데이트 확인</button></div><div id="vl_updi"></div>' +
     '<div style="margin-top:6px;color:#999;font-size:12px">하루 한 번 자동으로 확인하고, 새 버전이 있으면 ⚙ 설정 탭에 빨간 점 · Tampermonkey 자동 업데이트도 그대로</div></div>' +
     '<div class="gap" id="vl_keys"><b style="font-size:15px">⌨ 단축키</b> <span style="color:#b8c0d0;font-size:13px">PC · 아이패드 키보드 · 입력 칸에 쓰는 중에는 안 됨</span><table class="vl-keyt">' + [['1', 'Live Race'], ['2', '대회 결과'], ['3', '연습 기록'], ['4', '타이어'], ['↑ ↓', '연습 기록: 이전 · 다음 세션'], ['← →', '연습 기록: 이전 · 다음 날짜'], ['F', '창 모드 ↔ 전체 화면'], ['M', '왼쪽 메뉴 접기 → 숨기기 → 펼치기'], ['+ / −', '확대 · 축소 10%'], ['S', '선수 찾기'], ['Esc', '열린 창 닫기 · 없으면 고른 선수 해제']].map(function (k) { return '<tr><td><kbd>' + k[0] + '</kbd></td><td>' + k[1] + '</td></tr>'; }).join('') + '</table>' +
@@ -1037,6 +1039,14 @@
     w.textContent = '⚠ 예전 버전 보이스랩이 함께 실행 중입니다. 설정이 적용되지 않거나 안내가 두 번 나올 수 있어요. Tampermonkey 대시보드에서 예전 “보이스랩” 스크립트를 삭제(또는 끄기)한 뒤 페이지를 새로고침하세요.';
     w.style.display = '';
   }
+  /* recent tracks count (PC app): first screen chips + track tab list, 1–10 */
+  function trkMax() { var n = Math.round(+cfg.trkMax || 5); return Math.max(1, Math.min(10, n)); }
+  function trmxPaint() {
+    var bx = $('vl_trmx'); if (!bx) return; var ok = !!(DESK && DESK.setRecentMax); bx.style.display = ok ? '' : 'none'; if (!ok) return;
+    $('vl_trmxn').textContent = trkMax() + '개';
+    var L = []; try { L = DESK.recentTracks() || []; } catch (e) {} $('vl_trmxl').textContent = '1 ~ 10' + (L.length ? ' · 지금: ' + L.slice(0, trkMax()).join(' · ') : '');
+  }
+  function trmxSet(n) { cfg.trkMax = Math.max(1, Math.min(10, n)); cfg.trkRecent = (cfg.trkRecent || []).slice(0, cfg.trkMax); save(); try { DESK.setRecentMax(cfg.trkMax); } catch (e) {} trmxPaint(); }
   function setTab(t) {
     if (pracOnly && t === 'board') { if (curTrk) location.href = 'https://' + curTrk + '.liverc.com/live/scoring/#vl-trk=' + (cfg.trkRecent || []).join(',') + syncHash(); return; }   /* this page has no live data: go to the track's live scoring */
     if (t === 'trk' && !trkOnly && cfg.tab !== 'trk') thPg = (pracOnly || cfg.tab === 'prac') ? 'prac' : 'board';   /* where a picked track opens */
@@ -1056,6 +1066,7 @@
     if (cfg.tab === 'tire') try { renderTireMain(); } catch (e) {}
     root.querySelectorAll('#vl_pitbar button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === cfg.tab); });
     if (cfg.tab === 'res') try { renderRes(); } catch (e) {}
+    if (cfg.tab === 'set') try { trmxPaint(); } catch (e) {}
     if (cfg.tab === 'my') try { renderMy(); } catch (e) {}
     if (cfg.tab === 'main') try { renderMain(true); } catch (e) {}
     if (cfg.tab === 'trk') try { if (trkOnly) tkOpen(); else renderTrk(); } catch (e) {}
@@ -1096,6 +1107,8 @@
   };
   $('vl_rbh').addEventListener('click', function (e) { var th = e.target.closest ? e.target.closest('th') : null; if (th) onSort(th.getAttribute('data-k')); });
   root.querySelectorAll('#vl_head .tab').forEach(function (b) { b.onclick = function () { setTab(b.getAttribute('data-tab')); }; });
+  root.querySelectorAll('[data-trmx]').forEach(function (b) { b.onclick = function () { trmxSet(trkMax() + (+b.getAttribute('data-trmx'))); }; });
+  try { if (DESK && DESK.setRecentMax) DESK.setRecentMax(trkMax()); } catch (e) {}   /* keep the app's first-screen list the same size */
   function setWide() { panel.classList.toggle('wide', W.innerWidth > 640); try { fitWidths(); fitPrac(); } catch (e) {} }
   try { W.addEventListener('resize', function () { setWide(); fit(); renderRaceBoard(true); }); } catch (e) {}
 
@@ -1573,7 +1586,7 @@
   if (curTrk && curTrk !== 'www' && curTrk !== 'live') {
     var seenT = {};
     cfg.trkRecent = (hm ? hm[1].toLowerCase().split(',').filter(Boolean) : []).length ? [curTrk].concat(hm[1].toLowerCase().split(',')) : [curTrk].concat(cfg.trkRecent || []);
-    cfg.trkRecent = cfg.trkRecent.filter(function (t) { if (!t || seenT[t]) return false; seenT[t] = 1; return true; }).slice(0, 5); save();
+    cfg.trkRecent = cfg.trkRecent.filter(function (t) { if (!t || seenT[t]) return false; seenT[t] = 1; return true; }).slice(0, trkMax()); save();
   }
   function trkHash(list) {
     return '#vl-trk=' + list.join(',') + ((cfg.trkFav || []).length ? '&vl-fav=' + cfg.trkFav.join(',') : '');
@@ -1582,13 +1595,13 @@
     t = String(t || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\.liverc\.com.*$/, '').replace(/[^a-z0-9-]/g, '');
     if (!t) return;
     var prac = pg ? pg === 'prac' : (pracOnly || cfg.tab === 'prac');
-    var keep = [t].concat(cfg.trkRecent || []).filter(function (x, i, a) { return x !== 'live' && a.indexOf(x) === i; }).slice(0, 5);
+    var keep = [t].concat(cfg.trkRecent || []).filter(function (x, i, a) { return x !== 'live' && a.indexOf(x) === i; }).slice(0, trkMax());
     location.href = 'https://' + t + '.liverc.com' + (prac ? '/practice/' : '/live/scoring/') + trkHash(keep) + syncHash();
   }
   /* 📍 트랙 tab on a track's page: open LiveRC's track list, where VoiceLab becomes the picker */
   function trkPick(pg) {
     pg = pg || ((pracOnly || cfg.tab === 'prac') ? 'prac' : 'board');
-    location.href = 'https://live.liverc.com/' + trkHash((cfg.trkRecent || []).filter(function (x) { return x !== 'live'; }).slice(0, 5)) + (curTrk && curTrk !== 'live' ? '&vl-from=' + curTrk : '') + '&vl-pg=' + pg + syncHash();
+    location.href = 'https://live.liverc.com/' + trkHash((cfg.trkRecent || []).filter(function (x) { return x !== 'live'; }).slice(0, trkMax())) + (curTrk && curTrk !== 'live' ? '&vl-from=' + curTrk : '') + '&vl-pg=' + pg + syncHash();
   }
   /* 📍 트랙 tab on a track's page: shows the current track, favourites/recents and the full-list button — nothing moves until one of those is pressed */
   var thPg = 'board';
