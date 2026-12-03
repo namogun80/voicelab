@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.55
+// @version      3.2.56
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 139;   /* = VER below */
-  /* var VER = 139; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 140;   /* = VER below */
+  /* var VER = 140; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.55';
+  var VERSION = '3.2.56';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -731,9 +731,9 @@ window.__vlAuto = true;
 
   css.textContent +=
     '#vl_ovt{display:none;flex:1 1 0;min-width:0;align-self:stretch;flex-direction:column;justify-content:center;gap:3px;margin:0 14px;padding:2px 12px;border-left:1px solid #2a3350;border-right:1px solid #2a3350;font-size:15px;color:#dfe4ee;white-space:nowrap;overflow:hidden;height:96px;box-sizing:border-box}' +
-    '#vl_ovt .ov-h{font-size:13px;color:#9aa4b8}#vl_ovt .ov-r{display:flex;align-items:center;gap:6px;height:22px;min-width:0}#vl_ovt .ov-l{color:#9aa4b8;min-width:34px}#vl_ovt .ov-n{color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}#vl_ovt .ov-r .vl-cn{margin:0}' +
+    '#vl_ovt .ov-h{font-size:13px;color:#9aa4b8}#vl_ovt .ov-g{display:grid;grid-template-columns:auto auto minmax(0,max-content) auto auto minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:center;min-width:0}#vl_ovt .ov-r{display:contents}#vl_ovt .ov-g>.ov-r>*{height:22px;display:flex;align-items:center;min-width:0}#vl_ovt .ov-c,#vl_ovt .ov-b{gap:3px}#vl_ovt .ov-a{color:#9aa4b8}#vl_ovt .ov-l{color:#9aa4b8;min-width:34px}#vl_ovt .ov-n{color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block!important;line-height:22px}#vl_ovt .ov-r .vl-cn{margin:0}' +
     '#vl_ovt .ov-p{white-space:nowrap}#vl_ovt .ov-p em{font-style:normal;color:#3ddc84;font-weight:800}#vl_ovt .ov-b{color:#9aa4b8;display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;min-width:0}#vl_ovt .ov-bn{color:#b8c0d0;font-size:14px;margin:0 3px 0 1px}' +
-    '#vl_ovt .ov-r.mine .ov-n{color:#ffb070}#vl_ovt .ov-r.new{box-shadow:inset 3px 0 #3ddc84;padding-left:6px}#vl_ovt .ov-e{color:#9aa4b8;line-height:22px}' +
+    '#vl_ovt .ov-r.mine .ov-n{color:#ffb070}#vl_ovt .ov-r.new .ov-l{box-shadow:inset 3px 0 #3ddc84;padding-left:6px}#vl_ovt .ov-e{color:#9aa4b8;line-height:22px}' +
     '#vl_root.vl-lx #vl_hdr.vl-hov>div:first-child{flex:0 1 auto;max-width:min(36%,560px);min-width:0}#vl_root.vl-lx #vl_hdr.vl-hov #vl_rnd{white-space:normal}' +
     '#vl_rb td.c-rem{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.vl-rmc{color:#7fd4ff;font-weight:700}.vl-rmc.lo{color:#ff7a7a}.vl-rmc.wait,.vl-rmc.na{color:#9aa4b8;font-weight:500}' +
     '.rs-off{background:#2a2410;border:1px solid #ffd54a;color:#ffe9a3;border-radius:8px;padding:6px 8px;font-size:13px;margin-bottom:6px}' +
@@ -2953,11 +2953,11 @@ window.__vlAuto = true;
     var show = root.classList.contains('vl-lx') && !prc && cfg.raceOn !== false && cfg.ovtOn !== false && rows.length > 1;
     /* top bar, between the class/round block and the clocks: the 3 latest, fixed height (nothing below moves) */
     var cw = el.clientWidth, noNm = cw > 0 && cw < 190, wide = cw >= 420;
-    var h = show ? '<div class="ov-h">🔀 추월 · 최근 3개 · 위가 최신</div>' + (ov.list.length ? ov.list.slice(0, 3).map(function (x, i) {
+    var h = show ? '<div class="ov-h">🔀 추월 · 최근 3개 · 위가 최신</div>' + (ov.list.length ? '<div class="ov-g">' + ov.list.slice(0, 3).map(function (x, i) {
       var byT = x.by.map(function (b) { return pName(b.nm); }).join(', ');
-      return '<div class="ov-r' + (i === 0 && Date.now() - x.t < 8000 ? ' new' : '') + (x.mine ? ' mine' : '') + '" title="랩 ' + x.L + ' · ' + esc(pName(x.txt)) + ' ' + x.from + ' → ' + x.to + '위 · ' + esc(byT) + ' 추월"><span class="ov-l">L' + x.L + '</span>' + cnH(x.car) + (noNm ? '' : '<b class="ov-n">' + esc(pName(x.txt)) + '</b>') + '<span class="ov-p">' + x.from + '→<em>' + x.to + '</em></span><span class="ov-b">↙' +
+      return '<div class="ov-r' + (i === 0 && Date.now() - x.t < 8000 ? ' new' : '') + (x.mine ? ' mine' : '') + '" title="랩 ' + x.L + ' · ' + esc(pName(x.txt)) + ' ' + x.from + ' → ' + x.to + '위 · ' + esc(byT) + ' 추월"><span class="ov-l">L' + x.L + '</span><span class="ov-c">' + cnH(x.car) + '</span>' + (noNm ? '' : '<b class="ov-n">' + esc(pName(x.txt)) + '</b>') + '<span class="ov-p">' + x.from + '→<em>' + x.to + '</em></span><span class="ov-a">↙</span><span class="ov-b">' +
         x.by.slice(0, wide ? 3 : 2).map(function (b) { return cnH(b.car, true) + (wide ? '<span class="ov-bn">' + esc(pName(b.nm)) + '</span>' : ''); }).join('') + (x.by.length > (wide ? 3 : 2) ? '<span class="ov-bn">+' + (x.by.length - (wide ? 3 : 2)) + '</span>' : '') + '</span></div>';
-    }).join('') : '<div class="ov-e">아직 추월 없음</div>') : '';
+    }).join('') + '</div>' : '<div class="ov-e">아직 추월 없음</div>') : '';
     if (el.innerHTML !== h) el.innerHTML = h; el.style.display = show ? 'flex' : 'none';
     var hd = $('vl_hdr'); if (hd) hd.classList.toggle('vl-hov', show);
     ovPlace();
