@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 140;   /* = VER below */
-  /* var VER = 140; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 141;   /* = VER below */
+  /* var VER = 141; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.56';
+  var VERSION = '3.2.57';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -3072,7 +3072,9 @@
       var bhd = '-', bhdN = NaN;
       if (prev && +d.laps > 0) {
         var gi = gapInfo(d, prev, raceT);   /* brought up to date whenever any car crosses */
-        if (gi && gi.laps > 0) { bhd = '+' + gi.laps + 'L'; bhdN = gi.laps * 1e5 + (gi.time > 0 ? gi.time : 0); }
+        var dL = (+prev.laps || 0) - (+d.laps || 0);   /* fewer laps than the car ahead: show the lap-count difference, same as the LAPS column (17 − 15 = +2L) */
+        if (dL > 0) { bhd = '+' + dL + 'L'; bhdN = dL * 1e5 + (gi && gi.time > 0 ? gi.time : 0); }
+        else if (gi && gi.laps > 0) { bhd = '+' + gi.laps + 'L'; bhdN = gi.laps * 1e5 + (gi.time > 0 ? gi.time : 0); }
         else if (gi && gi.time >= 0) { bhd = gi.time.toFixed(3); bhdN = gi.time; }
       }
       var m = match(d), av = avgOf(d), bs = bhdSt[key], bm = cfg.paceColor !== false && cfg.trendSrc === 'best';
