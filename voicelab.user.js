@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.58
+// @version      3.2.59
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 142;   /* = VER below */
-  /* var VER = 142; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 143;   /* = VER below */
+  /* var VER = 143; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.58';
+  var VERSION = '3.2.59';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -538,6 +538,10 @@ window.__vlAuto = true;
     '#vl_pisug .pi-s b{color:#ffd54a}#vl_pisug .pi-s small{color:#b8c0d0}#vl_pisug .pi-s.on{background:#1d1a17}#vl_pisug .pi-s.no{color:#b8c0d0;font-size:14px;cursor:default}' +
     '#vl_pichip{margin-top:10px}#vl_pichip .pc{display:inline-flex;align-items:center;gap:8px;border:1px solid #ff7a1a;border-radius:999px;padding:5px 6px 5px 14px;font-weight:800;font-size:16px}#vl_pichip .pc small{color:#b8c0d0;font-weight:500;font-size:13px}#vl_pichip.off .pc{opacity:.55}' +
     '#vl_pix{background:#2b3550;border:0;color:#fff;border-radius:50%;width:24px;height:24px;font-size:12px;cursor:pointer}' +
+    '#vl_pistrip{display:none;gap:8px;margin:6px 0 4px}#vl_pitin.vl-pihas #vl_pistrip{display:flex}#vl_pistrip button{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:21px;border:1px solid #2c3a62;background:#141b2e;color:#eef1f7;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;cursor:pointer}' +
+    '#vl_pistrip button.me{flex:1 1 auto;border-color:#ff7a1a}#vl_pistrip button.on{background:#2a2014;border-color:#ff7a1a}#vl_pistrip .v{overflow:hidden;text-overflow:ellipsis;min-width:0}#vl_pistrip small{color:#9aa4b8;font-weight:500}#vl_pistrip .fu b{color:#7fd4ff;font-variant-numeric:tabular-nums}#vl_pistrip .fu.warn b{color:#ff5252}#vl_pistrip .fu.neg{background:#5a1010;border-color:#ff5252}#vl_pistrip .fu.neg b{color:#ffd0d0}#vl_pistrip .off{color:#9aa4b8;font-weight:600}' +
+    '#vl_pitin.vl-pihas .pi-row,#vl_pitin.vl-pihas #vl_pisug,#vl_pitin.vl-pihas #vl_pichip,#vl_pitin.vl-pihas #vl_pifuel,#vl_pitin.vl-pihas #vl_pitire{display:none}' +
+    '#vl_pitin.vl-pihas.ps-me .pi-row{display:flex}#vl_pitin.vl-pihas.ps-me #vl_pisug,#vl_pitin.vl-pihas.ps-me #vl_pichip,#vl_pitin.vl-pihas.ps-fuel #vl_pifuel,#vl_pitin.vl-pihas.ps-tire #vl_pitire{display:block}' +
     '#vl_pifuel{margin-top:10px}#vl_pifuel #vl_fuel{display:flex !important;align-items:center;gap:10px;border-radius:12px;white-space:normal;flex-wrap:wrap}' +
     '#vl_pifuel #vl_fuel.on{background:#141a2a;border:1px solid #ffb070;padding:8px 10px}#vl_pifuel #vl_fbtn{opacity:1;font-size:15px;font-weight:700;color:#dfe4ee;background:#1f273d;border:1px solid #2b3550;border-radius:9px;padding:6px 10px}#vl_pifuel #vl_fbtn::after{content:" 주유 타이머 켜기";font-size:14px}#vl_pifuel #vl_fbtn.on::after{content:" 끄기";font-size:13px;color:#b8c0d0}' +
     '#vl_pifuel #vl_fbox{display:flex;align-items:center;gap:10px;flex:1;min-width:0;flex-wrap:wrap}#vl_pifuel #vl_fbox:empty{display:none}#vl_pifuel #vl_fbox .fc{font-size:28px}#vl_pifuel #vl_fuel.on{padding-bottom:30px}#vl_pifuel #vl_fbox .fw{position:relative}#vl_pifuel #vl_fbox .fsub{display:flex;position:absolute;top:100%;left:0;margin-top:3px;gap:6px;align-items:center;white-space:nowrap}#vl_pifuel #vl_fbox .fsub .fp{flex-direction:row;gap:4px;align-items:baseline;padding:1px 6px}#vl_pifuel #vl_fbox .fsub .fp b{font-size:14px}#vl_pifuel #vl_freset{margin-left:auto;padding:4px 10px}' +
@@ -760,7 +764,7 @@ window.__vlAuto = true;
     '<div style="white-space:nowrap"><span class="sub2 vl-hl vl-hl-rem">남은 시간</span><span class="clk" id="vl_rem">0:00</span></div>' +
     '<button id="vl_passb" title="통과 알림음 켜기/끄기">🔕</button><div id="vl_fuel"><button id="vl_fbtn" title="주유 타이머 켜기/끄기">⛽</button><span id="vl_fbox"></span><button id="vl_freset" title="수동 리셋 — 지금 주유 (다음 라인 통과 때 피트 타임 계산)">↺</button></div><button id="vl_bigb" title="내 선수 크게 보기 ↔ 표 보기">👤 크게</button></div><div class="sub2" id="vl_rnd"></div><button id="vl_clchip" data-clp="1"></button></div>' +
     '<div style="text-align:right" id="vl_elab"><div class="sub2 vl-hl vl-hl-ela">경과 시간</div><div class="clk" id="vl_clk"></div></div></div>' +
-    '<div id="vl_pitin"><div class="pi-cls" id="vl_picls"></div><div class="pi-row"><input id="vl_piq" type="search" autocomplete="off" placeholder="선수 한 명 · 이름 또는 초성 (예: ㄴㅎ)"><button id="vl_piadd">등록</button></div><div id="vl_pisug"></div><div id="vl_pichip"></div><div id="vl_pifuel"></div><div id="vl_pitire"></div><div id="vl_piempty"></div></div>' +
+    '<div id="vl_pitin"><div class="pi-cls" id="vl_picls"></div><div id="vl_pistrip"></div><div class="pi-row"><input id="vl_piq" type="search" autocomplete="off" placeholder="선수 한 명 · 이름 또는 초성 (예: ㄴㅎ)"><button id="vl_piadd">등록</button></div><div id="vl_pisug"></div><div id="vl_pichip"></div><div id="vl_pifuel"></div><div id="vl_pitire"></div><div id="vl_piempty"></div></div>' +
     '<div id="vl_tms"></div><div id="vl_ovt"></div><div id="vl_mstrip"></div><div id="vl_lxR"><div id="vl_big"></div><div id="vl_lxl"></div></div><div id="vl_lxL"><div class="tw"><table><thead id="vl_rbh"></thead><tbody id="vl_rbb"></tbody></table></div><div id="vl_lxg"></div>' +
     '<div id="vl_qual"></div><div id="vl_lxm"></div>' +
     '<div class="lgd"><span id="vl_lgfin" style="display:none">🏁 (진행 중 칸) 완주 · 남은 시간 0 뒤 통과</span><span><i style="background:#2b250f;outline:1px solid #ffd54a"></i>안내 중인 선수</span><span><i style="background:#17351f"></i>방금 통과</span><span><b class="pb">하늘색</b> 개인 베스트</span><span><b class="rf">보라</b> 레이스 최고</span><span><b style="color:#ffb74d">+1L</b> Behind 랩 차이</span><span id="vl_lgcl"><i id="vl_lgclc" class="vl-cbk">↑</i>접전 (뒤 선수 → 앞 선수, 설정한 초 이내)</span><span id="vl_lgpc"></span><span id="vl_lgbd">Behind <b class="pu">줄어듦</b>/<b class="pd">늘어남</b> (변한 초)</span></div>' +
@@ -5585,9 +5589,26 @@ window.__vlAuto = true;
     box.style.display = 'block';
     var on = box.querySelector('.dp-r.on'); if (on && on.scrollIntoView) try { on.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   }
+  /* Pit live: once a driver is picked, the picker · chip · fuel · tire rows fold into one line of chips (the card moves up); a chip opens its row */
+  var piSec = '', piStripH = '';
+  function piStrip() {
+    var pin = $('vl_pitin'), bx = $('vl_pistrip'); if (!pin || !bx) return;
+    var me = myName(), has = root.classList.contains('vl-pit') && !!me; pin.classList.toggle('vl-pihas', has);
+    ['me', 'tire', 'fuel'].forEach(function (k) { pin.classList.toggle('ps-' + k, has && piSec === k); });
+    if (!has) { if (piStripH) { bx.innerHTML = ''; piStripH = ''; } return; }
+    var sc = SC(), d = sc ? list(sc.driverData).filter(function (x) { return match(x); })[0] : null;
+    var h = '<button class="me' + (piSec === 'me' ? ' on' : '') + '" data-pis="me">🔊 <span class="v">' + esc(pName(me)) + '</span>' + (d && d.carNum ? ' <small>#' + esc(d.carNum) + '</small>' : '') + ' ▾</button>';
+    var tb = $('vl_pitire'), tc = tb && tb.innerHTML ? tb.querySelector('.vl-tnow .vl-tc') : null;
+    if (tb && tb.innerHTML) h += '<button class="' + (piSec === 'tire' ? 'on' : '') + '" data-pis="tire">🛞 <span class="v">' + (tc ? esc(tc.textContent.replace(/\s+/g, ' ').trim()) : '없음') + '</span></button>';
+    if (cfg.raceOn !== false) {
+      var fc = cfg.fuelOn ? root.querySelector('#vl_fbox .fc') : null;
+      h += '<button class="fu' + (fc && fc.classList.contains('neg') ? ' neg' : fc && fc.classList.contains('warn') ? ' warn' : '') + (piSec === 'fuel' ? ' on' : '') + '" data-pis="fuel">⛽ ' + (fc ? '<b>' + esc(fc.textContent) + '</b>' : '<span class="off">끔</span>') + '</button>';
+    }
+    if (h !== piStripH) { bx.innerHTML = h; piStripH = h; }
+  }
   function piPick(n, clear) {
     n = String(n || '').trim(); if (!n && !clear) return;
-    setPerson(n); piOpen = false; $('vl_piq').value = ''; piSug(); count(); renderRaceBoard(true); try { $('vl_piq').blur(); } catch (e) {}
+    piSec = ''; setPerson(n); piOpen = false; $('vl_piq').value = ''; piSug(); count(); renderRaceBoard(true); try { $('vl_piq').blur(); } catch (e) {}
   }
   function piRender(rows) {
     if (!root.classList.contains('vl-pit')) return;
@@ -5606,7 +5627,9 @@ window.__vlAuto = true;
       !me ? '<div class="pi-e">위 칸에 선수 이름이나 초성을 입력해 등록하세요<small>예: 남호 · ㄴㅎ · NAMO — 대소문자 상관없음 · 코스에 나오면 자동 연결</small></div>' : !r ? '<div class="pi-e">' + esc(me) + ' 선수가 코스에 나오면 여기 크게 보여요</div>' : '';
     if ($('vl_piempty').innerHTML !== em) $('vl_piempty').innerHTML = em;
     if ($('vl_piq').value) piSug();
+    piStrip();
   }
+  $('vl_pistrip').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pis]'); if (!b) return; var k = b.getAttribute('data-pis'); piSec = piSec === k ? '' : k; piStripH = ''; piStrip(); if (piSec === 'me') try { $('vl_piq').focus(); } catch (x) {} });
   $('vl_piq').addEventListener('input', function () { piSel = 0; piSug(); });
   $('vl_piq').addEventListener('focus', function () { piOpen = true; piSel = 0; piSug(); });
   document.addEventListener('click', function (e) { if (piOpen && !(e.target.closest && e.target.closest('#vl_pitin .pi-row,#vl_pisug'))) { piOpen = false; piSug(); } }, true);
@@ -6687,7 +6710,7 @@ window.__vlAuto = true;
   }
   function t3Fmt(v) { var x = secs(v); return x >= 60 ? fmtS(x) : (v || '-'); }   /* 78.876 → 1:18.876 */
   function fmtClock(v) { var n = v < 0; v = Math.abs(v); var m = Math.floor(v / 60), sx = Math.floor(v % 60); return (n ? '-' : '') + m + ':' + (sx < 10 ? '0' : '') + sx; }
-  function updFuel(all) { updFuel0(all); try { updTireLive(); } catch (e) {} }
+  function updFuel(all) { updFuel0(all); try { updTireLive(); } catch (e) {} try { piStrip(); } catch (e) {} }
   function updFuel0(all) {
     var b = $('vl_fbtn'); b.classList.toggle('on', !!cfg.fuelOn);
     $('vl_fuel').style.display = cfg.raceOn === false ? 'none' : '';
