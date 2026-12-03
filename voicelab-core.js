@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 138;   /* = VER below */
-  /* var VER = 138; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 139;   /* = VER below */
+  /* var VER = 139; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.54';
+  var VERSION = '3.2.55';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -6896,7 +6896,7 @@
   }
   seed();
   renderColList();
-  setTab(trkOnly ? 'trk' : pracOnly ? 'prac' : cfg.tab === 'trk' ? 'board' : cfg.tab);
+  setTab(trkOnly ? 'trk' : pracOnly ? 'prac' : (DESK && /\/live\//.test(location.pathname)) || cfg.tab === 'trk' ? 'board' : cfg.tab);   /* PC app: a live scoring page always opens on Live Race (not the last tab) */
   var vsaid = {}, vseen = {}, vsid = '';
   function voiceTick() {
     var sc = SC(); if (!sc || !sc.driverData) return;
