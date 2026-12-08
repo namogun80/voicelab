@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.62
+// @version      3.2.63
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 146;   /* = VER below */
-  /* var VER = 146; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 147;   /* = VER below */
+  /* var VER = 147; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.62';
+  var VERSION = '3.2.63';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -71,7 +71,7 @@ window.__vlAuto = true;
   var cfg = { sel: {}, targets: '', all: false, sayName: true, sayLap: true, dec: 2, unit: false, pad: 2, sayTime: true, sayPos: false, sayBest: true, gapLead: true, gapLeadLaps: 0, gapAhead: true, gapAheadLaps: 0, rate: 1.1, wake: true, open: true, tab: 'set', colEl: true, colPace: true, colTop3: true, sortK: 'p', sortD: 1, pracFrom: '', pracTo: '', pracSel: [], closeOn: true, closeSec: 1, closeColor: '#ff2bd6', closeV2: 1, dingAhead: false, dingTone: 0, colOrder: null, colHide: null, trendSrc: 'best', graphSel: [], gShow: { pos: true, lap: true, avg: true, list: true }, gBackfill: true, paceColor: true, bhdColor: true, avgMode: 'top10', avgOut: 15, lastDiff: false, psK: 'd', psD: -1, pcUp: '#3ddc84', pcDown: '#ff7a7a', pcTop: '#d27cff', consOn: true, consPct: 90, consCol: '#4fc3f7', pgShow: { best: true, t3: true }, pdrvHide: false, full: null, pcolOrder: null, pcolHide: {}, projMin: 5, projOut: 0, lapDev: 0.5, lapNear: '#3ddc84', lapFar: '#ffa94d', lapBest: '#d27cff', trkRecent: [], trkHide: false, voice: 'def', runOn: false, runMin: 5, runSec: 0, fuelOn: false, fuelMin: 7, fuelSec: 0, pitWord: '피트 인', pitTarget: 10, pitFast: '#3ddc84', pitSlow: '#ff5252', favs: [], lineAfterPit: false, voiceOn: true, raceOn: true, runWord: '주행 완료', gOpen: {}, syncUrl: '', syncKey: '', _ts: 0, closeAfter: 3, lapLive: true, liveSec: 2, liveOk: '#3ddc84', liveNear: '#ffa94d', liveOver: '#ff5252', lapPass: true, qualOn: true, qualMode: 'auto', qualOpen: true, zoom: 100,
     teamOn: false, teams: [], teamOf: {}, ptsMode: 'fixed', ptsFixed: [10, 8, 6, 5, 4, 3, 2, 1], ptsCustom: [10, 8, 6, 5, 4, 3, 2, 1], bonusBest: false, bonusFin: false, teamAuto: true, teamSay: true, teamSayLive: false,
     gAllPrac: true, gVoice: true, gVoiceBold: true, mainSay: true,
-    nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, startGun: false, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, finSay: true, finWord: '레이스 종료', finPos: true,
+    nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, startGun: false, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, mapOn: true, mapBlue: true, mapDir: {}, lxG2: 'map', fxMove: true, fxPod: true, fxFast: true, fxFire: true, fxGauge: true, fxFlow: true, fxFinal: true, finSay: true, finWord: '레이스 종료', finPos: true,
     remOn: true, remAt: { 180: false, 120: true, 60: true, 30: true, 10: false }, posChg: true, gapBehind: true, behindSec: 1, autoFit: true, bigView: false, v227: 1,
     gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srMerge: {} };
   var koVoice = null, koVoices = [], femVoices = [];
@@ -746,7 +746,22 @@ window.__vlAuto = true;
     '#vl_rb td.c-rem{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.vl-rmc{color:#7fd4ff;font-weight:700}.vl-rmc.lo{color:#ff7a7a}.vl-rmc.wait,.vl-rmc.na{color:#9aa4b8;font-weight:500}' +
     '.rs-off{background:#2a2410;border:1px solid #ffd54a;color:#ffe9a3;border-radius:8px;padding:6px 8px;font-size:13px;margin-bottom:6px}' +
     /* 순위 그래프 (no driver picked): a third of the width, on the left */
-    '#vl_root.vl-lx #vl_rb.vl-nosel #vl_lxL>#vl_lxg{justify-self:start;width:calc((100% - 28px) / 3)}';
+    '#vl_root.vl-lx #vl_rb.vl-nosel #vl_lxL>#vl_lxg{justify-self:start;width:calc((100% - 28px) / 3)}' +
+    /* v3.2.63 visual extras */
+    '#vl_mapb,#vl_podb{display:none}#vl_root.vl-lx #vl_mapb,#vl_root.vl-lx #vl_podb{display:inline-flex;align-items:center;gap:5px;background:transparent;border:1px solid #2b3550;border-radius:8px;color:#c9d1e0;font-size:14px;font-weight:700;padding:3px 9px;cursor:pointer;margin-right:6px;white-space:nowrap}#vl_root.vl-pit #vl_mapb,#vl_root.vl-pit #vl_podb{display:none!important}#vl_mapb kbd{border:1px solid #3a4766;border-radius:4px;padding:0 5px;font-size:11px;color:#9aa4b8;background:none;box-shadow:none;font-family:inherit}#vl_mapb.on{border-color:#ff7a1a;color:#ff9a4a;background:rgba(255,122,26,.14)}' +
+    '#vl_root.vl-lx #vl_rb.vl-nosel #vl_lxL>#vl_lxg.vl-g3{width:100%;justify-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}#vl_lxg.vl-g3>.vl-lxc{margin:0}' +
+    '#vl_root [data-map]{min-height:60px}#vl_root .vl-mrow{display:flex;gap:12px;align-items:center}#vl_root .vl-mrow>[data-map]{flex:1.5;min-width:0}#vl_mside{flex:1;min-width:0;font-size:14px;line-height:1.9;white-space:nowrap;overflow:hidden}' +
+    '#vl_root .vl-g2c{display:flex;gap:5px;margin:0 0 6px;flex-wrap:wrap}#vl_root .vl-g2c button{background:none;border:1px solid #3a4766;border-radius:14px;color:#c9d1e0;font-size:13px;padding:2px 10px;cursor:pointer}#vl_root .vl-g2c button.on{border-color:#ff7a1a;color:#ff9a4a;background:rgba(255,122,26,.12)}' +
+    '#vl_mbig{display:none}#vl_root.vl-lx #vl_rb.vl-mapbig #vl_lxL>*:not(#vl_mbig){display:none!important}#vl_root.vl-lx #vl_rb.vl-mapbig #vl_mbig{display:block;grid-column:1/-1;min-width:0}#vl_mbig .vl-mbc{height:100%;box-sizing:border-box;display:flex;flex-direction:column;margin:0}#vl_mbig .vl-mbw{flex:1;min-height:0;overflow:hidden;display:flex;justify-content:center}#vl_root #vl_mbig svg{max-height:none!important;flex:none}#vl_mbig .vl-mbg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;height:100%}#vl_mbig .vl-mbr{margin:0;overflow:auto}' +
+    '#vl_mbig h5{display:flex;align-items:baseline;gap:10px}#vl_root .vl-mdir{margin-left:auto;font-size:13px;color:#9aa4b8;cursor:pointer;white-space:nowrap}#vl_root .vl-mdir b{color:#ff9a4a}#vl_root table.vl-mrk{width:100%;border-collapse:collapse;font-size:17px}#vl_root table.vl-mrk td{padding:7px 6px;border-bottom:1px solid #1c2338;text-align:left;white-space:nowrap;cursor:pointer}' +
+    '#vl_rb .vl-fire{font-size:15px;white-space:nowrap}#vl_rb .vl-fire small{font-size:12px;color:#9aa4b8;margin-left:1px}#vl_rb .vl-mv{font-weight:800;white-space:nowrap}#vl_rb .vl-mv.up{color:#3ddc84}#vl_rb .vl-mv.dn{color:#ff5a5a}' +
+    '#vl_root.vl-lx #vl_hdr{position:relative}#vl_fl,#vl_finl{display:none}#vl_root.vl-lx #vl_fl{position:absolute;left:0;top:0;bottom:0;right:240px;z-index:6;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:900;color:#fff;border-radius:10px 0 0 10px;background:linear-gradient(90deg,#4a1a72,#7a2fb0 30%,#7a2fb0 85%,rgba(122,47,176,0));white-space:nowrap;overflow:hidden}#vl_fl small{font-size:14px;font-weight:600;opacity:.85}' +
+    '#vl_root.vl-lx #vl_finl{position:absolute;top:8px;bottom:8px;z-index:5;align-items:center;justify-content:center;background:#0d1222;border-radius:8px}#vl_finl span{font-size:24px;font-weight:900;letter-spacing:3px;padding:2px 16px;border:2px solid #fff;border-radius:8px;background:repeating-linear-gradient(45deg,#fff 0 10px,#111 10px 20px);color:#ff7a1a;text-shadow:0 0 6px #000,0 0 3px #000;white-space:nowrap;animation:vlfin 1s ease-in-out infinite}@keyframes vlfin{50%{opacity:.75}}' +
+    '#vl_pod{display:none;position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.55);align-items:center;justify-content:center}#vl_pod .vl-pdb{width:min(780px,92vw);background:rgba(14,19,33,.98);border:2px solid #ff7a1a;border-radius:16px;padding:16px 22px;box-shadow:0 0 40px rgba(255,122,26,.3);color:#e8ecf4;cursor:pointer}' +
+    '#vl_pod .vl-pdt{display:flex;align-items:baseline}#vl_pod .vl-pdt b{font-size:20px}#vl_pod .vl-pdt span{margin-left:auto;color:#9aa4b8;font-size:13px}#vl_pod .vl-pds{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:14px 0 10px}#vl_pod .vl-pdc{width:190px;text-align:center}#vl_pod .vl-pdc .nm{font-size:18px;font-weight:800}#vl_pod .vl-pdc .lt{font-size:14px;color:#c9d1e0}' +
+    '#vl_pod .st{margin-top:6px;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;font-weight:900}#vl_pod .vl-pd1{height:120px;font-size:46px;background:linear-gradient(#ffd54a,#c99a10);color:#2a1f00}#vl_pod .vl-pd2{height:86px;font-size:38px;background:linear-gradient(#c0c7d6,#7d869a);color:#1a1f2e}#vl_pod .vl-pd3{height:62px;font-size:32px;background:linear-gradient(#e0975a,#9a5a26);color:#2a1400}' +
+    '#vl_pod .vl-pdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#vl_pod .vl-pdk{background:#121829;border:1px solid #263049;border-radius:10px;padding:8px 10px;font-size:13px;color:#9aa4b8}#vl_pod .vl-pdk b{display:block;font-size:18px;color:#fff;margin-top:2px}#vl_pod .vl-pdk small{display:block;font-size:13px;color:#c9d1e0}#vl_pod .vl-pdk.me{border-color:#ff7a1a}' +
+    '#vl_big .vl-gau{position:relative;height:10px;background:#1c2338;border-radius:5px;margin-top:7px;overflow:hidden}#vl_big .vl-gau i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transition:width .4s}#vl_big .vl-gau.hot i{animation:vlfin .7s ease-in-out infinite}';
   document.head.appendChild(css);
 
   /* ---------- UI ---------- */
@@ -765,7 +780,7 @@ window.__vlAuto = true;
     '<div id="vl_tab_board"><div id="vl_rb">' +
     '<div class="hdr" id="vl_hdr"><div style="min-width:0"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div class="cls" id="vl_cls">LIVE</div>' +
     '<div style="white-space:nowrap"><span class="sub2 vl-hl vl-hl-rem">남은 시간</span><span class="clk" id="vl_rem">0:00</span></div>' +
-    '<button id="vl_passb" title="통과 알림음 켜기/끄기">🔕</button><div id="vl_fuel"><button id="vl_fbtn" title="주유 타이머 켜기/끄기">⛽</button><span id="vl_fbox"></span><button id="vl_freset" title="수동 리셋 — 지금 주유 (다음 라인 통과 때 피트 타임 계산)">↺</button></div><button id="vl_bigb" title="내 선수 크게 보기 ↔ 표 보기">👤 크게</button></div><div class="sub2" id="vl_rnd"></div><button id="vl_clchip" data-clp="1"></button></div>' +
+    '<button id="vl_passb" title="통과 알림음 켜기/끄기">🔕</button><button id="vl_mapb" title="트랙 지도 크게 보기 (단축키 T)">🗺 지도 <kbd>T</kbd></button><button id="vl_podb" title="이번 레이스 시상대 다시 보기" style="display:none">🏆</button><div id="vl_fuel"><button id="vl_fbtn" title="주유 타이머 켜기/끄기">⛽</button><span id="vl_fbox"></span><button id="vl_freset" title="수동 리셋 — 지금 주유 (다음 라인 통과 때 피트 타임 계산)">↺</button></div><button id="vl_bigb" title="내 선수 크게 보기 ↔ 표 보기">👤 크게</button></div><div class="sub2" id="vl_rnd"></div><button id="vl_clchip" data-clp="1"></button></div>' +
     '<div style="text-align:right" id="vl_elab"><div class="sub2 vl-hl vl-hl-ela">경과 시간</div><div class="clk" id="vl_clk"></div></div></div>' +
     '<div id="vl_pitin"><div class="pi-cls" id="vl_picls"></div><div id="vl_pistrip"></div><div class="pi-row"><input id="vl_piq" type="search" autocomplete="off" placeholder="선수 한 명 · 이름 또는 초성 (예: ㄴㅎ)"><button id="vl_piadd">등록</button></div><div id="vl_pisug"></div><div id="vl_pichip"></div><div id="vl_pifuel"></div><div id="vl_pitire"></div><div id="vl_piempty"></div></div>' +
     '<div id="vl_tms"></div><div id="vl_ovt"></div><div id="vl_mstrip"></div><div id="vl_lxR"><div id="vl_big"></div><div id="vl_lxl"></div></div><div id="vl_lxL"><div class="tw"><table><thead id="vl_rbh"></thead><tbody id="vl_rbb"></tbody></table></div><div id="vl_lxg"></div>' +
@@ -903,6 +918,17 @@ window.__vlAuto = true;
     '<div style="display:flex;gap:6px;margin:6px 0 4px"><button class="pb2" id="vl_colreset">기본 순서로</button></div></details>' +
     '<label class="ck" style="margin:2px 0 8px"><input type="checkbox" id="vl_lxall"> PC·아이패드 큰 화면에서도 평균 · Top 3 · 통과 시각 칸 보기 <small style="color:#999">(기본: 숨김 — 보드를 크게)</small></label>' +
     '<label class="ck" style="margin:2px 0 8px"><input type="checkbox" id="vl_ovton"> 🔀 추월 표시 <small style="color:#999">(대회 중 · 위 띠 가운데 최근 3개 · 끄면 위 띠는 지금 모양 그대로)</small></label>' +
+    '<div class="sub"><span>🗺 트랙 지도 · 대회 중 화면 효과 (PC · 아이패드)</span></div>' +
+    '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_mapon"> 🗺 트랙 지도 <small style="color:#999">(점 = 선수 · 위치는 마지막 통과 뒤 시간 ÷ 평균 랩으로 추정 · 점을 누르면 그 선수 · T 또는 위 띠 🗺 = 크게)</small></label>' +
+    '<div class="vl-psr" style="margin:4px 0 6px 26px"><span style="width:auto">진행 방향 <small style="color:#999">(이 트랙만 기억)</small></span><button class="pb2" id="vl_mdcw">↻ 시계</button><button class="pb2" id="vl_mdccw">↺ 반시계</button></div>' +
+    '<label class="ck" style="margin:2px 0 6px 26px"><input type="checkbox" id="vl_mapblue"> 🔵 따라잡히는 차 <small style="color:#999">(바로 뒤 접전 초 안에 랩이 더 많은 차가 있으면 푸른 점선 원)</small></label>' +
+    '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxflow"> 📉 레이스 흐름 그래프 <small style="color:#999">(1위와의 차이)</small></label>' +
+    '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxmove"> ↕ 순위가 바뀌면 줄이 미끄러지며 이동 · ▲▼ 3초</label>' +
+    '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxfire"> 🔥 3랩 연속 빨라진 선수</label>' +
+    '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxfast"> 💜 세션 최고 랩 순간 알림 <small style="color:#999">(위 띠 2초)</small></label>' +
+    '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxfinal"> 🏁 FINAL LAP <small style="color:#999">(남은 시간 &lt; 1위 평균 랩 · 위 띠 추월 칸 자리)</small></label>' +
+    '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxgauge"> ⚔ 배틀 게이지 <small style="color:#999">(접전 카드 안 막대)</small></label>' +
+    '<label class="ck" style="margin:2px 0 8px"><input type="checkbox" id="vl_fxpod"> 🏆 레이스가 끝나면 시상대 <small style="color:#999">(8초 · 누르면 닫힘 · 위 띠 🏆로 다시)</small></label>' +
     '<div class="sub"><span>색 표시</span></div>' +
     '<div class="gap"><label><input type="checkbox" id="vl_pcol"><span>변화 색 표시 — 빨라지면 <b class="pu">초록</b>, 느려지면 <b class="pd">빨강</b></span></label>' +
     '<div class="lim"><span style="white-space:nowrap">기준</span> <select id="vl_tsrc" style="background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:4px;font-size:15px"><option value="pace">Pace (예상 랩 수/시간)</option><option value="avg">평균 랩 (Avg Lap)</option><option value="best">베스트 랩 차이 (Last Lap)</option></select><span style="color:#999" id="vl_tsrch"></span></div></div>' +
@@ -941,7 +967,7 @@ window.__vlAuto = true;
     '<div id="vl_trmx" style="display:none;margin:4px 0 10px;padding:10px 12px;border:1px solid #2c3a62;border-radius:10px"><div style="font-weight:700;margin-bottom:6px">📍 최근 트랙 <small style="color:#9aa4b8;font-weight:400">PC 앱</small></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">첫 화면 · 트랙 탭 최근 트랙 <span class="vl-trmx"><button data-trmx="-1">−</button><b id="vl_trmxn">5개</b><button data-trmx="1">+</button></span><small id="vl_trmxl" style="color:#9aa4b8"></small></div></div>' +
     '<div class="gap" id="vl_upd"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">🔄 업데이트</b><span style="color:#bbb" id="vl_updv"></span><button class="ub" id="vl_updb" style="margin-left:auto">업데이트 확인</button></div><div id="vl_updi"></div>' +
     '<div style="margin-top:6px;color:#999;font-size:12px">하루 한 번 자동으로 확인하고, 새 버전이 있으면 ⚙ 설정 탭에 빨간 점 · Tampermonkey 자동 업데이트도 그대로</div></div>' +
-    '<div class="gap" id="vl_keys"><b style="font-size:15px">⌨ 단축키</b> <span style="color:#b8c0d0;font-size:13px">PC · 아이패드 키보드 · 입력 칸에 쓰는 중에는 안 됨</span><table class="vl-keyt">' + [['1', 'Live Race'], ['2', '대회 결과'], ['3', '연습 기록'], ['4', '타이어'], ['↑ ↓', '연습 기록: 이전 · 다음 세션'], ['← →', '연습 기록: 이전 · 다음 날짜'], ['F', '창 모드 ↔ 전체 화면'], ['M', '왼쪽 메뉴 접기 → 숨기기 → 펼치기'], ['+ / −', '확대 · 축소 10%'], ['S', '선수 찾기'], ['Esc', '열린 창 닫기 · 없으면 고른 선수 해제']].map(function (k) { return '<tr><td><kbd>' + k[0] + '</kbd></td><td>' + k[1] + '</td></tr>'; }).join('') + '</table>' +
+    '<div class="gap" id="vl_keys"><b style="font-size:15px">⌨ 단축키</b> <span style="color:#b8c0d0;font-size:13px">PC · 아이패드 키보드 · 입력 칸에 쓰는 중에는 안 됨</span><table class="vl-keyt">' + [['1', 'Live Race'], ['2', '대회 결과'], ['3', '연습 기록'], ['4', '타이어'], ['↑ ↓', '연습 기록: 이전 · 다음 세션'], ['← →', '연습 기록: 이전 · 다음 날짜'], ['F', '창 모드 ↔ 전체 화면'], ['M', '왼쪽 메뉴 접기 → 숨기기 → 펼치기'], ['+ / −', '확대 · 축소 10%'], ['S', '선수 찾기'], ['T', 'Live Race: 트랙 지도 크게 ↔ 원래대로'], ['Esc', '열린 창 닫기 · 지도 크게 닫기 · 없으면 고른 선수 해제']].map(function (k) { return '<tr><td><kbd>' + k[0] + '</kbd></td><td>' + k[1] + '</td></tr>'; }).join('') + '</table>' +
     '<div class="vl-navrow">왼쪽 메뉴 <span class="vl-sg"><button data-navset="full">펼침</button><button data-navset="rail">아이콘만</button><button data-navset="hide">숨김</button></span></div><div style="color:#b8c0d0;font-size:13px;line-height:1.6">메뉴 맨 아래 « » 단추로도 바꿔요 · 숨김은 전체 화면일 때만(창 모드에서는 아이콘만) · 숨김일 때 PC는 M 키 · 화면 왼쪽 끝 주황 선에 마우스, 아이패드는 왼쪽 위 ☰ → 메뉴가 떠서 열리고 탭을 누르면 닫혀요 · 이 기기에만 기억</div></div>' +
     '<div class="grid"><label class="ck" style="grid-column:1/3"><input type="checkbox" id="vl_wake">화면 꺼짐 방지 (휴대폰 · 아이패드 · PC)</label>' +
     '<label class="ck" style="grid-column:1/3"><input type="checkbox" id="vl_afit"><span>넓은 화면에서 표를 화면 폭에 맞춰 크게 <small style="color:#999">(PC·아이패드, 최대 1.5배)</small></span></label></div>' +
@@ -1155,6 +1181,19 @@ window.__vlAuto = true;
   $('vl_clpct').value = +cfg.closePct || 21;
   $('vl_clpct').onchange = function () { var v = Math.round(+this.value); if (v >= 5 && v <= 50) { cfg.closePct = v; save(); clAt = 0; renderRaceBoard(true); } else this.value = cfg.closePct; };
   bind('vl_ovton', 'ovtOn', function () { renderRaceBoard(true); });
+  [['vl_mapon', 'mapOn'], ['vl_mapblue', 'mapBlue'], ['vl_fxflow', 'fxFlow'], ['vl_fxmove', 'fxMove'], ['vl_fxfire', 'fxFire'], ['vl_fxfast', 'fxFast'], ['vl_fxfinal', 'fxFinal'], ['vl_fxgauge', 'fxGauge'], ['vl_fxpod', 'fxPod']].forEach(function (x) { bind(x[0], x[1], function () { if (x[1] === 'mapOn' && !cfg.mapOn && mapBig) mapBigSet(false); lxSig = ''; renderRaceBoard(true); }); });
+  function mapDirSet(d) { cfg.mapDir = cfg.mapDir || {}; cfg.mapDir[trkKey()] = d; save(); mapDirUi(); var mb = $('vl_mbig'); if (mb) mb.removeAttribute('data-sig'); lxSig = ''; renderRaceBoard(true); }
+  function mapDirUi() { var cw = mapCw(); $('vl_mdcw').classList.toggle('on', cw); $('vl_mdccw').classList.toggle('on', !cw); $('vl_mdcw').style.borderColor = cw ? '#ff7a1a' : ''; $('vl_mdccw').style.borderColor = cw ? '' : '#ff7a1a'; }
+  $('vl_mdcw').onclick = function () { mapDirSet('cw'); }; $('vl_mdccw').onclick = function () { mapDirSet('ccw'); }; mapDirUi();
+  $('vl_mapb').onclick = function () { mapBigSet(!mapBig); };
+  $('vl_podb').onclick = function () { fxPd.until = Date.now() + 8000; podShow(); };
+  root.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest) return;
+    var pd = t.closest('#vl_pod'); if (pd) { pd.style.display = 'none'; return; }
+    var g2 = t.closest('[data-g2]'); if (g2) { cfg.lxG2 = g2.getAttribute('data-g2'); save(); lxSig = ''; renderRaceBoard(true); return; }
+    var md = t.closest('[data-mdir]'); if (md) { mapDirSet(mapCw() ? 'ccw' : 'cw'); return; }
+    var mn = t.closest('[data-mn]'); if (mn && t.closest('#vl_rb')) { toggleVoice(mn.getAttribute('data-mn')); return; }
+  });
   bind('vl_lxall', 'lxAll', function () { root.classList.toggle('vl-lxall', !!cfg.lxAll); renderRaceBoard(true); });
   /* 🔍 zoom of everything inside the panel (this device only) */
   var ZPRE = [80, 90, 100, 110, 125, 150, 175];
@@ -2741,7 +2780,11 @@ window.__vlAuto = true;
     var rival = function (r, cls, lab, gap, st, ahead) {
       var cl = / cl\b/.test(' ' + cls);
       return '<div class="vl-bc rv ' + cls + '" style="--cc:' + closeCol + '"><div class="rv-h"><span>' + lab + '</span><span class="rv-p">P' + esc(r.p || '-') + '</span>' + cnH(r.car) + '<span class="rv-n">' + nmH(r.nm) + '</span></div>' +
-        '<div class="rv-m"><span class="rv-t" style="color:' + col(r) + '">' + esc(r.last) + '</span><span class="rv-g">' + esc(gap) + '</span>' + (cl ? gcMsg(st, ahead) : '') + '</div></div>';
+        '<div class="rv-m"><span class="rv-t" style="color:' + col(r) + '">' + esc(r.last) + '</span><span class="rv-g">' + esc(gap) + '</span>' + (cl ? gcMsg(st, ahead) : '') + '</div>' + (function () {
+        var gv = parseFloat(gap), lim = closeSecNow(); if (!lx || !cl || cfg.fxGauge === false || /L$/.test(String(gap)) || !(gv >= 0) || !(lim > 0)) return '';
+        var w = Math.max(6, Math.min(100, (1 - gv / lim) * 100)), c = gv <= lim * 0.25 ? '#ff3030' : '#ff3ea5';   /* ⚔ fuller = closer */
+        return '<div class="vl-gau' + (gv <= 0.3 ? ' hot' : '') + '" title="차이 ' + gv.toFixed(2) + '초 · 접전 기준 ' + lim + '초"><i style="width:' + w.toFixed(0) + '%;background:linear-gradient(90deg,#3a2a6a,' + c + ')"></i></div>';
+      })() + '</div>';
     };
     var gapLab = function (g, w) { g = String(g || ''); return /L$/.test(g) ? g + ' ' + w : g + '초 ' + w; };
     box.innerHTML = mine.map(function (r) {
@@ -2793,6 +2836,7 @@ window.__vlAuto = true;
       if (!fuelHome) fuelHome = { p: fu.parentNode, n: fu.nextSibling };
       if (lx && fu.nextSibling !== el) el.parentNode.insertBefore(fu, el);
       else if (!lx && fu.parentNode !== fuelHome.p) fuelHome.p.insertBefore(fu, fuelHome.n);
+      [$('vl_mapb'), $('vl_podb')].forEach(function (b) { if (b && lx && b.parentNode !== fu.parentNode) fu.parentNode.insertBefore(b, fu); });   /* 🗺 · 🏆 beside the fuel timer */
     }
   }
   /* race length in seconds (elapsed + remaining, read while the clock runs) — 0 in practice or when unknown */
@@ -2997,6 +3041,214 @@ window.__vlAuto = true;
     if (root.classList.contains('vl-lx') && hd && hd.firstElementChild) { if (el.parentNode !== hd || el.previousElementSibling !== hd.firstElementChild) hd.insertBefore(el, hd.firstElementChild.nextSibling); }
     else { if (el.parentNode !== rb) rb.insertBefore(el, $('vl_mstrip')); el.style.display = 'none'; if (hd) hd.classList.remove('vl-hov'); }
   }
+  /* ===== v3.2.63 대회 중 시각 기능 (PC · 아이패드): 트랙 지도 · 레이스 흐름 · 순위 이동 · 🔥 · FASTEST LAP · FINAL LAP · 시상대 · 배틀 게이지 ===== */
+  var mapBig = false, fxMv = { sid: '', pos: {}, mark: {} }, fxFl = { sid: '', best: Infinity, show: null }, fxPd = { sid: '', t0: 0, data: null, until: 0 };
+  function trkKey() { return ((location.hostname || '').split('.')[0] || '').toLowerCase(); }
+  function mapCw() { return ((cfg.mapDir || {})[trkKey()] || 'cw') !== 'ccw'; }
+  /* a point on the rounded-rectangle track, f = 0..1 from the start line (bottom middle), clockwise on the screen */
+  function mapPath(x0, y0, w, h, r) {
+    var cx = x0 + w / 2, P = Math.PI, segs = [['L', cx, y0 + h, x0 + r, y0 + h], ['A', x0 + r, y0 + h - r, P / 2, P], ['L', x0, y0 + h - r, x0, y0 + r], ['A', x0 + r, y0 + r, P, 1.5 * P],
+      ['L', x0 + r, y0, x0 + w - r, y0], ['A', x0 + w - r, y0 + r, 1.5 * P, 2 * P], ['L', x0 + w, y0 + r, x0 + w, y0 + h - r], ['A', x0 + w - r, y0 + h - r, 0, P / 2], ['L', x0 + w - r, y0 + h, cx, y0 + h]];
+    var L = segs.map(function (s) { return s[0] === 'L' ? Math.hypot(s[3] - s[1], s[4] - s[2]) : r * (s[4] - s[3]); }), T = L.reduce(function (a, b) { return a + b; }, 0);
+    return function (f) {
+      var d = (((f % 1) + 1) % 1) * T;
+      for (var i = 0; i < segs.length; i++) {
+        var s = segs[i], l = L[i]; if (d <= l || i === segs.length - 1) {
+          var u = l ? Math.min(1, d / l) : 0;
+          if (s[0] === 'L') return [s[1] + (s[3] - s[1]) * u, s[2] + (s[4] - s[2]) * u, Math.atan2(s[4] - s[2], s[3] - s[1])];
+          var t = s[3] + (s[4] - s[3]) * u; return [s[1] + r * Math.cos(t), s[2] + r * Math.sin(t), t + P / 2];
+        }
+        d -= l;
+      }
+      return [cx, y0 + h, P];
+    };
+  }
+  /* where every car is: the share of its average lap since it last crossed the line (put right again at every crossing) */
+  function mapCars() {
+    var sc = SC(), prc = isPractice(sc), now = Date.now(), all = sc ? list(sc.driverData || {}).filter(function (d) { return nameOf(d); }) : [];
+    all.sort(function (a, b) { return (+a.position || 999) - (+b.position || 999); });
+    var fin = rs && sc && rs.id === sessId(sc) ? rs.fin || {} : {}, me = myName() ? pKey(myName()) : '';
+    var cars = all.map(function (d, i) {
+      var k = keyOf(d), av = avgOf(d) || secs(d.lapTime) || secs(d.avgLap), lc = lastCross[k], L = +d.laps || 0, f = 0, stale = !lc || !(av > 1);
+      if (!stale) { f = (now - lc) / 1000 / av; if (f > 1.15) { stale = true; f = 0.985; } else f = Math.min(f, 0.985); }
+      return { k: k, n: nameOf(d), car: d.carNum || String(d.position || ''), p: +d.position || i + 1, L: L, f: f, av: av, stale: stale, fin: !!fin[k], me: !!me && pKey(nameOf(d)) === me, lead: i === 0 && !prc, blue: false };
+    });
+    if (!prc && cfg.mapBlue !== false) {   /* 🔵 a car about to be lapped: right behind it on the track (within the 접전 seconds) is a car with more laps */
+      var lim = closeSecNow();
+      cars.forEach(function (a) {
+        if (a.stale || a.fin) return;
+        a.blue = cars.some(function (b) { if (b === a || b.stale || b.fin) return false; var df = ((a.f - b.f) % 1 + 1) % 1; return df * b.av <= lim + 1e-6 && (b.L + b.f) - (a.L + a.f) > 0.5; });
+      });
+    }
+    return { cars: cars, prc: prc };
+  }
+  function mapSvg(W, H, big, hover) {
+    var M = mapCars(), cars = M.cars, cw = mapCw(), m = big ? 64 : 34, w = W - 2 * m, h = H - 2 * m - (big ? 10 : 8); if (!(w > 40 && h > 30)) return '';
+    var r = Math.min(w, h) * 0.22, at = mapPath(m, m, w, h, r), sw = big ? 50 : 30;
+    var P = function (f) { var p = at(f); return cw ? p : [W - p[0], p[1], Math.PI - p[2]]; };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" style="display:block;max-width:100%">';
+    s += '<rect x="' + m + '" y="' + m + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="none" stroke="#2b3654" stroke-width="' + sw + '"/>';
+    s += '<rect x="' + m + '" y="' + m + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="none" stroke="#3a4766" stroke-width="1.5" stroke-dasharray="7 9"/>';
+    var nA = big ? 14 : 12, k = big ? 10 : 7;   /* › arrows on the track: the way the cars go */
+    for (var i = 0; i < nA; i++) { var q = P((i + 0.5) / nA), d = q[2] * 180 / Math.PI; s += '<path d="M' + (q[0] - k / 2).toFixed(1) + ' ' + (q[1] - k).toFixed(1) + ' L' + (q[0] + k / 2).toFixed(1) + ' ' + q[1].toFixed(1) + ' L' + (q[0] - k / 2).toFixed(1) + ' ' + (q[1] + k).toFixed(1) + '" transform="rotate(' + d.toFixed(1) + ' ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')" fill="none" stroke="#7f8db3" stroke-width="' + (big ? 3 : 2.4) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>'; }
+    var st = P(0), cs = big ? 8 : 6; for (var y = 0; y < Math.floor(sw / cs); y++) for (var x = 0; x < 2; x++) s += '<rect x="' + (st[0] - cs + x * cs).toFixed(1) + '" y="' + (st[1] - sw / 2 + y * cs).toFixed(1) + '" width="' + cs + '" height="' + cs + '" fill="' + ((x + y) % 2 ? '#111' : '#fff') + '"/>';
+    s += '<text x="' + st[0].toFixed(1) + '" y="' + (st[1] + sw / 2 + (big ? 24 : 16)).toFixed(1) + '" font-size="' + (big ? 19 : 13) + '" font-weight="900" fill="#ff7a1a" text-anchor="middle" data-mdir="1" style="cursor:pointer">' + (cw ? '◀◀ START' : 'START ▶▶') + '</text>';
+    var ord = cars.slice().sort(function (a, b) { return (a.me ? 2 : a.lead ? 1 : 0) - (b.me ? 2 : b.lead ? 1 : 0); }), labs = [], put = [];   /* mine and the leader on top */
+    ord.forEach(function (c) {
+      var p = P(c.f), x = p[0].toFixed(1), y = p[1].toFixed(1), rr = big ? (c.me ? 22 : 18) : (c.me ? 14 : 11), col = c.me ? '#ff7a1a' : c.lead ? '#ffd54a' : '#e8ecf4';
+      s += '<g data-mn="' + esc(c.n) + '" style="cursor:pointer' + (c.stale || c.fin ? ';opacity:.45' : '') + '"><title>' + esc(pName(c.n)) + ' · P' + c.p + ' · ' + c.L + '랩 — 누르면 이 선수로' + (c.me ? ' (다시 누르면 해제)' : '') + '</title>';
+      if (c.me) s += '<circle cx="' + x + '" cy="' + y + '" r="' + (rr + 9) + '" fill="#ff7a1a" opacity=".22"/>';
+      if (c.blue) s += '<circle cx="' + x + '" cy="' + y + '" r="' + (rr + 6) + '" fill="none" stroke="#2f8cff" stroke-width="' + (big ? 4 : 3) + '" stroke-dasharray="6 4"/>';
+      s += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="' + col + '" stroke="#0b0f1a" stroke-width="2.5"/><text x="' + x + '" y="' + (p[1] + (big ? 7 : 5)).toFixed(1) + '" font-size="' + (big ? 19 : 13) + '" font-weight="800" text-anchor="middle" fill="#000">' + esc(String(c.car).slice(0, 3)) + '</text>';
+      if (big) labs.push({ c: c, x: p[0], y: p[1] + (p[1] < H / 2 ? -(rr + 12) : rr + 22) });
+      s += '</g>';
+    });
+    /* names (big map): mine, the leader, then the rest — a name that would sit on another is left out */
+    labs.reverse().forEach(function (l) {
+      var c = l.c, wd = Math.min(140, 9 * pName(c.n).length + 16); if (put.some(function (q) { return Math.abs(q.x - l.x) < (q.w + wd) / 2 && Math.abs(q.y - l.y) < 17; })) return; put.push({ x: l.x, y: l.y, w: wd });
+      s += '<text x="' + l.x.toFixed(1) + '" y="' + l.y.toFixed(1) + '" font-size="15" text-anchor="middle" font-weight="' + (c.me || c.lead ? 800 : 500) + '" fill="' + (c.me ? '#ff9a4a' : c.lead ? '#ffd54a' : '#c9d1e0') + '" style="pointer-events:none">' + esc(pName(c.n)) + (c.blue ? ' 🔵' : '') + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function mapSide() {   /* beside the map (driver picked): the car ahead · me · the car behind, and a car about to be lapped right in front */
+    var M = mapCars(), c = M.cars, i = -1; c.forEach(function (x, j) { if (x.me) i = j; }); if (i < 0) return '';
+    var me = c[i], A = c[i - 1], B = c[i + 1], pct = function (o) { var d = Math.abs((o.L + o.f) - (me.L + me.f)); return d >= 1 ? '+' + Math.floor(d) + 'L' : '약 ' + (d * (me.av || 0)).toFixed(1) + '초'; };
+    var bm = M.prc ? null : c.filter(function (x) { return x.blue && !x.me && ((x.f - me.f) % 1 + 1) % 1 * me.av <= closeSecNow() + 1e-6 && (me.L + me.f) - (x.L + x.f) > 0.5; })[0];
+    return (A ? '<div>▲ ' + cnH(A.car) + ' <b>' + esc(pName(A.n)) + '</b> <span style="color:#9aa4b8">' + pct(A) + ' 앞</span></div>' : '<div style="color:#9aa4b8">▲ 앞차 없음</div>') +
+      '<div style="color:#ff9a4a;font-weight:800">● ' + esc(pName(me.n)) + ' P' + me.p + '</div>' +
+      (B ? '<div>▼ ' + cnH(B.car) + ' <b>' + esc(pName(B.n)) + '</b> <span style="color:#9aa4b8">' + pct(B) + ' 뒤</span></div>' : '') +
+      (bm ? '<div style="color:#7fb6ff;font-weight:700">🔵 앞에 백마커 ' + cnH(bm.car) + esc(pName(bm.n)) + '</div>' : '');
+  }
+  /* every 0.25 s: the cars move */
+  function mapTick() {
+    if (!root.classList.contains('vl-lx') || cfg.tab !== 'board' || panel.style.display === 'none') return;
+    [].forEach.call(root.querySelectorAll('[data-map]'), function (el) {
+      if (!el.offsetParent) return;
+      var big = el.getAttribute('data-map') === 'b', W = Math.max(200, el.clientWidth), H = big ? Math.max(260, el.clientHeight) : Math.round(W * 0.62);
+      el.innerHTML = mapSvg(W, H, big);
+    });
+    var sd = $('vl_mside'); if (sd && sd.offsetParent) sd.innerHTML = mapSide();
+    var ml = $('vl_mrank'); if (ml && ml.offsetParent) ml.innerHTML = mapRank();
+  }
+  function mapRank() {   /* big map, no driver picked: a small standing list */
+    var M = mapCars();
+    return '<table class="vl-mrk">' + M.cars.map(function (c) { return '<tr data-mn="' + esc(c.n) + '"><td><b>' + c.p + '</b></td><td>' + cnH(c.car) + '</td><td style="' + (c.lead ? 'color:#ffd54a;font-weight:800' : '') + '">' + esc(pName(c.n)) + (c.blue ? ' 🔵' : '') + '</td><td>' + c.L + '랩</td></tr>'; }).join('') + '</table>';
+  }
+  setInterval(function () { try { mapTick(); } catch (e) {} }, 250);
+  function mapBigSet(on) {
+    mapBig = !!on; var b = $('vl_mapb'); if (b) b.classList.toggle('on', mapBig);
+    if (mapBig && cfg.tab !== 'board') { var t = root.querySelector('#vl_head [data-tab="board"]'); if (t) t.click(); }
+    lxSig = ''; try { renderRaceBoard(true); } catch (e) {}
+  }
+  function mapBigBox(mine) {
+    var mb = $('vl_mbig'); if (!mb) { mb = document.createElement('div'); mb.id = 'vl_mbig'; $('vl_lxL').insertBefore(mb, $('vl_lxL').firstChild); }
+    var on = mapBig && cfg.mapOn !== false && root.classList.contains('vl-lx'); $('vl_rb').classList.toggle('vl-mapbig', on);
+    if (!on) { if (mb.innerHTML) mb.innerHTML = ''; return; }
+    var H = Math.max(360, (W.innerHeight || 800) - ($('vl_lxL').getBoundingClientRect().top || 140) - 18), sig = [!!mine, H, mapCw()].join();
+    if (mb.getAttribute('data-sig') === sig) return; mb.setAttribute('data-sig', sig);
+    var hd = '<h5>🗺 트랙 지도<small>크게 · T · Esc · 🗺 버튼으로 닫기' + (isPractice(SC()) ? '' : ' · 🔵 = 바로 뒤 ' + closeSecNow() + '초(접전) 안에 랩이 더 많은 차') + '</small><span class="vl-mdir" data-mdir="1">방향 <b>' + (mapCw() ? '↻ 시계' : '↺ 반시계') + '</b></span></h5>';
+    mb.style.height = H + 'px';
+    mb.innerHTML = mine ? '<div class="vl-lxc vl-mbc">' + hd + '<div class="vl-mbw" data-map="b"></div></div>'
+      : '<div class="vl-mbg"><div class="vl-lxc vl-mbc">' + hd + '<div class="vl-mbw" data-map="b"></div></div><div class="vl-lxc vl-mbr"><h5>순위<small>이름 · 점을 누르면 그 선수로</small></h5><div id="vl_mrank"></div></div></div>';
+    mapTick();
+  }
+  /* 📉 레이스 흐름: each lap, how far behind the leader (whoever completed that lap first) */
+  function flowSvg(rows, mine, W, H) {
+    var hOf = function (k) { return (lapHist[k] || []).filter(function (e) { return e.l > 0 && e.e > 0; }); }, lead = {}, maxL = 0;
+    rows.forEach(function (r) { hOf(r.key).forEach(function (e) { if (!(lead[e.l] <= e.e)) lead[e.l] = e.e; if (e.l > maxL) maxL = e.l; }); });
+    if (maxL < 2) return '<div style="color:#9aa4b8;padding:16px 4px">2랩부터 그려요</div>';
+    var pick = rows.slice(0, 6); if (mine) { var i = rows.indexOf(mine); pick = rows.slice(Math.max(0, i - 2), i + 3); if (rows[0] && pick.indexOf(rows[0]) < 0) pick.unshift(rows[0]); }
+    var ser = pick.map(function (r, j) { return { r: r, pts: hOf(r.key).map(function (e) { return [e.l, Math.max(0, e.e - lead[e.l])]; }) }; });
+    var mx = 4; ser.forEach(function (s) { s.pts.forEach(function (p) { if (p[1] > mx) mx = p[1]; }); }); mx = Math.min(Math.ceil(mx / 2) * 2, 40);
+    var x0 = 40, x1 = W - 92, y0 = 12, y1 = H - 22, X = function (l) { return x0 + (x1 - x0) * (l - 1) / Math.max(1, maxL - 1); }, Y = function (g) { return y0 + (y1 - y0) * Math.min(g, mx) / mx; };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
+    for (var g = 0; g <= mx; g += Math.max(2, Math.round(mx / 4 / 2) * 2)) s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(g).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '" stroke="#1f2840"/><text x="' + (x0 - 4) + '" y="' + (Y(g) + 4).toFixed(1) + '" font-size="11" fill="#8a93a8" text-anchor="end">' + (g ? '+' + g + '초' : '1위') + '</text>';
+    var used = [];
+    ser.forEach(function (sr, j) {
+      if (!sr.pts.length) return;
+      var r = sr.r, col = r.mine ? '#ff7a1a' : r === rows[0] ? '#ffd54a' : PCOL[(j + 1) % PCOL.length], ly = Y(sr.pts[sr.pts.length - 1][1]) + 4;
+      while (used.some(function (u) { return Math.abs(u - ly) < 13; })) ly += 13; used.push(ly);
+      s += '<polyline points="' + sr.pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '" fill="none" stroke="' + col + '" stroke-width="' + (r.mine ? 4 : 2) + '"' + (r.mine || r === rows[0] ? '' : ' opacity=".8"') + '/>';
+      s += '<text x="' + (x1 + 6) + '" y="' + ly.toFixed(1) + '" font-size="12" font-weight="700" fill="' + col + '">' + esc(pName(r.nm)).slice(0, 10) + '</text>';
+    });
+    for (var l = 1; l <= maxL; l += Math.max(1, Math.ceil(maxL / 8))) s += '<text x="' + X(l).toFixed(1) + '" y="' + (H - 6) + '" font-size="11" fill="#8a93a8" text-anchor="middle">' + l + '</text>';
+    return s + '</svg>';
+  }
+  /* board extras: ▲▼ after a position change (3 s) · 🔥 3 laps in a row faster */
+  function fxRows(rowsData, prc) {
+    var sc = SC(), sid = sc ? sessId(sc) : '', now = Date.now(), lx = root.classList.contains('vl-lx');
+    if (fxMv.sid !== sid) fxMv = { sid: sid, pos: {}, mark: {} };
+    rowsData.forEach(function (r) {
+      r.mv = 0; r.fire = 0; if (!lx || prc) return;
+      var o = fxMv.pos[r.key], n = +r.p; if (o > 0 && n > 0 && o !== n && +r.l > 1) fxMv.mark[r.key] = { d: o - n, t: now };
+      if (n > 0) fxMv.pos[r.key] = n;
+      var m = fxMv.mark[r.key]; if (cfg.fxMove !== false && m && now - m.t < 3000) r.mv = m.d;
+      if (cfg.fxFire !== false) { var h = (lapHist[r.key] || []).filter(function (e) { return e.t > 0; }), c = 0; for (var i = h.length - 1; i > 0 && h[i].t < h[i - 1].t - 0.0005; i--) c++; if (c >= 3) r.fire = c; }
+    });
+  }
+  function fxNm(r) { return (r.fire ? ' <span class="vl-fire" title="' + r.fire + '랩 연속 빨라짐">🔥<small>' + r.fire + '랩</small></span>' : '') + (r.mv ? ' <b class="vl-mv ' + (r.mv > 0 ? 'up' : 'dn') + '">' + (r.mv > 0 ? '▲' : '▼') + Math.abs(r.mv) + '</b>' : ''); }
+  /* the board rows glide to their new place (0.6 s) instead of jumping */
+  function fxFlipBefore() { var m = {}; if (cfg.fxMove === false || !root.classList.contains('vl-lx')) return m; [].forEach.call($('vl_rbb').querySelectorAll('tr[data-n]'), function (tr) { m[tr.getAttribute('data-n')] = tr.getBoundingClientRect().top; }); return m; }
+  function fxFlipAfter(m) {
+    if (!m || !Object.keys(m).length) return;
+    [].forEach.call($('vl_rbb').querySelectorAll('tr[data-n]'), function (tr) {
+      var o = m[tr.getAttribute('data-n')]; if (o === undefined) return; var d = o - tr.getBoundingClientRect().top; if (Math.abs(d) < 4) return;
+      tr.style.transition = 'none'; tr.style.transform = 'translateY(' + d + 'px)'; tr.style.position = 'relative'; tr.style.zIndex = d > 0 ? '2' : '1';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { tr.style.transition = 'transform .6s ease'; tr.style.transform = ''; setTimeout(function () { tr.style.zIndex = ''; tr.style.position = ''; tr.style.transition = ''; }, 650); }); });
+    });
+  }
+  /* top bar: 💜 FASTEST LAP (2 s) · 🏁 FINAL LAP · 🏆 podium */
+  function fxHdr(all, prc) {
+    var hd = $('vl_hdr'), lx = root.classList.contains('vl-lx'), sc = SC(), sid = sc ? sessId(sc) : '', now = Date.now(); if (!hd) return;
+    var fl = $('vl_fl'), fn = $('vl_finl');
+    if (!fl) { fl = document.createElement('div'); fl.id = 'vl_fl'; hd.appendChild(fl); fn = document.createElement('div'); fn.id = 'vl_finl'; fn.innerHTML = '<span>🏁 FINAL LAP</span>'; hd.appendChild(fn); }
+    if (fxFl.sid !== sid) fxFl = { sid: sid, best: Infinity, show: null };
+    var bi = -1, bv = Infinity; all.forEach(function (d, i) { var v = siteFast(d); if (v > 0 && v < bv) { bv = v; bi = i; } });
+    if (bi >= 0 && bv < fxFl.best - 0.0005) {
+      var d0 = all[bi], ok = !prc && isFinite(fxFl.best) && (+d0.laps || 0) >= 3;
+      if (ok) fxFl.show = { t: now, h: '💜 FASTEST LAP · ' + cnH(d0.carNum) + esc(pName(nameOf(d0))) + ' · ' + fmtS(bv) + '<small>세션 최고 · 이전 ' + fmtS(fxFl.best) + '</small>' };
+      fxFl.best = bv;
+    }
+    var flOn = lx && cfg.fxFast !== false && fxFl.show && now - fxFl.show.t < 2000;
+    if (flOn && fl.innerHTML !== fxFl.show.h) fl.innerHTML = fxFl.show.h; fl.style.display = flOn ? 'flex' : 'none';
+    /* 🏁 FINAL LAP: the time left is shorter than the leader's average lap, until the leader takes the flag — over the overtake list */
+    var L0 = all[0], k0 = L0 ? keyOf(L0) : '', rem = remSecs(), av0 = L0 ? avgOf(L0) || secs(L0.avgLap) : 0;
+    var fOn = lx && cfg.fxFinal !== false && !prc && L0 && rs.id === sid && rs.clk && +L0.laps > 0 && !(rs.fin || {})[k0] && av0 > 0 && rem === rem && rem < av0;
+    if (fOn) { var ov = $('vl_ovt'), hr = hd.getBoundingClientRect(); if (ov && ov.offsetParent && ov.parentNode === hd) { var o = ov.getBoundingClientRect(); fn.style.left = (o.left - hr.left) + 'px'; fn.style.width = o.width + 'px'; fn.style.right = ''; } else { fn.style.left = '38%'; fn.style.width = '24%'; } }
+    fn.style.display = fOn ? 'flex' : 'none';
+    fxPod(all, prc, sid, now);
+  }
+  function fxPod(all, prc, sid, now) {
+    if (fxPd.sid !== sid) fxPd = { sid: sid, t0: 0, data: null, until: 0 };
+    var lx = root.classList.contains('vl-lx'), b = $('vl_podb'), L0 = all[0];
+    if (lx && !prc && cfg.fxPod !== false && L0 && rs.id === sid && rs.fin && rs.fin[keyOf(L0)] && !fxPd.data) {
+      if (!fxPd.t0) fxPd.t0 = now;
+      var run = all.filter(function (d) { return +d.laps > 0; }), allIn = run.every(function (d) { return rs.fin[keyOf(d)]; }), av = avgOf(L0) || 30;
+      if (allIn || now - fxPd.t0 > av * 1500) { fxPd.data = podData(all); fxPd.until = now + 8000; podShow(); }
+    }
+    if (b) b.style.display = lx && fxPd.data ? '' : 'none';
+    var pv = $('vl_pod'); if (pv && pv.style.display !== 'none' && fxPd.until && now > fxPd.until) pv.style.display = 'none';
+  }
+  function podData(all) {
+    var sc = SC(), cls = pageText('#class .value') || (sc && sc.raceData && sc.raceData.className) || '', rd = [pageText('#round .value') && 'Round ' + pageText('#round .value'), pageText('#race .value') && 'Race ' + pageText('#race .value')].filter(Boolean).join(' · ');
+    var top = all.slice(0, 3).map(function (d) { return { n: nameOf(d), car: d.carNum, lt: (d.laps || 0) + '/' + short(d.elapsedTime) }; });
+    var bf = null; all.forEach(function (d) { var v = siteFast(d); if (v > 0 && (!bf || v < bf.v)) { var h = (lapHist[keyOf(d)] || []).filter(function (e) { return Math.abs(e.t - v) < 0.0005; })[0]; bf = { v: v, n: nameOf(d), l: h ? h.l : 0 }; } });
+    var oc = {}; (ov.sid === fxPd.sid ? ov.list : []).forEach(function (x) { oc[x.txt] = (oc[x.txt] || 0) + x.by.length; });
+    var om = null; Object.keys(oc).forEach(function (n) { if (!om || oc[n] > om.c) om = { n: n, c: oc[n] }; });
+    var cs = null; all.forEach(function (d) { var b = siteFast(d), ts = (lapHist[keyOf(d)] || []).map(function (e) { return e.t; }).filter(function (t) { return t > 0 && (!(b > 0) || t <= b + 5); }); if (ts.length < 3) return; var m = ts.reduce(function (a, c) { return a + c; }, 0) / ts.length, sd = Math.sqrt(ts.reduce(function (a, c) { return a + (c - m) * (c - m); }, 0) / ts.length); if (!cs || sd < cs.sd) cs = { n: nameOf(d), sd: sd }; });
+    var me = null, mn = myName(); if (mn) all.forEach(function (d) { if (pKey(nameOf(d)) === pKey(mn)) { var h = (lapHist[keyOf(d)] || []).filter(function (e) { return e.p > 0; }); me = { n: nameOf(d), from: h.length ? h[0].p : 0, to: +d.position || 0, best: siteFast(d) }; } });
+    return { t: '🏁 ' + [cls, rd].filter(Boolean).join(' · ') + ' 결과', top: top, bf: bf, om: om, cs: cs, me: me };
+  }
+  function podShow() {
+    var D = fxPd.data; if (!D) return; var pv = $('vl_pod'); if (!pv) { pv = document.createElement('div'); pv.id = 'vl_pod'; root.appendChild(pv); }
+    var col = ['vl-pd2', 'vl-pd1', 'vl-pd3'], ord = [1, 0, 2];
+    var cell = function (ic, t, v, s, me) { return '<div class="vl-pdk' + (me ? ' me' : '') + '"><div>' + ic + ' ' + t + '</div><b>' + v + '</b><small>' + s + '</small></div>'; };
+    pv.innerHTML = '<div class="vl-pdb"><div class="vl-pdt"><b>' + esc(D.t) + '</b><span>누르면 닫기 ✕</span></div><div class="vl-pds">' + ord.map(function (i) { var x = D.top[i]; if (!x) return '<div></div>'; return '<div class="vl-pdc">' + (i === 0 ? '<div style="font-size:24px">👑</div>' : '') + '<div class="nm">' + cnH(x.car) + esc(pName(x.n)) + '</div><div class="lt">' + esc(x.lt) + '</div><div class="st ' + col[ord.indexOf(i)] + '">' + (i + 1) + '</div></div>'; }).join('') + '</div>' +
+      '<div class="vl-pdg">' + cell('💜', '가장 빠른 랩', D.bf ? '<span style="color:#d27cff">' + fmtS(D.bf.v) + '</span>' : '-', D.bf ? esc(pName(D.bf.n)) + (D.bf.l ? ' · ' + D.bf.l + '랩' : '') : '') +
+      cell('🔀', '가장 많이 추월', D.om ? D.om.c + '번' : '-', D.om ? esc(pName(D.om.n)) : '추월 기록 없음') + cell('🎯', '가장 고른 랩', D.cs ? '편차 ' + D.cs.sd.toFixed(2) + '초' : '-', D.cs ? esc(pName(D.cs.n)) : '') +
+      (D.me ? cell('🏎', esc(pName(D.me.n)), (D.me.from ? D.me.from + '위 → ' : '') + '<span style="color:#ffd54a">' + D.me.to + '위</span>', D.me.best > 0 ? '베스트 ' + fmtS(D.me.best) : '', true) : '') + '</div></div>';
+    pv.style.display = 'flex';
+  }
   function renderLx(rows, prc) {
     teamStrip(); lxFoot(); try { ovUpdate(rows, prc); } catch (e) {}
     var ct = prc ? '' : clChipTxt(false), cb = $('vl_clchip');
@@ -3008,7 +3260,8 @@ window.__vlAuto = true;
     var pit = root.classList.contains('vl-pit');
     if (!root.classList.contains('vl-lx') && !pit) { if ($('vl_lxg').innerHTML) $('vl_lxg').innerHTML = ''; if ($('vl_lxl').innerHTML) $('vl_lxl').innerHTML = ''; lxSig = ''; return; }
     var D = prc ? 0 : raceDur(), hOf = function (k) { return lapHist[k] || []; };
-    var sig = JSON.stringify([+cfg.projMin || 5, pit, mine && mine.key, rows.map(function (r) { var h = hOf(r.key); return [r.key, h.length, h.length ? h[h.length - 1].p : 0]; }), D, prc, cfg.lapDev, cfg.lapBest, cfg.lapNear, cfg.lapFar, cfg.pitPv, runNote.until > Date.now() ? runNote.txt : '', $('vl_qual').innerHTML ? 1 : 0, !!mainLive, rows.map(function (r) { return r.bhd; })]);
+    var sig = JSON.stringify([+cfg.projMin || 5, pit, mine && mine.key, rows.map(function (r) { var h = hOf(r.key); return [r.key, h.length, h.length ? h[h.length - 1].p : 0]; }), D, prc, cfg.lapDev, cfg.lapBest, cfg.lapNear, cfg.lapFar, cfg.pitPv, runNote.until > Date.now() ? runNote.txt : '', $('vl_qual').innerHTML ? 1 : 0, !!mainLive, rows.map(function (r) { return r.bhd; }), cfg.lxG2, cfg.mapOn, cfg.fxFlow, mapBig]);
+    try { mapBigBox(mine); } catch (e) {}
     if (sig === lxSig) return; lxSig = sig;
     var mb = ''; if (!mine && mainLive) try { mb = lxMainBox(rows); } catch (e) {}
     if ($('vl_lxm').innerHTML !== mb) $('vl_lxm').innerHTML = mb;
@@ -3027,13 +3280,19 @@ window.__vlAuto = true;
       var toL = function (k) { return hOf(k).filter(function (e) { return e.t > 0; }).map(function (e) { return { n: e.l, v: e.t }; }); }, ml = toL(mine.key); ml.best = mine.bn > 0 ? mine.bn : NaN;
       var oth = []; if (!prc) { if (A) oth.push({ color: '#8fa0c0', list: toL(A.key) }); if (B) oth.push({ color: '#c9a0ff', list: toL(B.key) }); }
       var bl = lapBest(ml), key = '<div class="vl-lxlg"><span><i style="height:0;border-top:2px dashed #d27cff;background:none"></i>베스트 ' + (bl > 0 ? fmtS(bl) : '-') + '</span>' + (oth.length ? (A ? '<span><i style="height:0;border-top:2px dashed #8fa0c0;background:none"></i>앞차</span>' : '') + (B ? '<span><i style="height:0;border-top:2px dashed #c9a0ff;background:none"></i>뒤차</span>' : '') : '') + '<span>▼ 베스트 +5초 넘는 랩</span></div>';
+      /* v3.2.63: the second card = [📊 순위 | 📉 흐름 | 🗺 지도] chips (the chosen one is kept) */
+      var g2s = [['pos', '📊 순위']].concat(cfg.fxFlow !== false ? [['flow', '📉 흐름']] : []).concat(cfg.mapOn !== false ? [['map', '🗺 지도']] : []), g2 = cfg.lxG2 || 'map';
+      if (!g2s.some(function (x) { return x[0] === g2; })) g2 = 'pos';
+      var g2b = g2 === 'map' ? '<div class="vl-mrow"><div data-map="s"></div><div id="vl_mside"></div></div>' : g2 === 'flow' ? flowSvg(rows, mine, 380, 190) : lapChart(s2, 'pos', 380, 190);
       g = card('📈 랩 그래프', '위 = 베스트 · 아래로 갈수록 느림', key + lapGapSvg(ml, oth, prc ? 760 : 380, prc ? 220 : 190)) +
-          (prc ? '' : card('📊 순위 그래프', '위 = 1등 · 랩마다', lapChart(s2, 'pos', 380, 190)));   /* practice: no rank graph */
+          (prc ? '' : '<div class="vl-lxc">' + (g2s.length > 1 ? '<div class="vl-g2c">' + g2s.map(function (x) { return '<button data-g2="' + x[0] + '" class="' + (x[0] === g2 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '<small style="color:#8a93a8;align-self:center">' + (g2 === 'map' ? '점 누르면 선수 · T = 크게' : g2 === 'flow' ? '1위와의 차이 · 위 = 1위' : '위 = 1등 · 랩마다') + '</small></div>' : '<h5>📊 순위 그래프<small>위 = 1등 · 랩마다</small></h5>') + g2b + '</div>');   /* practice: no rank graph */
     } else if (rows.length && !prc) {
       var s3 = rows.map(function (r, k) { return { name: r.nm, color: PCOL[k % PCOL.length], dot: false, pts: posPts(r.key) }; });
-      g = card('📊 순위 그래프', '위 = 1등 · 랩마다 · 이름을 누르면 그 선수 화면', lg(s3) + lapChart(s3, 'pos', 560, 330));
-    }
-    $('vl_lxg').innerHTML = g; ovPlace();
+      g = card('📊 순위 그래프', '위 = 1등 · 랩마다 · 이름을 누르면 그 선수 화면', lg(s3) + lapChart(s3, 'pos', 560, 330)) +
+        (cfg.mapOn !== false ? card('🗺 트랙 지도', '노랑 = 1위 · 위치는 추정 · 점을 누르면 그 선수 · T = 크게', '<div data-map="s"></div>') : '') +
+        (cfg.fxFlow !== false ? card('📉 레이스 흐름', '1위와의 차이 · 위 = 1위 · 상위 6명', flowSvg(rows, null, 560, 330)) : '');
+    } else if (rows.length && prc && !mine && cfg.mapOn !== false) g = card('🗺 트랙 지도', '위치는 추정 · 점을 누르면 그 선수 · T = 크게', '<div data-map="s"></div>');
+    $('vl_lxg').innerHTML = g; ovPlace(); $('vl_lxg').classList.toggle('vl-g3', !mine && !prc && (cfg.mapOn !== false || cfg.fxFlow !== false)); try { mapTick(); } catch (e) {}
     if (mine) {
       var lst = hOf(mine.key).filter(function (e) { return e.t > 0; }).map(function (e) { return { n: e.l, v: e.t, p: e.p, e: e.e }; });
       lst.best = mine.bn > 0 ? mine.bn : NaN;
@@ -3077,9 +3336,10 @@ window.__vlAuto = true;
     else if (k === '+' || k === '=') zoomSet((+cfg.zoom || 100) + 10); else if (k === '-' || k === '_') zoomSet((+cfg.zoom || 100) - 10);
     else if (k === 's' || k === 'S') { var d = root.querySelector(root.classList.contains('vl-nav1') || root.classList.contains('vl-nav0') ? '#vl_navdrv' : '#vl_sdrv[data-dpk], [data-dpk]'); if (d) d.click(); }
     else if (k === 'm' || k === 'M') navCycle();
+    else if ((k === 't' || k === 'T') && cfg.mapOn !== false) mapBigSet(!mapBig);
     else if (k === 'Escape') {
       var pop = [$('vl_clpop'), $('vl_dpk')].filter(function (p) { return p && p.style.display === 'block'; })[0];
-      if (pop) pop.style.display = 'none'; else if (myName()) setPerson('');
+      if ($('vl_pod') && $('vl_pod').style.display === 'flex') $('vl_pod').style.display = 'none'; else if (pop) pop.style.display = 'none'; else if (mapBig) mapBigSet(false); else if (myName()) setPerson('');
       else return;
     } else return;
     e.preventDefault();
@@ -3163,8 +3423,10 @@ window.__vlAuto = true;
       lapHist['~held'] = prHold.hist;
       rowsX = rowsData.filter(function (r) { return r !== mr; }).concat([Object.assign({}, prHold.row, { key: '~held', mine: true, held: true, isNew: false })]);
     }
+    try { fxRows(rowsData, prc); } catch (e) {}
     renderBig(rowsX, closeCol);
     try { renderLx(rowsX, prc); } catch (e) {}
+    try { fxHdr(all, prc); } catch (e) {}
     rowsData = sortRows(rowsData);   /* Behind was computed in position order above; only the display order changes */
     var sig = JSON.stringify([rowsData, hdr, cols.map(function (c) { return c.k; }), cfg.sortK, cfg.sortD, closeCol, cfg.trendSrc, cfg.paceColor, cfg.graphSel, cfg.lapLive, cfg.lapPass, cfg.raceOn, cfg.finOn, cfg.bigView, prc, cfg.lapDev, cfg.lapNear, cfg.lapFar, cfg.lapBest]);
     if (sig === lastSig && !force) return;
@@ -3192,6 +3454,7 @@ window.__vlAuto = true;
         (c.k === 'l' && lxPs ? '<th class="c-lps">통과 시각<small>그 랩을 지난 경과</small></th>' : '') + (c.k === 'l' && lxLv ? '<th class="c-llv">진행 중<small>이번 랩 흐른 시간</small></th>' : '');
     }).join('') + '</tr>';
     if (!rowsData.length) { $('vl_rbb').innerHTML = '<tr><td class="empty" colspan="' + (cols.length + 2) + '">코스에 나온 선수가 없습니다.<br>주행이 시작되면 자동으로 표시됩니다.</td></tr>'; renderQual(); fitWidths(); return; }
+    var fxM = fxFlipBefore();
     $('vl_rbb').innerHTML = rowsData.map(function (r, ri) {
       var cs = '';   /* close battles: no row colour any more (it clashed with the lap-update colours) → neon arrow in the P cell */
       var prv = rowsData[ri - 1], chase = r.closeTo && prv && +prv.p === +r.p - 1;
@@ -3202,7 +3465,7 @@ window.__vlAuto = true;
         if (c.k === 'avg') return '<td class="c-avg ' + r.avgCls + '"' + cs + '>' + esc(r.avg) + '</td>';
         var dtx = r.bhdD === r.bhdD ? '<small class="' + r.bhdCls + '">(' + (r.bhdD > 0 ? '+' : '−') + Math.abs(r.bhdD).toFixed(3) + ')</small>' : '';
         if (c.k === 'bhd' && r.closeTo) return '<td class="c-bhd"' + cs + '><b style="color:' + closeCol + '">' + esc(r.bhd) + '</b>' + dtx + '</td>';
-        if (c.k === 'nm') return '<td class="c-nm" title="' + (voiceOK() ? '눌러서 음성 안내 켜기/끄기' : '누르면 이 선수로 · 다시 누르면 해제') + '"' + cs + '>' + (r.tc ? '<i class="tmd tmdb" style="background:' + esc(r.tc) + '" title="팀 — 눌러서 바꾸기"></i>' : '') + (r.bmp ? '<span class="vl-bmp" title="위 메인으로 범프 업">⬆</span>' : '') + (r.mine ? '<span class="vo">' + MK() + '</span>' : '') + nmH(r.nm) + (r.car && prc ? '<small>#' + esc(r.car) + '</small>' : '') + '</td>';
+        if (c.k === 'nm') return '<td class="c-nm" title="' + (voiceOK() ? '눌러서 음성 안내 켜기/끄기' : '누르면 이 선수로 · 다시 누르면 해제') + '"' + cs + '>' + (r.tc ? '<i class="tmd tmdb" style="background:' + esc(r.tc) + '" title="팀 — 눌러서 바꾸기"></i>' : '') + (r.bmp ? '<span class="vl-bmp" title="위 메인으로 범프 업">⬆</span>' : '') + (r.mine ? '<span class="vo">' + MK() + '</span>' : '') + nmH(r.nm) + (r.car && prc ? '<small>#' + esc(r.car) + '</small>' : '') + fxNm(r) + '</td>';
         if (c.k === 'last' && r.lastBC) return '<td class="c-last"' + cs + '><b style="color:' + r.lastBC + '">' + esc(r.last) + '</b><small style="color:' + r.lastBC + '">(' + (r.lastBD < 0.0005 ? '베스트' : '+' + r.lastBD.toFixed(3)) + ')</small>' +
           (r.lastD === r.lastD ? '<small class="' + (r.lastD < 0 ? 'pu' : (r.lastD > 0 ? 'pd' : '')) + '">(평균 ' + (r.lastD > 0 ? '+' : (r.lastD < 0 ? '−' : '±')) + Math.abs(r.lastD).toFixed(3) + ')</small>' : '') + '</td>';
         if (c.k === 'last') return '<td class="c-last ' + r.lastCls + '"' + cs + '>' + esc(r.last) + (r.lastD === r.lastD ? '<small class="' + (r.lastD < 0 ? 'pu' : (r.lastD > 0 ? 'pd' : '')) + '">(' + (r.lastD > 0 ? '+' : (r.lastD < 0 ? '−' : '±')) + Math.abs(r.lastD).toFixed(3) + ')</small>' : '') + '</td>';
@@ -3219,6 +3482,7 @@ window.__vlAuto = true;
         return '<td class="c-' + c.k + '"' + cs + '>' + esc(r[c.k]) + '</td>';
       }).join('') + '</tr>';
     }).join('');
+    try { fxFlipAfter(fxM); } catch (e) {}
     updLive();
     renderQual();
     renderTeam();
