@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 144;   /* = VER below */
-  /* var VER = 144; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 145;   /* = VER below */
+  /* var VER = 145; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.60';
+  var VERSION = '3.2.61';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -6934,12 +6934,12 @@
     if (running && cfg.gcSay !== false && cfg.voiceOn !== false && cfg.raceOn !== false && cfg.closeOn && !prcNow) try {
       var gOrd = all.slice().sort(function (a, b) { return (+a.position || 999) - (+b.position || 999); }), gLead = gOrd.length ? (+gOrd[0].laps || 0) : 0;
       var gMin = Math.max(gcMinNow(), 0.0005), gSec = closeSecNow();
-      var gTxt = function (v) { var t = Math.abs(v).toFixed(1); return t === '0.0' ? '0.1' : t; };
+      var gTxt = function (v) { var t = Math.abs(v).toFixed(1); if (t === '0.0') t = '0.1'; return t.charAt(0) === '0' ? '영점' + '영일이삼사오육칠팔구'.charAt(+t.charAt(2)) + '초' : t + '초'; };   /* v3.2.61: 0.8 → 영점팔초 (iOS가 "영 팔"로 끊지 않게) */
       if (gLead > 0 && closeTimeOk()) gOrd.forEach(function (d, i) {
         if (!match(d)) return;
         var me = bhdSt[keyOf(d)], bk = gOrd[i + 1], bs = bk && bhdSt[keyOf(bk)];
-        if (me && me.fr && i > 0 && me.v >= 0 && me.v <= gSec && me.dl === me.dl && Math.abs(me.dl) >= gMin) say(keyOf(d) + ':ga', '앞차 ' + gTxt(me.dl) + (me.dl < 0 ? ' 줄임' : ' 벌어짐'), -1, holdFor(keyOf(d)));
-        if (bs && bs.fr && bs.v >= 0 && bs.v <= gSec && bs.dl === bs.dl && Math.abs(bs.dl) >= gMin) say(keyOf(d) + ':gb', '뒤차 ' + gTxt(bs.dl) + (bs.dl < 0 ? ' 다가옴' : ' 벌림'), -1);
+        if (me && me.fr && i > 0 && me.v >= 0 && me.v <= gSec && me.dl === me.dl && Math.abs(me.dl) >= gMin) say(keyOf(d) + ':ga', '앞차와 ' + gTxt(me.dl) + (me.dl < 0 ? ' 줄임' : ' 벌어짐'), -1, holdFor(keyOf(d)));
+        if (bs && bs.fr && bs.v >= 0 && bs.v <= gSec && bs.dl === bs.dl && Math.abs(bs.dl) >= gMin) say(keyOf(d) + ':gb', (bs.dl < 0 ? '뒤차가 ' + gTxt(bs.dl) + ' 다가옴' : '뒤차와 ' + gTxt(bs.dl) + ' 더 벌어짐'), -1);
       });
     } catch (e) {}
     Object.keys(bhdSt).forEach(function (k) { if (bhdSt[k]) bhdSt[k].fr = 0; });
