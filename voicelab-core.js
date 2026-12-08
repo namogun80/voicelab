@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 143;   /* = VER below */
-  /* var VER = 143; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 144;   /* = VER below */
+  /* var VER = 144; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.59';
+  var VERSION = '3.2.60';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -225,6 +225,9 @@
     '#vl_big .rv .rv-m{flex-wrap:wrap;row-gap:2px}#vl_big .rv-x{margin:0 0 0 auto;padding-left:14px;font-size:24px;font-weight:800;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}#vl_big .rv-x small{font-size:14px;color:#aaa;font-weight:700}#vl_big .rv-x.wr{flex-direction:row;align-items:baseline;gap:10px;margin-left:0;padding-left:0;font-size:17px}#vl_big .rv-x.good{color:#3ddc84}#vl_big .rv-x.bad{color:#ffa94d}#vl_big .rv-x.warn{color:#ff6b6b}' +
     '#vl_big .bc-q .ok{color:#3ddc84 !important}#vl_big .bc-q .no{color:#ff8a8a !important}#vl_big .bc-q .pk{color:#ff2bd6;font-size:20px}' +
     '#vl_panel .sub2{font-size:14px;font-weight:800;color:#ff7a1a;margin:8px 0 4px}#vl_panel details.vl-cfold{background:#1b1b20;border:1px solid #2a2a30;border-radius:10px;padding:8px 10px;margin:4px 0 10px}#vl_panel .vl-cfold>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:15px;font-weight:700;color:#eee}#vl_panel .vl-cfold>summary::-webkit-details-marker{display:none}#vl_panel .vl-cfold .cf-a::before{content:"▸";color:#ff7a1a}#vl_panel .vl-cfold[open] .cf-a::before{content:"▾"}#vl_panel .vl-cfold .cf-s{color:#9a9aa3;font-size:13px;font-weight:600}#vl_panel .vl-cfold .cf-o{margin-left:auto;color:#9a9aa3;font-size:13px}#vl_panel .vl-cfold .cf-o::before{content:"펼치기"}#vl_panel .vl-cfold[open] .cf-o::before{content:"접기"}#vl_panel .vl-cfold #vl_cols{margin-top:4px}' +
+    '#vl_big .nb-t{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:#dfe4ee;background:#1f273d;border:1px solid #33406a;border-radius:999px;padding:3px 10px;white-space:nowrap;cursor:pointer}' +
+    '#vl_big.nbb .rv .rv-t{display:none}#vl_big.nbb .rv .rv-m{flex-wrap:nowrap !important;white-space:nowrap;overflow:hidden;gap:8px}#vl_big.nbb .rv .rv-g{flex:none}' +
+    '#vl_big.nbb .rv .rv-x{margin:0 !important;padding:0 !important;flex:1 1 auto;min-width:0;flex-direction:row !important;align-items:baseline !important;gap:6px;overflow:hidden;font-size:17px !important}#vl_big.nbb .rv .rv-x span{flex:0 .01 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vl_big.nbb .rv .rv-x small{flex:0 1000 auto}#vl_big.nbb .rv .rv-x small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#vl_big .rv .rv-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#fff;min-width:0}#vl_big .rv .rv-h>span:first-child{text-shadow:0 0 6px var(--cc);white-space:nowrap}' +
     '#vl_big .rv .rv-m{display:flex;align-items:baseline;gap:10px;margin-top:4px}#vl_big .rv .rv-p{font-size:20px;font-weight:900;color:#ddd}#vl_big .rv .rv-n{font-size:16px;color:#eee;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#vl_big .rv .rv-t{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}#vl_big .rv .rv-g{font-size:20px;font-weight:900;color:var(--cc)}' +
@@ -446,7 +449,7 @@
     '#vl_root.vl-lx.vl-lxmd #vl_rbb td{font-size:17px !important;padding-top:7px !important;padding-bottom:7px !important}#vl_root.vl-lx.vl-lxmd #vl_rbb td small{display:none !important}' +
     '#vl_root.vl-lx:not(.vl-lxall) #vl_rb .c-avg,#vl_root.vl-lx:not(.vl-lxall) #vl_rb .c-t3{display:none !important}#vl_root.vl-lx.vl-lxall #vl_rb .c-l .ps{display:table-cell !important}#vl_root.vl-lx.vl-lxall #vl_rb .c-l .ps{display:inline !important}' +
     '#vl_root.vl-lx #vl_lxg .vl-lxc{flex:1 1 0}#vl_root.vl-lx #vl_lxg{gap:12px}' +
-    '#vl_root.vl-lx #vl_big .bcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}#vl_root.vl-lx #vl_big .bcol>.rv.ah{grid-column:1;grid-row:1}#vl_root.vl-lx #vl_big .bcol>.rv.bh{grid-column:2;grid-row:1}#vl_root.vl-lx #vl_big .bcol>.mine{grid-column:1/-1;grid-row:2}' +
+    '#vl_root.vl-lx #vl_big .bcol{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}#vl_root.vl-lx #vl_big .bcol>.rv.ah{grid-column:1;grid-row:1}#vl_root.vl-lx #vl_big .bcol>.mine{grid-column:1;grid-row:2}#vl_root.vl-lx #vl_big .bcol>.rv.bh{grid-column:1;grid-row:3}' +
     '#vl_root.vl-lx #vl_big .rv{padding:6px 10px}#vl_root.vl-lx #vl_big .rv .rv-h{flex-wrap:wrap;gap:2px 6px}#vl_root.vl-lx #vl_big .rv .rv-t{font-size:18px}#vl_root.vl-lx #vl_big .rv .rv-g{font-size:20px}#vl_root.vl-lx #vl_big .rv-x{font-size:16px;padding-left:0;margin-left:0;align-items:flex-start}#vl_root.vl-lx #vl_big .rv-x small{font-size:12px}' +
     '#vl_root.vl-lx #vl_big .bc-row{grid-template-columns:1fr 1fr}#vl_root.vl-lx #vl_big .bc-row>div:nth-child(n+3){display:none}#vl_root.vl-lx #vl_big .bc-row.pr{grid-template-columns:1fr 1fr 1fr}#vl_root.vl-lx #vl_big .bc-row.pr>div:nth-child(3){display:block}#vl_big .bc-row.pr{grid-template-columns:1fr 1fr 1fr!important}' +
     '#vl_root.vl-lx.vl-lxmd #vl_big .bc-last{font-size:52px}#vl_root.vl-lx.vl-lxmd .vl-lxc table.vl-lt td{font-size:14px;padding:4px 5px}';
@@ -2707,11 +2710,12 @@
     /* 💬 how the gap moved at the last crossing: st = the Behind state of the car behind in this pair (me for the car ahead) */
     var gcMsg = function (st, ahead) {
       if (cfg.gcShow === false || !st || !(st.dl === st.dl) || Math.abs(st.dl) < gcMinNow() || Math.abs(st.dl) < 0.0005) return '';
-      var a = Math.abs(st.dl).toFixed(3) + '초', shrink = st.dl < 0, n = st.n > 1 ? st.n + '랩 연속' : '';
-      var m = ahead ? (shrink ? ['good', '▲ ' + a + ' 줄임', '따라잡는 중'] : ['bad', '▼ ' + a + ' 벌어짐', ''])
-                    : (shrink ? ['warn', '⚠ ' + a + ' 다가옴', ''] : ['good', '▲ ' + a + ' 벌림', '달아나는 중']);
-      var sm = [m[2], n].filter(Boolean).join(' · ');
-      return '<div class="rv-x ' + m[0] + '"><span>' + m[1] + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</div>';
+      var a = Math.abs(st.dl).toFixed(3) + '초', a1 = Math.abs(st.dl).toFixed(1) + '초', shrink = st.dl < 0, n = st.n > 1 ? st.n + '랩 연속' : '';
+      var m = ahead ? (shrink ? ['good', '▲ ', ' 줄임', '따라잡는 중'] : ['bad', '▼ ', ' 벌어짐', ''])
+                    : (shrink ? ['warn', '⚠ ', ' 다가옴', ''] : ['good', '▲ ', ' 벌림', '달아나는 중']);
+      var sm = [m[3], n].filter(Boolean).join(' · '), sm2 = [m[3], st.n > 1 ? st.n + '연속' : ''].filter(Boolean).join(' · ');
+      /* brief cards: when the line does not fit, the change seconds drop to one decimal (data-s) before anything is cut */
+      return '<div class="rv-x ' + m[0] + '"><span data-s="' + esc(m[1] + a1 + m[2]) + '">' + m[1] + a + m[2] + '</span>' + (sm ? '<small data-b="' + esc(sm2) + '">' + sm + '</small>' : '') + '</div>';
     };
     var rival = function (r, cls, lab, gap, st, ahead) {
       var cl = / cl\b/.test(' ' + cls);
@@ -2743,8 +2747,16 @@
         (nbOn && back ? rival(back, 'bh' + (back.closeTo ? ' cl' : ''), '▼ 뒤차', gapLab(back.bhd, '뒤'), bhdSt[back.key], false) : '') +
         '</div>';
     }).join('');
+    /* 간략히 / 상세히 (one button for both cards, on the upper card): brief = no lap time, gap + change on one line */
+    var brief = !!cfg.nbBrief; box.classList.toggle('nbb', brief);
+    [].forEach.call(box.querySelectorAll('.bcol'), function (bc) { var h = bc.querySelector('.vl-bc.rv .rv-h'); if (h) h.insertAdjacentHTML('beforeend', '<button class="nb-t" data-nbb="1" title="앞차 · 뒤차 카드 간략히 / 상세히">' + (brief ? '상세히' : '간략히') + ' ⇄</button>'); });
+    if (brief) [].forEach.call(box.querySelectorAll('.vl-bc.rv .rv-m'), function (m) {
+      [].forEach.call(m.querySelectorAll('small[data-b]'), function (x) { x.textContent = x.getAttribute('data-b'); });
+      var over = function () { return [].some.call(m.querySelectorAll('.rv-x, .rv-x small'), function (x) { return x.scrollWidth > x.clientWidth + 1; }) || m.scrollWidth > m.clientWidth + 1; };
+      if (over()) [].forEach.call(m.querySelectorAll('[data-s]'), function (x) { x.textContent = x.getAttribute('data-s'); });   /* then … by CSS */
+    });
     /* the change message sits beside the gap when there is room, else drops to its own line */
-    [].forEach.call(box.querySelectorAll('.rv-x'), function (x) { var f = x.parentNode.firstElementChild; if (f && x.offsetTop > f.offsetTop + f.offsetHeight * 0.6) x.classList.add('wr'); });
+    else [].forEach.call(box.querySelectorAll('.rv-x'), function (x) { var f = x.parentNode.firstElementChild; if (f && x.offsetTop > f.offsetTop + f.offsetHeight * 0.6) x.classList.add('wr'); });
   }
   /* ---------- LAP X helpers ---------- */
   /* wide screens: 남은 시간 sits on the right next to 경과 (phones: where it always was) */
@@ -4824,16 +4836,18 @@
     });
     return undefined;
   }
-  function evIsToday(e) {
-    if (!e || !e.date) return false; var d = e.date.slice(0, 10), t = todayS();
-    if (d === t) return true;
-    if (d !== addDays(t, -1) && d !== addDays(t, 1)) return false;
-    /* an event dated tomorrow (here) is live only once a race of it has actually been run — a track ahead of Korea; a Korean track's event of tomorrow is not live yet */
-    if (d === addDays(t, 1)) { var o = ev.data && ev.data[e.id]; if (!o || !(o.rows || []).length) { var sc0 = SC(), n0 = sc0 && sc0.raceData && sc0.raceData.eventName; if (n0 && nmKey(n0) === nmKey(e.name) && !ev.loading[e.id] && (!o || Date.now() - (o.t || 0) > 120000)) setTimeout(function () { evLoad(e.id, function () {}, true); }, 0); return false; } }
-    /* the track's day ≠ the Korean day (US tracks race on "yesterday" here): live when the race on the scoring page belongs to this event */
-    var sc = SC(), n = sc && sc.raceData && sc.raceData.eventName;
-    return !!(n && nmKey(n) === nmKey(e.name));
+  /* "● 진행 중": not by date (foreign tracks, multi-day events) — the live scoring page runs a race (not practice) of this event (v3.2.60) */
+  function evLiveId() {
+    var sc = SC(); if (!sc || !sc.raceData || isPractice(sc)) return '';
+    var L = (ev.list || []).slice(); if (!L.length) return '';
+    var n = sc.raceData.eventName, cl = nmKey(sc.raceData.className || '');
+    var byName = n ? L.filter(function (e) { return nmKey(e.name) === nmKey(n); }) : [];
+    var pick = byName.length ? byName : L.filter(function (e) { var o = ev.data && ev.data[e.id]; return cl && o && o.classes && o.classes.some(function (c) { return nmKey(c.name || c) === cl; }); });
+    if (!pick.length && !n) pick = L;
+    pick.sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
+    return pick.length ? pick[0].id : '';
   }
+  function evIsToday(e) { return !!(e && e.id && e.id === evLiveId()); }
   /* Triple / Double A-Main standings page: legs per driver (place · points · laps/time) */
   function evParseMulti(doc) {
     var r = mainParseMulti(doc); if (!r) return null;
@@ -5608,6 +5622,7 @@
     if ($('vl_piq').value) piSug();
     piStrip();
   }
+  $('vl_big').addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('[data-nbb]'))) return; e.stopPropagation(); cfg.nbBrief = !cfg.nbBrief; save(); try { renderRaceBoard(true); } catch (x) {} });
   $('vl_pistrip').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pis]'); if (!b) return; var k = b.getAttribute('data-pis'); piSec = piSec === k ? '' : k; piStripH = ''; piStrip(); if (piSec === 'me') try { $('vl_piq').focus(); } catch (x) {} });
   $('vl_piq').addEventListener('input', function () { piSel = 0; piSug(); });
   $('vl_piq').addEventListener('focus', function () { piOpen = true; piSel = 0; piSug(); });
