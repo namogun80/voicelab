@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 145;   /* = VER below */
-  /* var VER = 145; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 146;   /* = VER below */
+  /* var VER = 146; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.61';
+  var VERSION = '3.2.62';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -570,7 +570,7 @@
     '#vl_root .vl-keyt{border-collapse:collapse;margin:8px 0}#vl_root .vl-keyt td{padding:5px 10px 5px 0;font-size:15px;color:#dfe4ee;border-bottom:1px solid #232b40}#vl_root .vl-keyt kbd{display:inline-block;min-width:40px;text-align:center;background:#1f273d;border:1px solid #3a4560;border-bottom-width:3px;border-radius:7px;padding:2px 8px;font:800 14px inherit;font-family:inherit;color:#fff}#vl_root .vl-navrow{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:15px}' +
     '#vl_root .vl-tc.nmo{border:1.5px dotted #8a93a8;color:#dfe4ee;background:repeating-linear-gradient(135deg,#1a2135 0 6px,#141a2a 6px 12px)}#vl_root .vl-tblk .tpk button.nmo{border-style:dashed;border-color:#8a93a8}#vl_root .vl-tnm{display:flex;flex-direction:column;gap:6px}#vl_root .vl-tnm .tch{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#vl_root .vl-tnm .tch button{background:#1a2135;border:1px solid #2b3550;border-radius:999px;color:#dfe4ee;padding:3px 10px;font-size:14px;cursor:pointer}#vl_root .vl-tnm .tch button.on{border-color:#ff7a1a;color:#ffb070}' +
     '#vl_root .vl-tpat .vl-sg{margin-bottom:8px}#vl_root .vl-tpt td,#vl_root .vl-tpt th{text-align:left}#vl_root .vl-tpt td.r,#vl_root .vl-tpt th.r{text-align:right}#vl_root .vl-tpt tr[data-tpk]{cursor:pointer}#vl_root .vl-tpt tr.best td.r b{color:#3ddc84}#vl_root .vl-tpt tr.few td{color:#9aa4b8}#vl_root .vl-tpt small{color:#b8c0d0}#vl_root .vl-tpn{border:1px dotted #8a93a8;border-radius:6px;padding:0 5px}#vl_root .vl-tpt tr.tpx td{white-space:normal;background:#10162a;line-height:2}' +
-    '#vl_root [class^=vl-vd]{white-space:nowrap}#vl_root .vl-tfar{white-space:nowrap}#vl_root .vl-ttb td.vl-tl2{text-align:left;padding-left:8px}#vl_root .vl-vd0{color:#c9d1e0}#vl_root .vl-vd1s{color:#ff9a9a}#vl_root .vl-vd1f{color:#8fe6b4}#vl_root .vl-vd2s{color:#ff5252}#vl_root .vl-vd2f{color:#3ddc84}#vl_root .vl-tfar{color:#ffb347}#vl_root .vl-twl{color:#ffb347;font-weight:800}#vl_root tr[data-tnx]{cursor:pointer}#vl_root .vl-tnx{background:#1a2135;border:1px solid #ff7a1a;border-radius:10px;padding:8px 12px;margin:6px 0;line-height:1.8;white-space:normal;word-break:keep-all;max-width:720px;text-align:left}#vl_root tr.vl-tnxo>td{background:rgba(255,122,26,.06)}' +
+    '#vl_root [class^=vl-vd]{white-space:nowrap}#vl_root .vl-tfar{white-space:nowrap}#vl_root .vl-ttb td.vl-tl2{text-align:left;padding-left:8px}#vl_root .vl-vd0{color:#c9d1e0}#vl_root .vl-vd1s{color:#ff9a9a}#vl_root .vl-vd1f{color:#8fe6b4}#vl_root .vl-vd2s{color:#ff5252}#vl_root .vl-vd2f{color:#3ddc84}#vl_root .vl-tfar{color:#ffb347}#vl_root .vl-twl{color:#ffb347;font-weight:800}#vl_root tr[data-tnx]{cursor:pointer}#vl_root .vl-tnx{background:#1a2135;border:1px solid #ff7a1a;border-radius:10px;padding:8px 12px;margin:6px 0;line-height:1.8;white-space:normal;word-break:keep-all;max-width:900px;text-align:left}#vl_root .vl-tng{display:inline-block;min-width:84px;text-align:center;border-radius:6px;padding:0 8px;margin-right:8px;font-size:14px;font-weight:700;line-height:1.6}#vl_root .vl-tng.s{background:#1f3b2b;color:#7ff0b0}#vl_root .vl-tng.o{background:#26324d;color:#8fc4ff}#vl_root .vl-tnc{border:1px solid #ff7a1a;border-radius:6px;padding:0 6px;font-size:14px;color:#ffb37a;white-space:nowrap}#vl_root tr.vl-tnxo>td{background:rgba(255,122,26,.06)}' +
     '#vl_root .vl-cn{display:inline-block;min-width:1.6em;text-align:center;background:#f1f3f8;color:#111;border-radius:5px;font-weight:900;padding:0 .3em;margin-left:.35em;font-size:.85em;line-height:1.35;vertical-align:middle;font-variant-numeric:tabular-nums}#vl_root .vl-cn.g{background:#c9ced9}#vl_big .bc-top .vl-cn{font-size:26px;align-self:center}#vl_rb td.c-p{white-space:nowrap}' +
     '#vl_root .vl-stg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #2b3550;border-radius:12px;overflow:hidden;margin:12px 0 4px;max-width:720px}#vl_root .vl-stg.s3{grid-template-columns:repeat(3,1fr);max-width:540px}#vl_root .vl-stg button{background:#141a2a;color:#e8ecf4;border:0;border-right:1px solid #2b3550;padding:8px 4px;font-weight:800;font-size:15px;cursor:pointer;line-height:1.3}#vl_root .vl-stg button:last-child{border-right:0}#vl_root .vl-stg button small{display:block;font-weight:600;font-size:12px;color:#9aa4b8}#vl_root .vl-stg button.on{background:#ff7a1a;color:#111}#vl_root .vl-stg button.on small{color:#3a1d00}#vl_root .vl-stg button.dim{color:#556;cursor:default}' +
     '#vl_root .vl-stgn{color:#9aa4b8;font-size:13px;margin:0 0 8px}#vl_root .vl-stgs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}#vl_root .vl-stgs button{background:#141a2a;border:1px solid #2b3550;border-radius:8px;color:#e8ecf4;padding:4px 12px;font-weight:700;font-size:14px;cursor:pointer}#vl_root .vl-stgs button.on{border-color:#ff7a1a;color:#ffb070}#vl_root .rs-flow .sd b{color:#8fe6b4}' +
@@ -6068,12 +6068,12 @@
   }
   /* the detail under a driven-session row (tap the row) */
   function tNearDet(r, prev, pk, rows, TL) {
-    var h = '', b = tNear(r, rows, TL), c;
-    if (prev && (c = tCmp(r[0], prev[0]))) h += '<div><b>앞 회와</b> ' + pk + '회 ' + c.b.med.toFixed(3) + ' → <b>' + c.a.med.toFixed(3) + '</b> ' + tVerd(c) + ' · ' + tF5(c) + '</div>';
-    if (b && (c = tCmp(r[0], b.r[0]))) h += '<div><b>' + esc(tShort(tireById(b.y.t))) + ' ' + b.y.k + '회와</b> ' + b.med.toFixed(3) + ' → <b>' + c.a.med.toFixed(3) + '</b> ' + tVerd(c) + ' · ' + tF5(c) + '</div>' + (b.d > 2 * 3600000 ? '<div><span class="vl-tfar">⏱ ' + Math.round(b.d / 3600000) + '시간 차이</span> <span class="mut">— 저녁일수록 트랙이 빨라져요</span></div>' : '');
+    var h = '', b = tNear(r, rows, TL), c, me = TL[r[0]] ? ' → 이번 ' + TL[r[0]].k + '회 ' : ' → 이번 ';   /* v3.2.62: 이름표 + 양쪽 회차 */
+    if (prev && (c = tCmp(r[0], prev[0]))) h += '<div><span class="vl-tng s">같은 타이어</span>' + pk + '회 ' + c.b.med.toFixed(3) + me + '<b>' + c.a.med.toFixed(3) + '</b> ' + tVerd(c) + ' · ' + tF5(c) + '</div>';
+    if (b && (c = tCmp(r[0], b.r[0]))) h += '<div><span class="vl-tng o">다른 타이어</span><span class="vl-tnc">' + esc(tShort(tireById(b.y.t))) + '</span> ' + b.y.k + '회 ' + b.med.toFixed(3) + me + '<b>' + c.a.med.toFixed(3) + '</b> ' + tVerd(c) + ' · ' + tF5(c) + '</div>' + (b.d > 2 * 3600000 ? '<div><span class="vl-tfar">⏱ ' + Math.round(b.d / 3600000) + '시간 차이</span> <span class="mut">— 저녁일수록 트랙이 빨라져요</span></div>' : '');
     var wl = tWearLikely(r, prev, rows, TL);
     if (wl) h += '<div><b class="vl-twl">⚠ 마모 가능성 높음</b> <span class="mut">— 같은 시간 ' + esc(tShort(wl.q)) + (wl.ot < -0.05 ? '은 빨라짐' : '은 그대로') + '</span></div>';
-    return h ? '<div class="vl-tnx">' + h + '<div class="mut">한 세션끼리 ±' + (b ? Math.max(0.2, tCmp(r[0], b.r[0]) ? tCmp(r[0], b.r[0]).nz : 0.4).toFixed(1) : '0.4') + '초 안은 흔들림일 수 있어요 · 여러 세션 비교는 🧩 표</div></div>' : '';
+    return h ? '<div class="vl-tnx">' + h + '<div class="mut">숫자 = 가운데값 · 한 세션끼리 ±' + (b ? Math.max(0.2, tCmp(r[0], b.r[0]) ? tCmp(r[0], b.r[0]).nz : 0.4).toFixed(1) : '0.4') + '초 안은 흔들림일 수 있어요 · 여러 세션 비교는 🧩 표</div></div>' : '';
   }
   /* wear: the tire's best session (가운데값) → its latest session */
   /* the tire axis: 회 (uses) · 누적 랩 · 누적 시간 — default 누적 랩 */
