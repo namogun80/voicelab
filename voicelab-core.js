@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 149;   /* = VER below */
-  /* var VER = 149; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 150;   /* = VER below */
+  /* var VER = 150; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.65';
+  var VERSION = '3.2.66';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -3127,7 +3127,7 @@
   function mapBigBox(mine) {
     var mb = $('vl_mbig'); if (!mb) { mb = document.createElement('div'); mb.id = 'vl_mbig'; $('vl_lxL').insertBefore(mb, $('vl_lxL').firstChild); }
     var on = mapBig && cfg.mapOn !== false && root.classList.contains('vl-lx'); $('vl_rb').classList.toggle('vl-mapbig', on);
-    if (!on) { if (mb.innerHTML) mb.innerHTML = ''; return; }
+    if (!on) { if (mb.innerHTML) mb.innerHTML = ''; mb.removeAttribute('data-sig'); return; }   /* v3.2.66: the cached size stayed after closing → the 2nd open drew nothing */
     /* v3.2.64: the big-screen zoom (root.style.zoom) and the panel's scroll are taken out — the map fits the window */
     var z = parseFloat(root.style.zoom) || 1, bd = $('vl_body'), top0 = ($('vl_lxL').getBoundingClientRect().top || 140) + (bd ? bd.scrollTop * z : 0);
     var H = Math.max(320, Math.floor(((W.innerHeight || 800) - top0) / z) - 18), sig = [!!mine, H, mapCw()].join();
