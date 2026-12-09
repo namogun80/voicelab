@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 150;   /* = VER below */
-  /* var VER = 150; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 151;   /* = VER below */
+  /* var VER = 151; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.66';
+  var VERSION = '3.2.67';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -5862,8 +5862,8 @@
     if (!has) { if (piStripH) { bx.innerHTML = ''; piStripH = ''; } return; }
     var sc = SC(), d = sc ? list(sc.driverData).filter(function (x) { return match(x); })[0] : null;
     var h = '<button class="me' + (piSec === 'me' ? ' on' : '') + '" data-pis="me">🔊 <span class="v">' + esc(pName(me)) + '</span>' + (d && d.carNum ? ' <small>#' + esc(d.carNum) + '</small>' : '') + ' ▾</button>';
-    var tb = $('vl_pitire'), tc = tb && tb.innerHTML ? tb.querySelector('.vl-tnow .vl-tc') : null;
-    if (tb && tb.innerHTML) h += '<button class="' + (piSec === 'tire' ? 'on' : '') + '" data-pis="tire">🛞 <span class="v">' + (tc ? esc(tc.textContent.replace(/\s+/g, ' ').trim()) : '없음') + '</span></button>';
+    var tb = $('vl_pitire'), tn = tb && tb.innerHTML ? tb.querySelector('.vl-tnow') : null, tsh = tn ? tn.getAttribute('data-tsh') : '';   /* v3.2.67: short name + count, so "N회" isn't cut off */
+    if (tb && tb.innerHTML) h += '<button class="' + (piSec === 'tire' ? 'on' : '') + '" data-pis="tire">🛞 <span class="v">' + (tsh ? esc(tsh) : '없음') + '</span></button>';
     if (cfg.raceOn !== false) {
       var fc = cfg.fuelOn ? root.querySelector('#vl_fbox .fc') : null;
       h += '<button class="fu' + (fc && fc.classList.contains('neg') ? ' neg' : fc && fc.classList.contains('warn') ? ' warn' : '') + (piSec === 'fuel' ? ' on' : '') + '" data-pis="fuel">⛽ ' + (fc ? '<b>' + esc(fc.textContent) + '</b>' : '<span class="off">끔</span>') + '</button>';
@@ -6569,7 +6569,7 @@
   function tNowLine(owner, rs, TL, pit) {
     var N = tNext(owner, rs, TL), t = tireById(N.t), pv = tireById(N.prev), act = tires().filter(function (q) { return !q.ret; });
     var nmP = N.pend && N.pend.t === '~' ? ((cfg.tireOf || {})[owner] || {})[N.pend.k] || {} : null;
-    var h = '<div class="vl-tnow" data-tow="' + esc(owner) + '" data-tlast="' + esc(N.last ? N.last[4] : '') + '"><span class="tnl">🛞 ' + (N.pend ? '다음 세션 타이어' : '지금 타이어') + '</span>' + (nmP ? '<span class="vl-tc nmo">📝 ' + esc(tNmTxt(nmP) || '이름만 기록') + '</span>' : t ? tChip(t, tFull(t) + (rs.length ? ' · ' + N.k + '회' : '')) : '<span class="mut">없음</span>') +
+    var h = '<div class="vl-tnow" data-tow="' + esc(owner) + '" data-tlast="' + esc(N.last ? N.last[4] : '') + '" data-tsh="' + esc(nmP ? '📝 ' + (nmP.nm || '이름만') : t ? tShort(t) + (rs.length ? ' · ' + N.k + '회' : '') : '') + '"><span class="tnl">🛞 ' + (N.pend ? '다음 세션 타이어' : '지금 타이어') + '</span>' + (nmP ? '<span class="vl-tc nmo">📝 ' + esc(tNmTxt(nmP) || '이름만 기록') + '</span>' : t ? tChip(t, tFull(t) + (rs.length ? ' · ' + N.k + '회' : '')) : '<span class="mut">없음</span>') +
       (N.lx || N.g || (N.w !== null && N.w !== undefined) ? prepChips({ g: N.g, gn: '', w: N.w, wt: N.wt }, pit) : '') +
       '<span class="tnb">' + (pv && !pit ? '<button class="tbtn" data-tnset="' + esc(pv.id) + '">⇄ 바로 전 ' + esc(tShort(pv)) + '</button>' : '') + '<button class="tbtn" data-tnext="1">' + (pit ? '🛞 바꾸기' : '다음 세션부터 바꾸기') + '</button>' + (pit ? '' : '<button class="tbtn" data-trec="1">💡 추천 보기</button>') + '</span></div>';
     if (tPick === 'next') h += '<div class="vl-tblk tnx" data-tow="' + esc(owner) + '" data-tlast="' + esc(N.last ? N.last[4] : '') + '"><div class="tpk">' + (t ? '<button data-tnset="' + esc(t.id) + '" class="on">' + tChip(t, '그대로 ' + tShort(t)) + '</button>' : '') + (pv ? '<button data-tnset="' + esc(pv.id) + '">' + tChip(pv, '⇄ 바로 전 ' + tShort(pv)) + '</button>' : '') +
@@ -6643,7 +6643,7 @@
     var bx = $('vl_pitire'); if (!bx) return;
     var me = myName(), on = root.classList.contains('vl-pit') && me && isPractice(SC()) && (tires().length || cfg.tireOf);
     if (!on) { if (tLiveH) { bx.innerHTML = ''; tLiveH = ''; } return; }
-    var rs = (prac.rows || []).filter(function (r) { return pKey(r[1]) === pKey(me); }).concat(mrRows(me)), TL = tAll(rs); tUseC = {}; rs.forEach(function (r) { var x = TL[r[0]]; if (x && x.t) tUseC[x.t] = (tUseC[x.t] || 0) + 1; });
+    var rs = tMerge((prac.rows || []).filter(function (r) { return pKey(r[1]) === pKey(me); }).concat(mrRows(me)), tRecRows(pKey(me))), TL = tAll(rs);   /* v3.2.67: saved sessions too (cfg.tireSess, synced) — same count as LAP X */ tUseC = {}; rs.forEach(function (r) { var x = TL[r[0]]; if (x && x.t) tUseC[x.t] = (tUseC[x.t] || 0) + 1; });
     var last = rs.slice().sort(function (a, b) { return a[4] < b[4] ? -1 : 1; }).pop(), ow = last ? tOwner(last[1]) : tOwner(me);
     var h = tNowLine(ow, rs, TL, true) + tUndoH();
     if (h !== tLiveH) { bx.innerHTML = h; tLiveH = h; }
