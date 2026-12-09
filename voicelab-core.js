@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 147;   /* = VER below */
-  /* var VER = 147; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 148;   /* = VER below */
+  /* var VER = 148; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.63';
+  var VERSION = '3.2.64';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -3116,6 +3116,7 @@
   setInterval(function () { try { mapTick(); } catch (e) {} }, 250);
   function mapBigSet(on) {
     mapBig = !!on; var b = $('vl_mapb'); if (b) b.classList.toggle('on', mapBig);
+    var bd = $('vl_body'); if (bd) bd.scrollTop = 0;   /* v3.2.64: opened while scrolled down → the map was off screen until a scroll */
     if (mapBig && cfg.tab !== 'board') { var t = root.querySelector('#vl_head [data-tab="board"]'); if (t) t.click(); }
     lxSig = ''; try { renderRaceBoard(true); } catch (e) {}
   }
@@ -3123,7 +3124,9 @@
     var mb = $('vl_mbig'); if (!mb) { mb = document.createElement('div'); mb.id = 'vl_mbig'; $('vl_lxL').insertBefore(mb, $('vl_lxL').firstChild); }
     var on = mapBig && cfg.mapOn !== false && root.classList.contains('vl-lx'); $('vl_rb').classList.toggle('vl-mapbig', on);
     if (!on) { if (mb.innerHTML) mb.innerHTML = ''; return; }
-    var H = Math.max(360, (W.innerHeight || 800) - ($('vl_lxL').getBoundingClientRect().top || 140) - 18), sig = [!!mine, H, mapCw()].join();
+    /* v3.2.64: the big-screen zoom (root.style.zoom) and the panel's scroll are taken out — the map fits the window */
+    var z = parseFloat(root.style.zoom) || 1, bd = $('vl_body'), top0 = ($('vl_lxL').getBoundingClientRect().top || 140) + (bd ? bd.scrollTop * z : 0);
+    var H = Math.max(320, Math.floor(((W.innerHeight || 800) - top0) / z) - 18), sig = [!!mine, H, mapCw()].join();
     if (mb.getAttribute('data-sig') === sig) return; mb.setAttribute('data-sig', sig);
     var hd = '<h5>🗺 트랙 지도<small>크게 · T · Esc · 🗺 버튼으로 닫기' + (isPractice(SC()) ? '' : ' · 🔵 = 바로 뒤 ' + closeSecNow() + '초(접전) 안에 랩이 더 많은 차') + '</small><span class="vl-mdir" data-mdir="1">방향 <b>' + (mapCw() ? '↻ 시계' : '↺ 반시계') + '</b></span></h5>';
     mb.style.height = H + 'px';
