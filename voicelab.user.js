@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.64
+// @version      3.2.65
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 148;   /* = VER below */
-  /* var VER = 148; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 149;   /* = VER below */
+  /* var VER = 149; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.64';
+  var VERSION = '3.2.65';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -71,7 +71,7 @@ window.__vlAuto = true;
   var cfg = { sel: {}, targets: '', all: false, sayName: true, sayLap: true, dec: 2, unit: false, pad: 2, sayTime: true, sayPos: false, sayBest: true, gapLead: true, gapLeadLaps: 0, gapAhead: true, gapAheadLaps: 0, rate: 1.1, wake: true, open: true, tab: 'set', colEl: true, colPace: true, colTop3: true, sortK: 'p', sortD: 1, pracFrom: '', pracTo: '', pracSel: [], closeOn: true, closeSec: 1, closeColor: '#ff2bd6', closeV2: 1, dingAhead: false, dingTone: 0, colOrder: null, colHide: null, trendSrc: 'best', graphSel: [], gShow: { pos: true, lap: true, avg: true, list: true }, gBackfill: true, paceColor: true, bhdColor: true, avgMode: 'top10', avgOut: 15, lastDiff: false, psK: 'd', psD: -1, pcUp: '#3ddc84', pcDown: '#ff7a7a', pcTop: '#d27cff', consOn: true, consPct: 90, consCol: '#4fc3f7', pgShow: { best: true, t3: true }, pdrvHide: false, full: null, pcolOrder: null, pcolHide: {}, projMin: 5, projOut: 0, lapDev: 0.5, lapNear: '#3ddc84', lapFar: '#ffa94d', lapBest: '#d27cff', trkRecent: [], trkHide: false, voice: 'def', runOn: false, runMin: 5, runSec: 0, fuelOn: false, fuelMin: 7, fuelSec: 0, pitWord: '피트 인', pitTarget: 10, pitFast: '#3ddc84', pitSlow: '#ff5252', favs: [], lineAfterPit: false, voiceOn: true, raceOn: true, runWord: '주행 완료', gOpen: {}, syncUrl: '', syncKey: '', _ts: 0, closeAfter: 3, lapLive: true, liveSec: 2, liveOk: '#3ddc84', liveNear: '#ffa94d', liveOver: '#ff5252', lapPass: true, qualOn: true, qualMode: 'auto', qualOpen: true, zoom: 100,
     teamOn: false, teams: [], teamOf: {}, ptsMode: 'fixed', ptsFixed: [10, 8, 6, 5, 4, 3, 2, 1], ptsCustom: [10, 8, 6, 5, 4, 3, 2, 1], bonusBest: false, bonusFin: false, teamAuto: true, teamSay: true, teamSayLive: false,
     gAllPrac: true, gVoice: true, gVoiceBold: true, mainSay: true,
-    nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, startGun: false, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, mapOn: true, mapBlue: true, mapDir: {}, lxG2: 'map', fxMove: true, fxPod: true, fxFast: true, fxFire: true, fxGauge: true, fxFlow: true, fxFinal: true, finSay: true, finWord: '레이스 종료', finPos: true,
+    nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, startGun: false, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, mapOn: true, mapBlue: true, mapDir: {}, lxG2: 'map', fxMove: true, fxPod: true, fxFast: true, fxFastSec: 5, fxFire: true, fxGauge: true, fxFlow: true, fxFinal: true, finSay: true, finWord: '레이스 종료', finPos: true,
     remOn: true, remAt: { 180: false, 120: true, 60: true, 30: true, 10: false }, posChg: true, gapBehind: true, behindSec: 1, autoFit: true, bigView: false, v227: 1,
     gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srMerge: {} };
   var koVoice = null, koVoices = [], femVoices = [];
@@ -755,7 +755,7 @@ window.__vlAuto = true;
     '#vl_mbig{display:none}#vl_root.vl-lx #vl_rb.vl-mapbig #vl_lxL>*:not(#vl_mbig){display:none!important}#vl_root.vl-lx #vl_rb.vl-mapbig #vl_mbig{display:block;grid-column:1/-1;min-width:0}#vl_mbig .vl-mbc{height:100%;box-sizing:border-box;display:flex;flex-direction:column;margin:0}#vl_mbig .vl-mbw{flex:1;min-height:0;overflow:hidden;display:flex;justify-content:center}#vl_root #vl_mbig svg{max-height:none!important;flex:none}#vl_mbig .vl-mbg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;height:100%}#vl_mbig .vl-mbr{margin:0;overflow:auto}' +
     '#vl_mbig h5{display:flex;align-items:baseline;gap:10px}#vl_root .vl-mdir{margin-left:auto;font-size:13px;color:#9aa4b8;cursor:pointer;white-space:nowrap}#vl_root .vl-mdir b{color:#ff9a4a}#vl_root table.vl-mrk{width:100%;border-collapse:collapse;font-size:17px}#vl_root table.vl-mrk td{padding:7px 6px;border-bottom:1px solid #1c2338;text-align:left;white-space:nowrap;cursor:pointer}' +
     '#vl_rb .vl-fire{font-size:15px;white-space:nowrap}#vl_rb .vl-fire small{font-size:12px;color:#9aa4b8;margin-left:1px}#vl_rb .vl-mv{font-weight:800;white-space:nowrap}#vl_rb .vl-mv.up{color:#3ddc84}#vl_rb .vl-mv.dn{color:#ff5a5a}' +
-    '#vl_root.vl-lx #vl_hdr{position:relative}#vl_fl,#vl_finl{display:none}#vl_root.vl-lx #vl_fl{position:absolute;left:0;top:0;bottom:0;right:240px;z-index:6;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:900;color:#fff;border-radius:10px 0 0 10px;background:linear-gradient(90deg,#4a1a72,#7a2fb0 30%,#7a2fb0 85%,rgba(122,47,176,0));white-space:nowrap;overflow:hidden}#vl_fl small{font-size:14px;font-weight:600;opacity:.85}' +
+    '#vl_root.vl-lx #vl_hdr{position:relative}#vl_fl,#vl_finl{display:none}#vl_root.vl-lx #vl_fl{position:absolute;left:0;top:0;bottom:0;right:240px;z-index:6;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:900;color:#fff;border-radius:10px 0 0 10px;background:linear-gradient(90deg,#4a1a72,#7a2fb0 30%,#7a2fb0 85%,rgba(122,47,176,0));white-space:nowrap;overflow:hidden}#vl_fl small{font-size:14px;font-weight:600;opacity:.85}#vl_root.vl-lx #vl_fl{cursor:pointer}' +
     '#vl_root.vl-lx #vl_finl{position:absolute;top:8px;bottom:8px;z-index:5;align-items:center;justify-content:center;background:#0d1222;border-radius:8px}#vl_finl span{font-size:24px;font-weight:900;letter-spacing:3px;padding:2px 16px;border:2px solid #fff;border-radius:8px;background:repeating-linear-gradient(45deg,#fff 0 10px,#111 10px 20px);color:#ff7a1a;text-shadow:0 0 6px #000,0 0 3px #000;white-space:nowrap;animation:vlfin 1s ease-in-out infinite}@keyframes vlfin{50%{opacity:.75}}' +
     '#vl_pod{display:none;position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.55);align-items:center;justify-content:center}#vl_pod .vl-pdb{width:min(780px,92vw);background:rgba(14,19,33,.98);border:2px solid #ff7a1a;border-radius:16px;padding:16px 22px;box-shadow:0 0 40px rgba(255,122,26,.3);color:#e8ecf4;cursor:pointer}' +
     '#vl_pod .vl-pdt{display:flex;align-items:baseline}#vl_pod .vl-pdt b{font-size:20px}#vl_pod .vl-pdt span{margin-left:auto;color:#9aa4b8;font-size:13px}#vl_pod .vl-pds{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:14px 0 10px}#vl_pod .vl-pdc{width:190px;text-align:center}#vl_pod .vl-pdc .nm{font-size:18px;font-weight:800}#vl_pod .vl-pdc .lt{font-size:14px;color:#c9d1e0}' +
@@ -925,7 +925,8 @@ window.__vlAuto = true;
     '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxflow"> 📉 레이스 흐름 그래프 <small style="color:#999">(1위와의 차이)</small></label>' +
     '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxmove"> ↕ 순위가 바뀌면 줄이 미끄러지며 이동 · ▲▼ 3초</label>' +
     '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxfire"> 🔥 3랩 연속 빨라진 선수</label>' +
-    '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxfast"> 💜 세션 최고 랩 순간 알림 <small style="color:#999">(위 띠 2초)</small></label>' +
+    '<label class="ck" style="margin:2px 0 2px"><input type="checkbox" id="vl_fxfast"> 💜 세션 최고 랩 순간 알림 <small style="color:#999">(위 띠 · 누르면 바로 닫힘)</small></label>' +
+    '<div class="vl-psr" style="margin:2px 0 8px 26px"><span style="width:auto">보이는 시간</span><button class="pb2" id="vl_flsm">−</button><b id="vl_flsv" style="min-width:44px;text-align:center"></b><button class="pb2" id="vl_flsp">+</button><small style="color:#999">1초씩 · 1~15초</small></div>' +
     '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxfinal"> 🏁 FINAL LAP <small style="color:#999">(남은 시간 &lt; 1위 평균 랩 · 위 띠 추월 칸 자리)</small></label>' +
     '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_fxgauge"> ⚔ 배틀 게이지 <small style="color:#999">(접전 카드 안 막대)</small></label>' +
     '<label class="ck" style="margin:2px 0 8px"><input type="checkbox" id="vl_fxpod"> 🏆 레이스가 끝나면 시상대 <small style="color:#999">(8초 · 누르면 닫힘 · 위 띠 🏆로 다시)</small></label>' +
@@ -1185,11 +1186,14 @@ window.__vlAuto = true;
   function mapDirSet(d) { cfg.mapDir = cfg.mapDir || {}; cfg.mapDir[trkKey()] = d; save(); mapDirUi(); var mb = $('vl_mbig'); if (mb) mb.removeAttribute('data-sig'); lxSig = ''; renderRaceBoard(true); }
   function mapDirUi() { var cw = mapCw(); $('vl_mdcw').classList.toggle('on', cw); $('vl_mdccw').classList.toggle('on', !cw); $('vl_mdcw').style.borderColor = cw ? '#ff7a1a' : ''; $('vl_mdccw').style.borderColor = cw ? '' : '#ff7a1a'; }
   $('vl_mdcw').onclick = function () { mapDirSet('cw'); }; $('vl_mdccw').onclick = function () { mapDirSet('ccw'); }; mapDirUi();
+  function flSecUi() { $('vl_flsv').textContent = Math.max(1, Math.min(15, +cfg.fxFastSec || 5)) + '초'; }
+  [['vl_flsm', -1], ['vl_flsp', 1]].forEach(function (x) { $(x[0]).onclick = function () { cfg.fxFastSec = Math.max(1, Math.min(15, (+cfg.fxFastSec || 5) + x[1])); save(); flSecUi(); }; }); flSecUi();
   $('vl_mapb').onclick = function () { mapBigSet(!mapBig); };
   $('vl_podb').onclick = function () { fxPd.until = Date.now() + 8000; podShow(); };
   root.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
     var pd = t.closest('#vl_pod'); if (pd) { pd.style.display = 'none'; return; }
+    if (t.closest('#vl_fl')) { if (fxFl.show) fxFl.show.x = 1; $('vl_fl').style.display = 'none'; return; }
     var g2 = t.closest('[data-g2]'); if (g2) { cfg.lxG2 = g2.getAttribute('data-g2'); save(); lxSig = ''; renderRaceBoard(true); return; }
     var md = t.closest('[data-mdir]'); if (md) { mapDirSet(mapCw() ? 'ccw' : 'cw'); return; }
     var mn = t.closest('[data-mn]'); if (mn && t.closest('#vl_rb')) { toggleVoice(mn.getAttribute('data-mn')); return; }
@@ -3212,7 +3216,7 @@ window.__vlAuto = true;
       if (ok) fxFl.show = { t: now, h: '💜 FASTEST LAP · ' + cnH(d0.carNum) + esc(pName(nameOf(d0))) + ' · ' + fmtS(bv) + '<small>세션 최고 · 이전 ' + fmtS(fxFl.best) + '</small>' };
       fxFl.best = bv;
     }
-    var flOn = lx && cfg.fxFast !== false && fxFl.show && now - fxFl.show.t < 2000;
+    var flOn = lx && cfg.fxFast !== false && fxFl.show && !fxFl.show.x && now - fxFl.show.t < Math.max(1, Math.min(15, +cfg.fxFastSec || 5)) * 1000;   /* v3.2.65: seconds from the settings · a tap closes it */
     if (flOn && fl.innerHTML !== fxFl.show.h) fl.innerHTML = fxFl.show.h; fl.style.display = flOn ? 'flex' : 'none';
     /* 🏁 FINAL LAP: the time left is shorter than the leader's average lap, until the leader takes the flag — over the overtake list */
     var L0 = all[0], k0 = L0 ? keyOf(L0) : '', rem = remSecs(), av0 = L0 ? avgOf(L0) || secs(L0.avgLap) : 0;
