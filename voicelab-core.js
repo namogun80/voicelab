@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 152;   /* = VER below */
-  /* var VER = 152; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 153;   /* = VER below */
+  /* var VER = 153; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.68';
+  var VERSION = '3.2.69';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -729,7 +729,7 @@
     /* v3.2.63 visual extras */
     '#vl_mapb,#vl_podb{display:none}#vl_root.vl-lx #vl_mapb,#vl_root.vl-lx #vl_podb{display:inline-flex;align-items:center;gap:5px;background:transparent;border:1px solid #2b3550;border-radius:8px;color:#c9d1e0;font-size:14px;font-weight:700;padding:3px 9px;cursor:pointer;margin-right:6px;white-space:nowrap}#vl_root.vl-pit #vl_mapb,#vl_root.vl-pit #vl_podb{display:none!important}#vl_mapb kbd{border:1px solid #3a4766;border-radius:4px;padding:0 5px;font-size:11px;color:#9aa4b8;background:none;box-shadow:none;font-family:inherit}#vl_mapb.on{border-color:#ff7a1a;color:#ff9a4a;background:rgba(255,122,26,.14)}' +
     '#vl_root.vl-lx #vl_rb.vl-nosel #vl_lxL>#vl_lxg.vl-g3{width:100%;justify-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}#vl_lxg.vl-g3>.vl-lxc{margin:0}' +
-    '#vl_root [data-map]{min-height:60px}#vl_root .vl-mrow{display:flex;gap:12px;align-items:center}#vl_root .vl-mrow>[data-map]{flex:1.5;min-width:0}#vl_mside{flex:1;min-width:0;font-size:14px;line-height:1.9;white-space:nowrap;overflow:hidden}' +
+    '#vl_root [data-map]{min-height:60px}#vl_root .vl-mrow{display:flex;flex-direction:column;gap:6px}#vl_root .vl-mrow>[data-map]{width:100%;min-width:0}#vl_mside{min-width:0;font-size:14px;line-height:1.8;display:flex;flex-wrap:wrap;column-gap:14px}#vl_mside>div{white-space:nowrap}' +
     '#vl_root .vl-g2c{display:flex;gap:5px;margin:0 0 6px;flex-wrap:wrap}#vl_root .vl-g2c button{background:none;border:1px solid #3a4766;border-radius:14px;color:#c9d1e0;font-size:13px;padding:2px 10px;cursor:pointer}#vl_root .vl-g2c button.on{border-color:#ff7a1a;color:#ff9a4a;background:rgba(255,122,26,.12)}' +
     '#vl_mbig{display:none}#vl_root.vl-lx #vl_rb.vl-mapbig #vl_lxL>*:not(#vl_mbig){display:none!important}#vl_root.vl-lx #vl_rb.vl-mapbig #vl_mbig{display:block;grid-column:1/-1;min-width:0}#vl_mbig .vl-mbc{height:100%;box-sizing:border-box;display:flex;flex-direction:column;margin:0}#vl_mbig .vl-mbw{flex:1;min-height:0;overflow:hidden;display:flex;justify-content:center}#vl_root #vl_mbig svg{max-height:none!important;flex:none}#vl_mbig .vl-mbg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;height:100%}#vl_mbig .vl-mbr{margin:0;overflow:auto}' +
     '#vl_mbig h5{display:flex;align-items:baseline;gap:10px}#vl_root .vl-mdir{margin-left:auto;font-size:13px;color:#9aa4b8;cursor:pointer;white-space:nowrap}#vl_root .vl-mdir b{color:#ff9a4a}#vl_root table.vl-mrk{width:100%;border-collapse:collapse;font-size:17px}#vl_root table.vl-mrk td{padding:7px 6px;border-bottom:1px solid #1c2338;text-align:left;white-space:nowrap;cursor:pointer}' +
@@ -3096,6 +3096,11 @@
   function mapSide() {   /* beside the map (driver picked): the car ahead · me · the car behind, and a car about to be lapped right in front */
     var M = mapCars(), c = M.cars, i = -1; c.forEach(function (x, j) { if (x.me) i = j; }); if (i < 0) return '';
     var me = c[i], A = c[i - 1], B = c[i + 1], pct = function (o) { var d = Math.abs((o.L + o.f) - (me.L + me.f)); return d >= 1 ? '+' + Math.floor(d) + 'L' : '약 ' + (d * (me.av || 0)).toFixed(1) + '초'; };
+    if (M.prc) {   /* v3.2.69 practice: no order to keep — the cars just ahead / behind me on the track */
+      var tg = function (o, fw) { return ((fw ? o.f - me.f : me.f - o.f) % 1 + 1) % 1; }, on = c.filter(function (o) { return o !== me && !o.stale; });
+      A = on.slice().sort(function (x, y) { return tg(x, 1) - tg(y, 1); })[0]; B = on.slice().sort(function (x, y) { return tg(x, 0) - tg(y, 0); })[0]; if (B === A && on.length < 2) B = null;
+      pct = function (o) { return '트랙 약 ' + (tg(o, o === A) * (me.av || 0)).toFixed(1) + '초'; };
+    }
     var bm = M.prc ? null : c.filter(function (x) { return x.blue && !x.me && ((x.f - me.f) % 1 + 1) % 1 * me.av <= closeSecNow() + 1e-6 && (me.L + me.f) - (x.L + x.f) > 0.5; })[0];
     return (A ? '<div>▲ ' + cnH(A.car) + ' <b>' + esc(pName(A.n)) + '</b> <span style="color:#9aa4b8">' + pct(A) + ' 앞</span></div>' : '<div style="color:#9aa4b8">▲ 앞차 없음</div>') +
       '<div style="color:#ff9a4a;font-weight:800">● ' + esc(pName(me.n)) + ' P' + me.p + '</div>' +
@@ -3270,8 +3275,9 @@
       var g2s = [['pos', '📊 순위']].concat(cfg.fxFlow !== false ? [['flow', '📉 흐름']] : []).concat(cfg.mapOn !== false ? [['map', '🗺 지도']] : []), g2 = cfg.lxG2 || 'map';
       if (!g2s.some(function (x) { return x[0] === g2; })) g2 = 'pos';
       var g2b = g2 === 'map' ? '<div class="vl-mrow"><div data-map="s"></div><div id="vl_mside"></div></div>' : g2 === 'flow' ? flowSvg(rows, mine, 380, 190) : lapChart(s2, 'pos', 380, 190);
-      g = card('📈 랩 그래프', '위 = 베스트 · 아래로 갈수록 느림', key + lapGapSvg(ml, oth, prc ? 760 : 380, prc ? 220 : 190)) +
-          (prc ? '' : '<div class="vl-lxc">' + (g2s.length > 1 ? '<div class="vl-g2c">' + g2s.map(function (x) { return '<button data-g2="' + x[0] + '" class="' + (x[0] === g2 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '<small style="color:#8a93a8;align-self:center">' + (g2 === 'map' ? '점 누르면 선수 · T = 크게' : g2 === 'flow' ? '1위와의 차이 · 위 = 1위' : '위 = 1등 · 랩마다') + '</small></div>' : '<h5>📊 순위 그래프<small>위 = 1등 · 랩마다</small></h5>') + g2b + '</div>');   /* practice: no rank graph */
+      var pmap = prc && cfg.mapOn !== false;   /* v3.2.69: practice + a driver picked → the map beside the lap graph (it was left out) */
+      g = card('📈 랩 그래프', '위 = 베스트 · 아래로 갈수록 느림', key + lapGapSvg(ml, oth, prc && !pmap ? 760 : 380, prc && !pmap ? 220 : 190)) +
+          (prc ? (pmap ? card('🗺 트랙 지도', '위치는 추정 · 점을 누르면 그 선수 · T = 크게', '<div class="vl-mrow"><div data-map="s"></div><div id="vl_mside"></div></div>') : '') : '<div class="vl-lxc">' + (g2s.length > 1 ? '<div class="vl-g2c">' + g2s.map(function (x) { return '<button data-g2="' + x[0] + '" class="' + (x[0] === g2 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '<small style="color:#8a93a8;align-self:center">' + (g2 === 'map' ? '점 누르면 선수 · T = 크게' : g2 === 'flow' ? '1위와의 차이 · 위 = 1위' : '위 = 1등 · 랩마다') + '</small></div>' : '<h5>📊 순위 그래프<small>위 = 1등 · 랩마다</small></h5>') + g2b + '</div>');   /* practice: no rank graph */
     } else if (rows.length && !prc) {
       var s3 = rows.map(function (r, k) { return { name: r.nm, color: PCOL[k % PCOL.length], dot: false, pts: posPts(r.key) }; });
       g = card('📊 순위 그래프', '위 = 1등 · 랩마다 · 이름을 누르면 그 선수 화면', lg(s3) + lapChart(s3, 'pos', 560, 330)) +
