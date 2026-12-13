@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.70
+// @version      3.2.71
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 154;   /* = VER below */
-  /* var VER = 154; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 155;   /* = VER below */
+  /* var VER = 155; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.70';
+  var VERSION = '3.2.71';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -1120,9 +1120,9 @@ window.__vlAuto = true;
     $('vl_tab_tire').style.display = cfg.tab === 'tire' ? '' : 'none';
     if (cfg.tab === 'tire') try { renderTireMain(); } catch (e) {}
     root.querySelectorAll('#vl_pitbar button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === cfg.tab); });
-    if (cfg.tab === 'res') try { renderRes(); setTimeout(function () { resRefresh(false); }, 0); } catch (e) {}
+    if (cfg.tab === 'res') try { renderRes(); } catch (e) {}
     if (cfg.tab === 'set') try { trmxPaint(); } catch (e) {}
-    if (cfg.tab === 'my') try { myRfWant = 1; renderMy(); } catch (e) {}
+    if (cfg.tab === 'my') try { renderMy(); } catch (e) {}
     if (cfg.tab === 'main') try { renderMain(true); } catch (e) {}
     if (cfg.tab === 'trk') try { if (trkOnly) tkOpen(); else renderTrk(); } catch (e) {}
     try { fitWidths(); fitPrac(); } catch (e) {}
@@ -5471,7 +5471,7 @@ window.__vlAuto = true;
           return '<span class="' + cls2 + '">' + esc(tx) + '</span>';
         }).join('') + '</div>';
       }
-      right = '<div class="rs-h"><b>' + esc(meta.name || o.name) + '</b><span>' + (live ? '오늘 ' : '') + esc((meta.date || '').replace(/-/g, '.').slice(0, 10)) + '</span>' + (live ? (ev.loading[ev.sel] ? '<span class="rs-live">⟳ 새 결과 읽는 중…</span>' : '<span class="rs-live"><i>●</i> 진행 중 · 버튼을 누르면 새로 · 마지막 ' + new Date(o.t).toTimeString().slice(0, 8) + '</span>') + '<button class="rs-rf" data-rsrf="1" title="지금 다시 읽기">🔄 새로</button>' : '') + '<a href="/results/?p=view_event&id=' + esc(ev.sel) + '" target="_blank" rel="noopener">LiveRC ↗</a></div>' +
+      right = '<div class="rs-h"><b>' + esc(meta.name || o.name) + '</b><span>' + (live ? '오늘 ' : '') + esc((meta.date || '').replace(/-/g, '.').slice(0, 10)) + '</span>' + (live ? (ev.loading[ev.sel] ? '<span class="rs-live">⟳ 새 결과 읽는 중…</span>' : '<span class="rs-live"><i>●</i> 진행 중 · 🔄 새로를 누르면 다시 읽기 · 마지막 ' + new Date(o.t).toTimeString().slice(0, 8) + '</span>') + '<button class="rs-rf" data-rsrf="1" title="지금 다시 읽기">🔄 새로</button>' : '') + '<a href="/results/?p=view_event&id=' + esc(ev.sel) + '" target="_blank" rel="noopener">LiveRC ↗</a></div>' +
         strip + '<div class="rs-chips">' + names.map(function (n) { return '<button class="rs-c' + (nmKey(n) === ck ? ' on' : '') + '" data-cls="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>';
       if (me) {
         var B = function (lab, val, sub, cls) { return '<span' + (cls ? ' class="' + cls + '"' : '') + '><small>' + lab + '</small><b>' + val + '</b>' + (sub ? '<i' + (cls === 'gb' ? ' class="g"' : '') + '>' + sub + '</i>' : '') + '</span>'; };
@@ -5565,7 +5565,7 @@ window.__vlAuto = true;
       renderRes();   /* shows "⟳ 새 결과 읽는 중…" */
     } catch (e) {}
   }
-  $('vl_res').addEventListener('click', function (e) { var rf = e.target.closest && e.target.closest('[data-rsrf]'); setTimeout(function () { resRefresh(!!rf); }, 0); });
+  $('vl_res').addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-rsrf]')) setTimeout(function () { resRefresh(true); }, 0); });   /* v3.2.71: only 🔄 새로 reads again */
   /* the driver's final position in every event he raced in (this period), one line per class; a dot opens that event */
   function resGraph(per, cache, CAR, joined, wait) {
     var me = myName(), pts = {}, evs = [], nWin = 0, nPod = 0, sum = 0, cnt = 0;
@@ -5785,7 +5785,7 @@ window.__vlAuto = true;
     myRfWant = 0;
     if (te) {
       var lm = mainLive && mainLive.m ? (mainLive.m.cls || pageText('#class .value')) + ' ' + (/^\d/.test(mainLive.m.letter) ? mainLive.m.code : mainLive.m.code + ' 메인') : '';
-      h += '<div class="vl-lxc my-live"><div class="my-lh"><b>' + esc(te.name) + '</b><span class="lv">● 진행 중</span></div><div class="my-lsub">' + esc(te.date.slice(5).replace('-', '/')) + (te.date.slice(0, 10) === todayS() ? '' : ' (현지)') + ' · ' + (ev.loading[te.id] ? '⟳ 새 결과 읽는 중…' : '누르면 새로' + (to && to.t ? ' · 마지막 ' + new Date(to.t).toTimeString().slice(0, 5) : '')) + ' <button class="my-rf" data-myrf="1">🔄 새로</button></div>';
+      h += '<div class="vl-lxc my-live"><div class="my-lh"><b>' + esc(te.name) + '</b><span class="lv">● 진행 중</span></div><div class="my-lsub">' + esc(te.date.slice(5).replace('-', '/')) + (te.date.slice(0, 10) === todayS() ? '' : ' (현지)') + ' · ' + (ev.loading[te.id] ? '⟳ 새 결과 읽는 중…' : '🔄 새로 = 다시 읽기' + (to && to.t ? ' · 마지막 ' + new Date(to.t).toTimeString().slice(0, 5) : '')) + ' <button class="my-rf" data-myrf="1">🔄 새로</button></div>';
       if (live) h += '<div class="my-now">' + live + '</div>';
       if (!to) h += '<div class="vl-pnone">대회 결과를 읽는 중…</div>';
       else {
@@ -5851,7 +5851,7 @@ window.__vlAuto = true;
   }, true); });
   $('vl_my').addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
-    var rf = t.closest('[data-myrf]'); setTimeout(function () { if (cfg.tab === 'my' && myLiveEv()) { myRfWant = rf ? 2 : 1; renderMy(); } }, 0); if (rf) return;
+    if (t.closest('[data-myrf]')) { setTimeout(function () { if (cfg.tab === 'my' && myLiveEv()) { myRfWant = 2; renderMy(); } }, 0); return; }   /* v3.2.71: only 🔄 새로 */
     if (mrClick(e, renderMy)) return;
     if (t.id === 'vl_mymore') { myMore += 12; renderMy(); return; }
     var g = t.closest('[data-mygo]'); if (g) { setTab(g.getAttribute('data-mygo')); return; }
