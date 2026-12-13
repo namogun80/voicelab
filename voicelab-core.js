@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 153;   /* = VER below */
-  /* var VER = 153; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 154;   /* = VER below */
+  /* var VER = 154; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.69';
+  var VERSION = '3.2.70';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -660,7 +660,7 @@
   css.textContent +=
     '#vl_dpk .dp-sec{color:#ffb070;font-size:12px;font-weight:700;margin:8px 6px 2px}' +
     '.rs-min{display:flex;align-items:center;gap:6px;color:#b8c0d0;font-size:13px;margin:6px 0}.rs-min .pjc .rminin{width:30px;background:none;border:0;color:#fff;font:800 14px/1 inherit;font-family:inherit;text-align:right;-moz-appearance:textfield}.rs-min .rminin::-webkit-inner-spin-button{display:none}' +
-    '.rs-live i{color:#ff5252;font-style:normal}.rs-lv{color:#ff5252;font-size:12px;font-weight:800;margin-left:4px;white-space:nowrap}.rs-live{border:1px solid #ff5252;color:#ffb0b0;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:10px;white-space:nowrap}' +
+    '.rs-live i{color:#ff5252;font-style:normal}.rs-lv{color:#ff5252;font-size:12px;font-weight:800;margin-left:4px;white-space:nowrap}.rs-live{border:1px solid #ff5252;color:#ffb0b0;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:10px;white-space:nowrap}#vl_root .rs-rf,#vl_root .my-rf{background:none;border:1px solid #3a4766;border-radius:8px;color:#c9d1e0;font-size:13px;padding:2px 10px;margin-left:8px;cursor:pointer;white-space:nowrap}' +
     '.rs-strip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.rs-strip span{border:1px solid #2b3550;border-radius:8px;padding:5px 10px;font-size:13px;color:#b8c0d0}.rs-strip span.ok{border-color:#3ddc84;color:#3ddc84}.rs-strip span.now{border-color:#ff5252;color:#fff;background:#2a1418}' +
     '.rs-t td.mn{color:#ffd8b8;font-weight:700;white-space:nowrap}' +
     /* summary: one line, sizes follow the card width */
@@ -1099,9 +1099,9 @@
     $('vl_tab_tire').style.display = cfg.tab === 'tire' ? '' : 'none';
     if (cfg.tab === 'tire') try { renderTireMain(); } catch (e) {}
     root.querySelectorAll('#vl_pitbar button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === cfg.tab); });
-    if (cfg.tab === 'res') try { renderRes(); } catch (e) {}
+    if (cfg.tab === 'res') try { renderRes(); setTimeout(function () { resRefresh(false); }, 0); } catch (e) {}
     if (cfg.tab === 'set') try { trmxPaint(); } catch (e) {}
-    if (cfg.tab === 'my') try { renderMy(); } catch (e) {}
+    if (cfg.tab === 'my') try { myRfWant = 1; renderMy(); } catch (e) {}
     if (cfg.tab === 'main') try { renderMain(true); } catch (e) {}
     if (cfg.tab === 'trk') try { if (trkOnly) tkOpen(); else renderTrk(); } catch (e) {}
     try { fitWidths(); fitPrac(); } catch (e) {}
@@ -5450,7 +5450,7 @@
           return '<span class="' + cls2 + '">' + esc(tx) + '</span>';
         }).join('') + '</div>';
       }
-      right = '<div class="rs-h"><b>' + esc(meta.name || o.name) + '</b><span>' + (live ? '오늘 ' : '') + esc((meta.date || '').replace(/-/g, '.').slice(0, 10)) + '</span>' + (live ? '<span class="rs-live"><i>●</i> 실시간 · 30초마다 · ' + new Date(o.t).toTimeString().slice(0, 8) + '</span>' : '') + '<a href="/results/?p=view_event&id=' + esc(ev.sel) + '" target="_blank" rel="noopener">LiveRC ↗</a></div>' +
+      right = '<div class="rs-h"><b>' + esc(meta.name || o.name) + '</b><span>' + (live ? '오늘 ' : '') + esc((meta.date || '').replace(/-/g, '.').slice(0, 10)) + '</span>' + (live ? (ev.loading[ev.sel] ? '<span class="rs-live">⟳ 새 결과 읽는 중…</span>' : '<span class="rs-live"><i>●</i> 진행 중 · 버튼을 누르면 새로 · 마지막 ' + new Date(o.t).toTimeString().slice(0, 8) + '</span>') + '<button class="rs-rf" data-rsrf="1" title="지금 다시 읽기">🔄 새로</button>' : '') + '<a href="/results/?p=view_event&id=' + esc(ev.sel) + '" target="_blank" rel="noopener">LiveRC ↗</a></div>' +
         strip + '<div class="rs-chips">' + names.map(function (n) { return '<button class="rs-c' + (nmKey(n) === ck ? ' on' : '') + '" data-cls="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>';
       if (me) {
         var B = function (lab, val, sub, cls) { return '<span' + (cls ? ' class="' + cls + '"' : '') + '><small>' + lab + '</small><b>' + val + '</b>' + (sub ? '<i' + (cls === 'gb' ? ' class="g"' : '') + '>' + sub + '</i>' : '') + '</span>'; };
@@ -5533,15 +5533,18 @@
     /* which events the driver raced in: read the period's events in the background, 4 at a time (finished ones are kept on this device) */
     if (me) { var todo = per.filter(function (e) { return !evGet(e.id, cache) && !ev.loading[e.id]; }).slice(0, Math.max(0, 4 - Object.keys(ev.loading).filter(function (k) { return /^\d+$/.test(k); }).length)); todo.forEach(function (e) { evLoad(e.id, function () { if (cfg.tab === 'res') renderRes(); }); }); }
   }
-  /* today's event: read again every 30 s while 대회 결과 is open */
-  setInterval(function () {
+  /* v3.2.70: today's event is read again when something on the 대회 결과 page is pressed (not every 30 s) — at most once in 10 s, 🔄 = now */
+  function resRefresh(force) {
     try {
       if (cfg.tab !== 'res' || !ev.list || panel.style.display === 'none') return;
       var t = ev.list.filter(evIsToday)[0]; if (!t || ev.sel !== t.id || ev.loading[t.id]) return;
+      var o = ev.data[t.id]; if (!force && o && Date.now() - (o.t || 0) < 10000) return;
       evLoad(t.id, function () { if (cfg.tab === 'res') renderRes(); }, true);
-      if (Date.now() - ev.at > 120000) { ev.at = 0; evListLoad(function () { if (cfg.tab === 'res') renderRes(); }); }
+      if (Date.now() - ev.at > 60000) { ev.at = 0; evListLoad(function () { if (cfg.tab === 'res') renderRes(); }); }
+      renderRes();   /* shows "⟳ 새 결과 읽는 중…" */
     } catch (e) {}
-  }, 30000);
+  }
+  $('vl_res').addEventListener('click', function (e) { var rf = e.target.closest && e.target.closest('[data-rsrf]'); setTimeout(function () { resRefresh(!!rf); }, 0); });
   /* the driver's final position in every event he raced in (this period), one line per class; a dot opens that event */
   function resGraph(per, cache, CAR, joined, wait) {
     var me = myName(), pts = {}, evs = [], nWin = 0, nPod = 0, sum = 0, cnt = 0;
@@ -5757,10 +5760,11 @@
     if (!ev.list) { box.innerHTML = h + (live ? '<div class="vl-lxc my-now"><h5>지금 대회<span class="lv">진행 중</span></h5>' + live + '</div>' : '') + '<div class="vl-pnone">대회 목록을 읽는 중…</div>'; evListLoad(renderMy); return; }
     /* today's event (the track's own day): 예선 → 메인 → 최종 per class, 오늘 메인 · 자세히 */
     var te = myLiveEv(), to = te ? ev.data[te.id] : null;
-    if (te && (!to || Date.now() - (to.t || 0) > 30000) && !ev.loading[te.id]) evLoad(te.id, function () { if (cfg.tab === 'my') renderMy(); }, true);
+    if (te && (!to || (myRfWant && (myRfWant === 2 || Date.now() - (to.t || 0) >= 10000))) && !ev.loading[te.id]) evLoad(te.id, function () { if (cfg.tab === 'my') renderMy(); }, true);   /* v3.2.70: read again when something is pressed (≥ 10 s), not every 30 s */
+    myRfWant = 0;
     if (te) {
       var lm = mainLive && mainLive.m ? (mainLive.m.cls || pageText('#class .value')) + ' ' + (/^\d/.test(mainLive.m.letter) ? mainLive.m.code : mainLive.m.code + ' 메인') : '';
-      h += '<div class="vl-lxc my-live"><div class="my-lh"><b>' + esc(te.name) + '</b><span class="lv">● 진행 중</span></div><div class="my-lsub">' + esc(te.date.slice(5).replace('-', '/')) + (te.date.slice(0, 10) === todayS() ? '' : ' (현지)') + ' · 30초마다</div>';
+      h += '<div class="vl-lxc my-live"><div class="my-lh"><b>' + esc(te.name) + '</b><span class="lv">● 진행 중</span></div><div class="my-lsub">' + esc(te.date.slice(5).replace('-', '/')) + (te.date.slice(0, 10) === todayS() ? '' : ' (현지)') + ' · ' + (ev.loading[te.id] ? '⟳ 새 결과 읽는 중…' : '누르면 새로' + (to && to.t ? ' · 마지막 ' + new Date(to.t).toTimeString().slice(0, 5) : '')) + ' <button class="my-rf" data-myrf="1">🔄 새로</button></div>';
       if (live) h += '<div class="my-now">' + live + '</div>';
       if (!to) h += '<div class="vl-pnone">대회 결과를 읽는 중…</div>';
       else {
@@ -5817,7 +5821,7 @@
     h += resStages({ live: lvE, evId: myDet, o: o, cls: cls, me: me, clsAll: mine.length ? mine : [cls], pit: true, again: againM, finT: finT, mainT: '', ptsT: ptsT, mu: mu, muT: muT, muL: muLp, myL: (function () { var f0 = o.classes.filter(function (c) { return nmKey(c.name) === ck; })[0], x = f0 && f0.rows.filter(function (r) { return pKey(r.name) === k; })[0]; return x ? raceL(x.race) : ''; })() });
     box.innerHTML = h;
   }
-  setInterval(function () { try { if (cfg.tab === 'my' && root.classList.contains('vl-pit') && panel.style.display !== 'none' && myLiveEv()) renderMy(); } catch (e) {} }, 30000);
+  var myRfWant = 0;   /* v3.2.70: 1 = a tap on 결과 (read again if ≥ 10 s old) · 2 = 🔄 (now) — replaces the 30 s timer */
   $('vl_rb').addEventListener('click', function (e) { var x = e.target.closest && e.target.closest('[data-holdx]'); if (!x) return; hold.skip = sessId(SC()); renderRaceBoard(true); });
   ['vl_res', 'vl_my'].forEach(function (id) { $(id).addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-stg],[data-stgs]'); if (!b || b.disabled) return;
@@ -5826,6 +5830,7 @@
   }, true); });
   $('vl_my').addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
+    var rf = t.closest('[data-myrf]'); setTimeout(function () { if (cfg.tab === 'my' && myLiveEv()) { myRfWant = rf ? 2 : 1; renderMy(); } }, 0); if (rf) return;
     if (mrClick(e, renderMy)) return;
     if (t.id === 'vl_mymore') { myMore += 12; renderMy(); return; }
     var g = t.closest('[data-mygo]'); if (g) { setTab(g.getAttribute('data-mygo')); return; }
