@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 155;   /* = VER below */
-  /* var VER = 155; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 156;   /* = VER below */
+  /* var VER = 156; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.71';
+  var VERSION = '3.2.72';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -6136,6 +6136,7 @@
     /* v3.2.68: every "from the next session" setting (the current one + older ones already used) — each lands on the first session after it was set */
     var NX = Object.keys(pr).filter(function (k) { return (k === 'next' || k.slice(0, 2) === 'n:') && pr[k] && pr[k].at; }).map(function (k) { return pr[k]; }).sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; }), nxU = [];
     var cL = {}, cT = {};
+    if (!cfg.tireSessFrom) { cfg.tireSessFrom = tNowS(); try { save(); } catch (e) {} }
     var out = {}, cnt = {}, w = null, wt = '', prevT = '', prevW = null, last = {};
     rs.slice().sort(function (a, b) { return a[4] < b[4] ? -1 : 1; }).forEach(function (r) {
       var at = r[4], cur = null, nmo = null; E.forEach(function (e) { if (e.at <= at && e.t !== '~') cur = e; });
@@ -6148,9 +6149,12 @@
       var p = pr[r[0]];
       if (!p) { var pend = NX.filter(function (x) { return nxU.indexOf(x) < 0 && x.at <= at; }); if (pend.length) { p = {}; pend.forEach(function (x) { nxU.push(x); x.sid = r[0]; Object.keys(x).forEach(function (k) { if (k !== 'at' && k !== 'sid') p[k] = x[k]; }); }); } }
       p = p || {};
-      if (p.w !== undefined && p.w !== null && p.w !== '') { w = +p.w; wt = p.wt || ''; }
+      /* v3.2.72: from cfg.tireSessFrom on, 💧 · 🔥 are only what was set for that session (else none) — earlier sessions keep the old rule (🔥 carried on, the tire's defaults) */
+      var oldR = !cfg.tireSessFrom || at < cfg.tireSessFrom, hasW = p.w !== undefined && p.w !== null && p.w !== '';
+      if (!oldR) { w = hasW ? +p.w : null; wt = hasW ? p.wt || '' : ''; }
+      else if (hasW) { w = +p.w; wt = p.wt || ''; }
       else if (exp && t && t.warm !== undefined && t.warm !== '') { w = +t.warm || 0; wt = t.warmT || ''; }
-      var g = p.g !== undefined ? +p.g : (exp && k === 1 && t && t.grip ? 1 : 0), gn = p.gn || (t && t.grip) || '', gm = p.gm !== undefined ? p.gm : (t && t.gripMin) || '';
+      var g = p.g !== undefined ? +p.g : (oldR && exp && k === 1 && t && t.grip ? 1 : 0), gn = p.gn || (t && t.grip) || '', gm = p.gm !== undefined ? p.gm : (t && t.gripMin) || '';
       out[r[0]] = { nmo: nmo ? { k: nmo.k, mk: nmo.o.mk || '', nm: nmo.o.nm || '', cp: nmo.o.cp || '' } : null, t: tid, k: k, cl: tid ? cL[tid] : 0, ct: tid ? cT[tid] : 0, exp: exp, again: exp && k > 1, inh: !!tid && !exp, g: g, gn: g ? gn : '', gm: g ? gm : '', w: w, wt: wt, chW: prevW !== null && w !== prevW, memo: p.memo || '', prev: prevT };
       if (tid && tid !== prevT) out[r[0]].sw = 1;
       if (nmo) out[r[0]].prev = prevT;
@@ -6276,7 +6280,7 @@
   function tireBlock(r, x, recId) {
     var ow = tOwner(r[1]), t = x && x.t ? tireById(x.t) : null, act = tires().filter(function (q) { return !q.ret; });
     var prev = x && x.prev && x.prev !== x.t ? tireById(x.prev) : null;
-    var h = '<div class="vl-tblk" data-tow="' + esc(ow) + '" data-tsid="' + esc(r[0]) + '" data-tat="' + esc(r[4]) + '">';
+    var h = '<div class="vl-tblk" data-tow="' + esc(ow) + '" data-tsid="' + esc(r[0]) + '" data-tat="' + esc(r[4]) + '" data-tdt="' + esc(t ? t.id : '') + '">';
     h += '<div class="tb1">' + (x && (x.t || x.nmo) ? tCell(x) : '<span class="mut">타이어 없음</span>') + '<button class="tbtn" data-tpick="1">🛞 바꾸기</button></div>';
     if (x && x.nmo) h += tNmFields(ow, x.nmo.k, x.nmo);
     if (tPick === r[0]) {
@@ -6289,7 +6293,7 @@
     h += '<div class="tb2"><span>💧</span><div class="vl-sg"><button data-tg="0" class="' + (x && !x.g ? 'on' : '') + '">안 바름</button><button data-tg="1" class="' + (x && x.g ? 'on' : '') + '">바름</button></div>' + (x && x.g ? '<label class="vl-fi"><i>그립제</i><input data-tgn="1" value="' + esc(x.gn || '') + '" style="width:6em"></label><label class="vl-fi"><input data-tgm="1" inputmode="decimal" value="' + esc(x.gm || '') + '" style="width:2.6em"><i>분 전</i></label>' : '') + '</div>';
     h += '<div class="tb2"><span>🔥</span><div class="vl-sg">' + [0, 10, 15, 20, 30].map(function (m) { return '<button data-tw="' + m + '" class="' + (wv === m ? 'on' : '') + '">' + (m ? m + '분' : '없음') + '</button>'; }).join('') + '</div><label class="vl-fi"><i>워머</i><input data-twm="1" inputmode="decimal" style="width:2.6em" value="' + (wv !== null && wv !== undefined ? wv : '') + '"><i>분</i></label><label class="vl-fi"><i>온도</i><input data-twt="1" inputmode="decimal" style="width:2.6em" value="' + esc(x && x.wt || '') + '"><i>℃</i></label></div>';
     h += '<div class="tb2"><span>📝</span><label class="vl-fi" style="flex:1"><i>메모</i><input data-tmemo="1" style="flex:1;min-width:0" placeholder="예: 먼지 많음" value="' + esc(x && x.memo || '') + '"></label></div>';
-    h += '<div class="tb3">바꾸면 바로 저장 · 💧은 이 세션만, 🔥은 다음 세션에도 이어짐</div></div>';
+    h += tDefBtn(t, 'data-tdef') + '<div class="tb3">바꾸면 바로 저장 · 💧 · 🔥 이 세션만(안 고르면 안 함) · 타이어는 다음 세션도 이어짐</div></div>';
     return h;
   }
   var tUseC = {};
@@ -6572,13 +6576,19 @@
   }
   function tNowS() { var d = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return ymd(d) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
   /* the tire for the next session of an owner: latest assignment (incl. "from the next session") + what carries on */
+  /* v3.2.72 (A): the tire's own 💧 · 🔥 defaults are one tap away — never put in by themselves */
+  function tDefBtn(t, at) {
+    if (!t || !(t.grip || (t.warm !== undefined && t.warm !== '' && +t.warm > 0))) return '';
+    var w = t.warm !== undefined && t.warm !== '' && +t.warm > 0 ? '🔥 ' + (+t.warm) + '분' + (t.warmT ? ' ' + esc(t.warmT) + '℃' : '') : '', g = t.grip ? '💧 ' + esc(t.grip) + (t.gripMin ? ' ' + esc(t.gripMin) + '분 전' : '') : '';
+    return '<div class="tb2"><span>⭐</span><button class="tbtn" ' + at + '="1" data-tdt="' + esc(t.id) + '" title="이 타이어에 적어 둔 기본값을 이 세션에만">이 타이어 기본 · ' + [g, w].filter(Boolean).join(' · ') + '</button></div>';
+  }
   function tNext(owner, rs, TL) {
     var last = rs.filter(function (r) { return tOwner(r[1]) === owner; }).sort(function (a, b) { return a[4] < b[4] ? -1 : 1; }).pop(), lx = last ? TL[last[0]] : null;
     var ex = (cfg.tireOf || {})[owner] || {}, pend = null; Object.keys(ex).forEach(function (k) { if (k.slice(0, 2) === 'n:' && (!last || ex[k].at > last[4]) && (!pend || ex[k].at > pend.at)) pend = { k: k, t: ex[k].t, at: ex[k].at }; });
     var tid = pend ? (pend.t === '~' ? '' : pend.t) : lx && lx.t || '', k = 1; if (tid && lx && lx.t === tid) k = lx.k + 1; else if (tid) k = (tUseC[tid] || 0) + 1;
     var nx = ((cfg.tirePrep || {})[owner] || {}).next, nxOn = nx && (!last || nx.at > last[4]);
     var prev = ''; if (lx) { if (pend && lx.t && lx.t !== tid) prev = lx.t; else prev = lx.prev && lx.prev !== lx.t ? lx.prev : ''; }
-    return { last: last, lx: lx, t: tid, k: k, pend: pend, prev: prev, g: nxOn && nx.g !== undefined ? +nx.g : 0, w: nxOn && nx.w !== undefined && nx.w !== '' ? +nx.w : lx ? lx.w : null, wt: lx ? lx.wt : '' };
+    return { last: last, lx: lx, t: tid, k: k, pend: pend, prev: prev, g: nxOn && nx.g !== undefined ? +nx.g : 0, w: nxOn && nx.w !== undefined && nx.w !== '' ? +nx.w : null, wt: '' };   /* v3.2.72: 🔥 no longer carried to the next session */
   }
   function tNowLine(owner, rs, TL, pit) {
     var N = tNext(owner, rs, TL), t = tireById(N.t), pv = tireById(N.prev), act = tires().filter(function (q) { return !q.ret; });
@@ -6589,7 +6599,7 @@
     if (tPick === 'next') h += '<div class="vl-tblk tnx" data-tow="' + esc(owner) + '" data-tlast="' + esc(N.last ? N.last[4] : '') + '"><div class="tpk">' + (t ? '<button data-tnset="' + esc(t.id) + '" class="on">' + tChip(t, '그대로 ' + tShort(t)) + '</button>' : '') + (pv ? '<button data-tnset="' + esc(pv.id) + '">' + tChip(pv, '⇄ 바로 전 ' + tShort(pv)) + '</button>' : '') +
       act.filter(function (q) { return q !== t && q !== pv; }).map(function (q) { return '<button data-tnset="' + esc(q.id) + '">' + tChip(q, tShort(q)) + '<small>' + tUseN(q.id) + '</small></button>'; }).join('') + '<button data-tnset="~"><span class="vl-tc nmo">📝 이름만 기록</span><small>번호 없이 패턴 · 컴파운드만</small></button><button data-tnew="1" class="o">＋ 새 타이어</button></div>' + (N.pend && N.pend.t === '~' ? tNmFields(owner, N.pend.k, ((cfg.tireOf || {})[owner] || {})[N.pend.k] || {}) : '') +
       '<div class="tb2"><span>💧</span><div class="vl-sg"><button data-tng="0" class="' + (!N.g ? 'on' : '') + '">안 바름</button><button data-tng="1" class="' + (N.g ? 'on' : '') + '">바름</button></div></div>' +
-      '<div class="tb2"><span>🔥</span><div class="vl-sg">' + [0, 10, 15, 20, 30].map(function (m) { return '<button data-tnw="' + m + '" class="' + (N.w === m ? 'on' : '') + '">' + (m ? m + '분' : '없음') + '</button>'; }).join('') + '</div></div><div class="tb3">다음 세션에 적용 · 💧은 그 세션만, 🔥은 이어짐</div></div>';
+      '<div class="tb2"><span>🔥</span><div class="vl-sg">' + [0, 10, 15, 20, 30].map(function (m) { return '<button data-tnw="' + m + '" class="' + (N.w === m ? 'on' : '') + '">' + (m ? m + '분' : '없음') + '</button>'; }).join('') + '</div></div>' + tDefBtn(t, 'data-tndef') + '<div class="tb3">다음 세션에 적용 · 💧 · 🔥 그 세션만(안 고르면 안 함) · 타이어는 이어짐</div></div>';
     return h;
   }
   function tUndoH() { if (!tUndo || Date.now() - tUndoT > 5000) return ''; setTimeout(function () { var u = root.querySelectorAll('.vl-tundo'); for (var i = 0; i < u.length; i++) if (Date.now() - tUndoT >= 4900) u[i].parentNode.removeChild(u[i]); }, 5100); return '<div class="vl-tundo"><span>저장했어요</span><button data-tundo="1">↶ 되돌리기</button></div>'; }
@@ -6610,12 +6620,14 @@
     if ((el = q('[data-trec]'))) { if (lxTire()) { setTab('tire'); return true; } cfg.pxTab = 'tire'; save(); rer(); return true; }
     if ((el = q('[data-tnext]'))) { tPick = tPick === 'next' ? '' : 'next'; rer(); return true; }
     if ((el = q('[data-tnset]'))) { var nk = Object.keys(((cfg.tireOf || {})[ow]) || {}).filter(function (k) { return k.slice(0, 2) === 'n:' && cfg.tireOf[ow][k].at > tl0; }); tSnap(); cfg.tireOf = cfg.tireOf || {}; var om = cfg.tireOf[ow] = cfg.tireOf[ow] || {}; nk.forEach(function (k) { delete om[k]; }); om['n:' + Date.now().toString(36)] = { t: a(el, 'data-tnset'), at: nAt }; save(); tPick = ''; rer(); return true; }
+    if ((el = q('[data-tndef]'))) { var tdn = tireById(a(el, 'data-tdt')) || {}; cfg.tirePrep = cfg.tirePrep || {}; var md = cfg.tirePrep[ow] = cfg.tirePrep[ow] || {}; tSnap(); var nd = md.next && md.next.at > tl0 && !md.next.sid ? md.next : null; if (!nd) { if (md.next && md.next.at) { var od = md.next; delete od.sid; md['n:' + od.at] = od; } nd = md.next = {}; } nd.at = nAt; if (tdn.grip) { nd.g = 1; nd.gn = tdn.grip; if (tdn.gripMin) nd.gm = tdn.gripMin; } if (+tdn.warm > 0) { nd.w = +tdn.warm; if (tdn.warmT) nd.wt = tdn.warmT; } save(); rer(); return true; }
     if ((el = q('[data-tng]')) || (el = q('[data-tnw]'))) { cfg.tirePrep = cfg.tirePrep || {}; var mm = cfg.tirePrep[ow] = cfg.tirePrep[ow] || {}; tSnap(); var nx = mm.next && mm.next.at > tl0 && !mm.next.sid ? mm.next : null; if (!nx) { if (mm.next && mm.next.at) { var old = mm.next; delete old.sid; mm['n:' + old.at] = old; } nx = mm.next = {}; } nx.at = nAt;   /* v3.2.68: the old setting already used by a session is kept (it was thrown away → past sessions changed) */ if (el.hasAttribute('data-tng')) nx.g = +a(el, 'data-tng'); else nx.w = +a(el, 'data-tnw'); save(); rer(); return true; }
     if ((el = q('[data-tnew]'))) { tForm = tFormNew(); if (blk && a(blk, 'data-tsid')) tForm.as = { ow: ow, sid: a(blk, 'data-tsid'), at: a(blk, 'data-tat') }; else if (ow) tForm.as = { ow: ow, sid: 'n:' + Date.now().toString(36), at: tNowS() }; cfg.pxTab = 'tire'; tPick = ''; save(); rer(); return true; }
     if (blk && a(blk, 'data-tsid')) {
       var sid = a(blk, 'data-tsid'), at = a(blk, 'data-tat');
       if ((el = q('[data-tpick]'))) { tPick = tPick === sid ? '' : sid; rer(); return true; }
       if ((el = q('[data-tset]'))) { tSet(ow, sid, at, a(el, 'data-tset')); tPick = ''; rer(); return true; }
+      if ((el = q('[data-tdef]'))) { var tx = tireById(a(el, 'data-tdt')) || {}; if (tx.grip) tPrep(ow, sid, 'g', 1); else tPrep(ow, sid, 'w', +tx.warm); var pp = cfg.tirePrep[ow][sid]; if (tx.grip) { pp.gn = tx.grip; if (tx.gripMin) pp.gm = tx.gripMin; } if (+tx.warm > 0) { pp.w = +tx.warm; if (tx.warmT) pp.wt = tx.warmT; } tSave(); rer(); return true; }
       if ((el = q('[data-tg]'))) { tPrep(ow, sid, 'g', +a(el, 'data-tg')); rer(); return true; }
       if ((el = q('[data-tw]'))) { tPrep(ow, sid, 'w', +a(el, 'data-tw')); rer(); return true; }
       if (q('input')) return true;
