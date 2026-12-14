@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 158;   /* = VER below */
-  /* var VER = 158; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 159;   /* = VER below */
+  /* var VER = 159; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.74';
+  var VERSION = '3.2.75';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -576,7 +576,7 @@
     '#vl_root .vl-cp{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-start;background:#121829;border:1px solid #263049;border-radius:12px;padding:10px 14px}#vl_root .vl-cppie{flex:0 1 520px;min-width:0;display:flex;justify-content:center}#vl_root .vl-cp.rk .vl-cpr{flex:1 1 480px}#vl_root .vl-cpsvg{display:block;max-width:100%;height:auto}#vl_root .vl-cpsvg [data-carp]{cursor:pointer}#vl_root .vl-cpr{flex:1 1 320px;min-width:0;container-type:inline-size}#vl_root .vl-cp.pit .vl-cppie{flex:1 1 100%;display:flex;justify-content:center}#vl_root .vl-cp.pit .vl-cpr{flex:1 1 100%}' +
     '#vl_root .vl-cph{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}#vl_root .vl-cph b{font-size:18px}#vl_root .vl-cph small{color:#9aa4b8;font-size:14px}#vl_root .vl-cptg{display:inline-flex;border:1px solid #3a4766;border-radius:10px;overflow:hidden;margin:6px 0 8px}#vl_root .vl-cptg button{background:transparent;color:#c9d1e0;border:0;padding:6px 14px;font-size:15px;cursor:pointer}#vl_root .vl-cptg button.on{background:rgba(255,122,26,.16);color:#ff9a4a;box-shadow:inset 0 -2px #ff7a1a}#vl_root .vl-cptg button:disabled{color:#556;cursor:default}' +
     '#vl_root .vl-cpt{display:flex;flex-direction:column;gap:2px}#vl_root .vl-cpl{display:grid;grid-template-columns:14px minmax(0,1fr) max-content max-content;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:17px;cursor:pointer}#vl_root .vl-cpl.on{background:#1b2440;box-shadow:inset 3px 0 #ff7a1a}#vl_root .vl-cpl i,#vl_root .vl-cpn i{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}#vl_root .vl-cpl b small{display:block;font-weight:500;font-size:13px;color:#9aa4b8}#vl_root .vl-cpl span,#vl_root .vl-cpl em{text-align:right;font-style:normal;color:#e8ecf4}#vl_root .vl-cpl em{color:#c9d1e0;min-width:42px}' +
-    '#vl_root .vl-cpk{display:grid;grid-template-columns:repeat(4,max-content);column-gap:6px;align-items:center;justify-content:start}#vl_root .vl-cpg{display:contents}#vl_root .vl-cpn{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 4px;border-top:1px solid #26304a;cursor:pointer;font-size:17px;flex-wrap:wrap}#vl_root .vl-cpg:first-child>*{border-top:0}#vl_root .vl-cpn small{color:#9aa4b8;font-size:14px}#vl_root .vl-cpg.on .vl-cpn b{color:#ff9a4a}' +
+    '#vl_root .vl-cpk{display:grid;grid-template-columns:repeat(4,max-content);column-gap:6px;align-items:center;justify-content:start}#vl_root .vl-cpg{display:contents}#vl_root .vl-cpn{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 4px;border-top:1px solid #26304a;cursor:pointer;font-size:17px;flex-wrap:wrap}#vl_root .vl-cpg:first-child>*{border-top:0}#vl_root .vl-cpw{margin-top:8px;font-size:15px;color:#c9d1e0;line-height:1.6}#vl_root .vl-cpw i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}#vl_root .vl-cpw b{color:#e8ecf4}#vl_root .vl-cpw .me{color:#ff9a4a;font-weight:800}#vl_root .vl-cpg.on .vl-cpn small{color:#ff9a4a}#vl_root .vl-cpn small{color:#9aa4b8;font-size:14px}#vl_root .vl-cpg.on .vl-cpn b{color:#ff9a4a}' +
     '#vl_root .vl-cpc{display:flex;align-items:center;gap:6px;background:#1a2236;border-radius:8px;padding:4px 10px 4px 4px;font-size:16px;white-space:nowrap;margin:4px 0}#vl_root .vl-cpc.em{background:none}#vl_root .vl-cpc.me{color:#ff9a4a;font-weight:800;box-shadow:inset 0 0 0 1px #ff7a1a}#vl_root .vl-cprb{border-radius:5px;padding:1px 6px;font-size:14px;background:#26304a;color:#e8ecf4}#vl_root .vl-cprb.m1{background:#ffd54a;color:#2a1f00}#vl_root .vl-cprb.m2{background:#c0c7d6;color:#1a1f2e}#vl_root .vl-cprb.m3{background:#e0975a;color:#2a1400}' +
     '#vl_root .vl-cpb{color:#9aa4b8;font-size:13px;margin-top:6px}#vl_root .vl-cpme{margin-top:8px;font-size:15px;color:#ff9a4a}' +
     '@container (max-width:440px){#vl_root .vl-cpk{grid-template-columns:repeat(3,minmax(0,1fr))}#vl_root .vl-cpn{grid-column:1/-1;padding:8px 4px 2px}#vl_root .vl-cpc{flex-direction:column;gap:2px;padding:4px;white-space:normal;text-align:center;word-break:break-all}#vl_root .vl-cpc:not(.em){border-top:0}}' +
@@ -5374,20 +5374,20 @@
     var S = cpSlices(rows), ctx = A.evId + '|' + (all ? '*' : nmKey(A.cls)), myR = me ? rows.filter(function (r) { return r.k === mk; })[0] : null;
     var mySl = myR ? S.filter(function (c) { return c.rows.indexOf(myR) >= 0; })[0] : null;
     var selK = carSel[ctx] !== undefined ? carSel[ctx] : (mySl ? mySl.k : S[0].k), sel = S.filter(function (c) { return c.k === selK; })[0];
-    var tb = all ? 'car' : (cfg.carTb === 'rank' && basis ? 'rank' : 'car'), tot = rows.length, named = S.filter(function (c) { return c.k !== '~none'; }).reduce(function (s, c) { return s + (c.k === '~etc' ? c.sub.split(' · ').length : 1); }, 0);
+    var tb = all || !basis ? 'car' : 'rank',   /* v3.2.75: one table (car · 대수 · % · top 3) — 전체 / no ranks: car · 대수 · % */ tot = rows.length, named = S.filter(function (c) { return c.k !== '~none'; }).reduce(function (s, c) { return s + (c.k === '~etc' ? c.sub.split(' · ').length : 1); }, 0);
     var h = '<div data-cpx="' + esc(ctx) + '"><div class="vl-cpsc"><button data-carsc="0" class="' + (all ? '' : 'on') + '">' + esc(A.cls) + ' <small>' + (all ? '' : tot + '대') + '</small></button><button data-carsc="1" class="' + (all ? 'on' : '') + '">전체 클래스' + (all ? ' <small>' + tot + '대</small>' : '') + '</button></div>';
     h += '<div class="vl-cp' + (A.pit ? ' pit' : '') + (tb === 'rank' ? ' rk' : '') + '"><div class="vl-cppie">' + cpPie(S, selK, A.pit) + '</div><div class="vl-cpr"><div class="vl-cph"><b>' + esc(all ? '전체 클래스' : A.cls) + '</b><small>' + tot + '대 · 차 ' + named + '종류' + (all ? ' · ' + nCls + '개 클래스' : '') + '</small></div>';
-    if (!all) h += '<div class="vl-cptg">' + (basis ? '' : '') + '<button data-cartb="car" class="' + (tb === 'car' ? 'on' : '') + '">🚗 차종별</button><button data-cartb="rank" class="' + (tb === 'rank' ? 'on' : '') + '"' + (basis ? '' : ' disabled') + '>🏁 순위별</button></div>';
     var medal = function (r) { return r >= 1 && r <= 3 ? ' m' + r : ''; };
     if (tb === 'car') h += '<div class="vl-cpt">' + S.map(function (c) { return '<div class="vl-cpl' + (c.k === selK ? ' on' : '') + '" data-carp="' + esc(c.k) + '"><i style="background:' + c.col + '"></i><b>' + esc(c.nm) + (mySl === c ? ' <span class="vl-mk">🏎</span>' : '') + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + '</b><span>' + c.v + '대</span><em>' + Math.round(100 * c.v / tot) + '%</em></div>'; }).join('') + '</div>';
     else {
-      var G = sel ? [sel].concat(S.filter(function (c) { return c !== sel; })) : S;
+      var G = S;   /* v3.2.75: same order as 차종별 (a tap only marks it) */
       h += '<div class="vl-cpk">' + G.map(function (c) {
         var top = c.rows.filter(function (r) { return r.rank > 0; }).sort(function (a, b) { return a.rank - b.rank; }).slice(0, 3);
-        return '<div class="vl-cpg' + (c === sel ? ' on' : '') + '"><div class="vl-cpn" data-carp="' + esc(c.k) + '"><i style="background:' + c.col + '"></i><b>' + esc(c.nm) + '</b><small>' + c.v + '대</small></div>' +
+        return '<div class="vl-cpg' + (c === sel ? ' on' : '') + '"><div class="vl-cpn" data-carp="' + esc(c.k) + '"><i style="background:' + c.col + '"></i><b>' + esc(c.nm) + '</b><small>' + c.v + '대 · ' + Math.round(100 * c.v / tot) + '%</small></div>' +
           [0, 1, 2].map(function (j) { var r = top[j]; return r ? '<div class="vl-cpc' + (r.k === mk ? ' me' : '') + '"><b class="vl-cprb' + medal(r.rank) + '">' + r.rank + '위</b><span>' + esc(r.nm) + (r.k === mk ? ' <span class="vl-mk">🏎</span>' : '') + '</span></div>' : '<div class="vl-cpc em"></div>'; }).join('') + '</div>';
       }).join('') + '</div><div class="vl-cpb">순위 = ' + esc(basis) + ' · 차마다 상위 3명</div>';
     }
+    if (sel) h += '<div class="vl-cpw"><i style="background:' + sel.col + '"></i><b>' + esc(sel.nm) + '</b> 출전 ' + sel.v + '명: ' + sel.rows.slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); }).map(function (r) { return '<span' + (r.k === mk ? ' class="me"' : '') + '>' + (r.rank && !all ? r.rank + '위 ' : '') + esc(r.nm) + (sel.k === '~etc' && r.car ? ' (' + esc(r.car) + ')' : '') + '</span>'; }).join(' · ') + '</div>';   /* v3.2.75: the picked car's drivers, at the bottom */
     if (myR) h += '<div class="vl-cpme"><span class="vl-mk">🏎</span> ' + esc(myR.nm) + ' = ' + esc(myR.car || '차 이름 없음') + (mySl ? ' (같은 차 ' + mySl.v + '대' + (myR.rank && !all ? ' · ' + myR.rank + '위' : '') + ')' : '') + '</div>';
     return h + '</div></div></div>';
   }
