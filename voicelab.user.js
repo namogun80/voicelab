@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.73
+// @version      3.2.74
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 157;   /* = VER below */
-  /* var VER = 157; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 158;   /* = VER below */
+  /* var VER = 158; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.73';
+  var VERSION = '3.2.74';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -73,7 +73,7 @@ window.__vlAuto = true;
     gAllPrac: true, gVoice: true, gVoiceBold: true, mainSay: true,
     nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, startGun: false, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, mapOn: true, mapBlue: true, mapDir: {}, lxG2: 'map', fxMove: true, fxPod: true, fxFast: true, fxFastSec: 5, fxFire: true, fxGauge: true, fxFlow: true, fxFinal: true, finSay: true, finWord: '레이스 종료', finPos: true,
     remOn: true, remAt: { 180: false, 120: true, 60: true, 30: true, 10: false }, posChg: true, gapBehind: true, behindSec: 1, autoFit: true, bigView: false, v227: 1,
-    gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srMerge: {} };
+    gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srMerge: {}, carAll: false, carTb: 'car' };
   var koVoice = null, koVoices = [], femVoices = [];
   var VPRESET = { def: { i: -1, pitch: 1, rate: 1 }, f1: { i: 0, pitch: 1.05, rate: 1 }, f2: { i: 1, pitch: 1.22, rate: 1.03 }, f3: { i: 2, pitch: 0.9, rate: 0.95 } };
   var CFG_KEYS = Object.keys(cfg), CFG_DEF = JSON.parse(JSON.stringify(cfg));
@@ -593,6 +593,14 @@ window.__vlAuto = true;
     '#vl_root .vl-tpat .vl-sg{margin-bottom:8px}#vl_root .vl-tpt td,#vl_root .vl-tpt th{text-align:left}#vl_root .vl-tpt td.r,#vl_root .vl-tpt th.r{text-align:right}#vl_root .vl-tpt tr[data-tpk]{cursor:pointer}#vl_root .vl-tpt tr.best td.r b{color:#3ddc84}#vl_root .vl-tpt tr.few td{color:#9aa4b8}#vl_root .vl-tpt small{color:#b8c0d0}#vl_root .vl-tpn{border:1px dotted #8a93a8;border-radius:6px;padding:0 5px}#vl_root .vl-tpt tr.tpx td{white-space:normal;background:#10162a;line-height:2}' +
     '#vl_root [class^=vl-vd]{white-space:nowrap}#vl_root .vl-tfar{white-space:nowrap}#vl_root .vl-ttb td.vl-tl2{text-align:left;padding-left:8px}#vl_root .vl-vd0{color:#c9d1e0}#vl_root .vl-vd1s{color:#ff9a9a}#vl_root .vl-vd1f{color:#8fe6b4}#vl_root .vl-vd2s{color:#ff5252}#vl_root .vl-vd2f{color:#3ddc84}#vl_root .vl-tfar{color:#ffb347}#vl_root .vl-twl{color:#ffb347;font-weight:800}#vl_root tr[data-tnx]{cursor:pointer}#vl_root .vl-tnx{background:#1a2135;border:1px solid #ff7a1a;border-radius:10px;padding:8px 12px;margin:6px 0;line-height:1.8;white-space:normal;word-break:keep-all;max-width:900px;text-align:left}#vl_root .vl-tng{display:inline-block;min-width:84px;text-align:center;border-radius:6px;padding:0 8px;margin-right:8px;font-size:14px;font-weight:700;line-height:1.6}#vl_root .vl-tng.s{background:#1f3b2b;color:#7ff0b0}#vl_root .vl-tng.o{background:#26324d;color:#8fc4ff}#vl_root .vl-tnc{border:1px solid #ff7a1a;border-radius:6px;padding:0 6px;font-size:14px;color:#ffb37a;white-space:nowrap}#vl_root tr.vl-tnxo>td{background:rgba(255,122,26,.06)}' +
     '#vl_root .vl-cn{display:inline-block;min-width:1.6em;text-align:center;background:#f1f3f8;color:#111;border-radius:5px;font-weight:900;padding:0 .3em;margin-left:.35em;font-size:.85em;line-height:1.35;vertical-align:middle;font-variant-numeric:tabular-nums}#vl_root .vl-cn.g{background:#c9ced9}#vl_big .bc-top .vl-cn{font-size:26px;align-self:center}#vl_rb td.c-p{white-space:nowrap}' +
+    '#vl_root .vl-cpsc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}#vl_root .vl-cpsc button{background:#141a2a;color:#c9d1e0;border:1px solid #3a4766;border-radius:16px;padding:4px 12px;font-size:14px;cursor:pointer}#vl_root .vl-cpsc button small{color:#8a93a8;font-size:13px}#vl_root .vl-cpsc button.on{border-color:#4fc3f7;color:#7fd4ff;background:rgba(79,195,247,.12)}' +
+    '#vl_root .vl-cp{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-start;background:#121829;border:1px solid #263049;border-radius:12px;padding:10px 14px}#vl_root .vl-cppie{flex:0 1 520px;min-width:0;display:flex;justify-content:center}#vl_root .vl-cp.rk .vl-cpr{flex:1 1 480px}#vl_root .vl-cpsvg{display:block;max-width:100%;height:auto}#vl_root .vl-cpsvg [data-carp]{cursor:pointer}#vl_root .vl-cpr{flex:1 1 320px;min-width:0;container-type:inline-size}#vl_root .vl-cp.pit .vl-cppie{flex:1 1 100%;display:flex;justify-content:center}#vl_root .vl-cp.pit .vl-cpr{flex:1 1 100%}' +
+    '#vl_root .vl-cph{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}#vl_root .vl-cph b{font-size:18px}#vl_root .vl-cph small{color:#9aa4b8;font-size:14px}#vl_root .vl-cptg{display:inline-flex;border:1px solid #3a4766;border-radius:10px;overflow:hidden;margin:6px 0 8px}#vl_root .vl-cptg button{background:transparent;color:#c9d1e0;border:0;padding:6px 14px;font-size:15px;cursor:pointer}#vl_root .vl-cptg button.on{background:rgba(255,122,26,.16);color:#ff9a4a;box-shadow:inset 0 -2px #ff7a1a}#vl_root .vl-cptg button:disabled{color:#556;cursor:default}' +
+    '#vl_root .vl-cpt{display:flex;flex-direction:column;gap:2px}#vl_root .vl-cpl{display:grid;grid-template-columns:14px minmax(0,1fr) max-content max-content;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:17px;cursor:pointer}#vl_root .vl-cpl.on{background:#1b2440;box-shadow:inset 3px 0 #ff7a1a}#vl_root .vl-cpl i,#vl_root .vl-cpn i{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}#vl_root .vl-cpl b small{display:block;font-weight:500;font-size:13px;color:#9aa4b8}#vl_root .vl-cpl span,#vl_root .vl-cpl em{text-align:right;font-style:normal;color:#e8ecf4}#vl_root .vl-cpl em{color:#c9d1e0;min-width:42px}' +
+    '#vl_root .vl-cpk{display:grid;grid-template-columns:repeat(4,max-content);column-gap:6px;align-items:center;justify-content:start}#vl_root .vl-cpg{display:contents}#vl_root .vl-cpn{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 4px;border-top:1px solid #26304a;cursor:pointer;font-size:17px;flex-wrap:wrap}#vl_root .vl-cpg:first-child>*{border-top:0}#vl_root .vl-cpn small{color:#9aa4b8;font-size:14px}#vl_root .vl-cpg.on .vl-cpn b{color:#ff9a4a}' +
+    '#vl_root .vl-cpc{display:flex;align-items:center;gap:6px;background:#1a2236;border-radius:8px;padding:4px 10px 4px 4px;font-size:16px;white-space:nowrap;margin:4px 0}#vl_root .vl-cpc.em{background:none}#vl_root .vl-cpc.me{color:#ff9a4a;font-weight:800;box-shadow:inset 0 0 0 1px #ff7a1a}#vl_root .vl-cprb{border-radius:5px;padding:1px 6px;font-size:14px;background:#26304a;color:#e8ecf4}#vl_root .vl-cprb.m1{background:#ffd54a;color:#2a1f00}#vl_root .vl-cprb.m2{background:#c0c7d6;color:#1a1f2e}#vl_root .vl-cprb.m3{background:#e0975a;color:#2a1400}' +
+    '#vl_root .vl-cpb{color:#9aa4b8;font-size:13px;margin-top:6px}#vl_root .vl-cpme{margin-top:8px;font-size:15px;color:#ff9a4a}' +
+    '@container (max-width:440px){#vl_root .vl-cpk{grid-template-columns:repeat(3,minmax(0,1fr))}#vl_root .vl-cpn{grid-column:1/-1;padding:8px 4px 2px}#vl_root .vl-cpc{flex-direction:column;gap:2px;padding:4px;white-space:normal;text-align:center;word-break:break-all}#vl_root .vl-cpc:not(.em){border-top:0}}' +
     '#vl_root .vl-stg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #2b3550;border-radius:12px;overflow:hidden;margin:12px 0 4px;max-width:720px}#vl_root .vl-stg.s3{grid-template-columns:repeat(3,1fr);max-width:540px}#vl_root .vl-stg button{background:#141a2a;color:#e8ecf4;border:0;border-right:1px solid #2b3550;padding:8px 4px;font-weight:800;font-size:15px;cursor:pointer;line-height:1.3}#vl_root .vl-stg button:last-child{border-right:0}#vl_root .vl-stg button small{display:block;font-weight:600;font-size:12px;color:#9aa4b8}#vl_root .vl-stg button.on{background:#ff7a1a;color:#111}#vl_root .vl-stg button.on small{color:#3a1d00}#vl_root .vl-stg button.dim{color:#556;cursor:default}' +
     '#vl_root .vl-stgn{color:#9aa4b8;font-size:13px;margin:0 0 8px}#vl_root .vl-stgs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}#vl_root .vl-stgs button{background:#141a2a;border:1px solid #2b3550;border-radius:8px;color:#e8ecf4;padding:4px 12px;font-weight:700;font-size:14px;cursor:pointer}#vl_root .vl-stgs button.on{border-color:#ff7a1a;color:#ffb070}#vl_root .rs-flow .sd b{color:#8fe6b4}' +
     '#vl_root:not(.vl-lx) #vl_ttire,#vl_root.vl-pit #vl_ttire{display:none!important}#vl_tire .vl-ttop2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}#vl_tire .vl-ttop2 .h{font-size:20px;margin-right:6px}#vl_tire .vl-ttop2 .k{color:#9aa4b8;font-size:14px;margin-left:8px}#vl_tire .vl-ttop2 .pc{background:#141a2a;border:1.5px solid #ff7a1a;border-radius:999px;color:#fff;padding:4px 14px;font-weight:700;cursor:pointer}' +
@@ -5301,23 +5309,124 @@ window.__vlAuto = true;
     return d >= addDays(t, -(+p || 30));
   }
   /* ---- event results by stage: 🏁 final · 🏆 mains · ⏱ qualifying · 🌱 seeding (latest first) ---- */
-  var STG = [['fin', '🏁 최종'], ['main', '🏆 메인'], ['qual', '⏱ 예선'], ['seed', '🌱 시딩']], stgSub = {}, stgPk = null;
+  var STG = [['fin', '🏁 최종'], ['main', '🏆 메인'], ['qual', '⏱ 예선'], ['seed', '🌱 시딩'], ['car', '🚗 차량']], stgSub = {}, stgPk = null;
   function stgOf(sec) { sec = String(sec || ''); return /seed/i.test(sec) ? 'seed' : /main/i.test(sec) ? 'main' : /qual|round/i.test(sec) ? 'qual' : ''; }
   function rnum(n) { return +(String(n).match(/(\d+)/) || [0, 0])[1]; }
   /* one stage, seeding apart: seeding ranks by Top 3 to make the qualifying heats — it is not part of qualifying */
+  /* v3.2.74: 🚗 출전 차량 — per class (or every class) how many of each car (name suffix), a 3D pie, and [🚗 차종별 | 🏁 순위별] (each car's top 3) */
+  var CPCOL = ['#ff7a1a', '#4fc3f7', '#3ddc84', '#d27cff', '#ffd54a', '#ff5a8a', '#26c6da', '#a5d65a'], CPNONE = '#5d6884', carSel = {};
+  function cpShade(h, f) { var x = parseInt(h.slice(1), 16), c = [x >> 16 & 255, x >> 8 & 255, x & 255].map(function (v) { v = Math.max(0, Math.min(255, Math.round(v * f))); return (v < 16 ? '0' : '') + v.toString(16); }); return '#' + c.join(''); }
+  function cpCarKey(c) { return String(c || '').toUpperCase().replace(/\s+/g, ''); }
+  /* drivers of one class: { k, nm, car, rank } — rank = final (mains done) · A-main total · 예선 포인트 · the class list · latest 예선 round */
+  function cpClassRows(evId, o, cls, again) {
+    var ck = nmKey(cls), fc = o.classes.filter(function (c) { return nmKey(c.name) === ck; })[0], pt = (o.points || {})[ck], mu = (o.multi || {})[ck], D = {}, order = [];
+    var add = function (n) { var k = pKey(n); if (!k) return; var c = splitName(n).c; if (!D[k]) { D[k] = { k: k, nm: pName(n), car: c, rank: 0 }; order.push(k); } else if (!D[k].car && c) D[k].car = c; };
+    var rank = function (rows, f) { var any = false; rows.forEach(function (r, i) { var k = pKey(r.name); if (D[k] && !D[k].rank) { D[k].rank = +f(r, i) || 0; any = true; } }); return any; };
+    if (fc) fc.rows.forEach(function (r) { add(r.name); }); if (mu) mu.rows.forEach(function (r) { add(r.name); }); if (pt) pt.rows.forEach(function (r) { add(r.name); });
+    var qr = (o.ranks || []).filter(function (r) { return stgOf(r.name) === 'qual'; }).sort(function (a, b) { return rnum(b.name) - rnum(a.name); })[0], QL = null;
+    if (qr) { var rr = evX(evId, o, 'rk' + qr.name, qr.href, evParseRank, again); if (rr) { QL = rr.filter(function (r) { return !r.cls || nmKey(r.cls).indexOf(ck) === 0 || ck.indexOf(nmKey(r.cls)) === 0; }); QL.forEach(function (r) { add(r.name); }); } }
+    var fMain = fc && fc.rows.some(function (r) { return /main/i.test(r.race); }), basis = '';
+    if (fMain && rank(fc.rows, function (r) { return r.pos; })) basis = '최종 순위';
+    else if (mu && rank(mu.rows, function (r) { return r.pos; })) basis = 'A메인 합계';
+    else if (pt && rank(pt.rows, function (r) { return r.pos; })) basis = '예선 포인트';
+    else if (fc && rank(fc.rows, function (r) { return r.pos; })) basis = '순위';
+    else if (QL && rank(QL, function (r, i) { return i + 1; })) basis = rndKo(qr.name) + ' 순위';
+    return { rows: order.map(function (k) { return D[k]; }), basis: basis };
+  }
+  function cpClasses(o) { var L = []; o.classes.map(function (c) { return c.name; }).concat(Object.keys(o.points || {}).map(function (x) { return o.points[x].name || x; }), Object.keys(o.multi || {}).map(function (x) { return o.multi[x].name || x; })).forEach(function (c) { if (c && !L.some(function (x) { return nmKey(x) === nmKey(c); })) L.push(c); }); return L; }
+  /* slices: cars by count (≤ 8 colours: 7 + 기타 N종 when more), 차 이름 없음 grey at the end */
+  function cpSlices(rows) {
+    var C = {}, none = [];
+    rows.forEach(function (r) { var k = cpCarKey(r.car); if (!k) { none.push(r); return; } var c = C[k] = C[k] || { k: k, n: {}, rows: [] }; c.rows.push(r); c.n[r.car] = (c.n[r.car] || 0) + 1; });
+    var L = Object.keys(C).map(function (k) { var c = C[k]; c.nm = Object.keys(c.n).sort(function (a, b) { return c.n[b] - c.n[a]; })[0]; c.v = c.rows.length; return c; }).sort(function (a, b) { return b.v - a.v || (a.nm < b.nm ? -1 : 1); });
+    if (L.length > 8) { var rest = L.slice(7); L = L.slice(0, 7); L.push({ k: '~etc', nm: '기타 ' + rest.length + '종', v: rest.reduce(function (s, c) { return s + c.v; }, 0), rows: [].concat.apply([], rest.map(function (c) { return c.rows; })), sub: rest.map(function (c) { return c.nm + ' ' + c.v; }).join(' · ') }); }
+    L.forEach(function (c, i) { c.col = CPCOL[i % 8]; });
+    if (none.length) L.push({ k: '~none', nm: '차 이름 없음', v: none.length, rows: none, col: CPNONE });
+    return L;
+  }
+  function cpPie(S, selK, small) {
+    var W = small ? 300 : 520, H = small ? 196 : 310, cx = W / 2, cy = small ? 82 : 132, rx = small ? 132 : 148, ry = small ? 72 : 84, dep = small ? 22 : 30, fs = small ? 15 : 14;
+    var tot = S.reduce(function (s, c) { return s + c.v; }, 0), PI = Math.PI, f1 = function (v) { return v.toFixed(1); };
+    var s = '<svg class="vl-cpsvg" viewBox="0 0 ' + W + ' ' + H + '" style="width:' + W + 'px"><defs>' + S.map(function (c, i) { return '<linearGradient id="vlcpg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + cpShade(c.col, 1.15) + '"/><stop offset="1" stop-color="' + cpShade(c.col, .85) + '"/></linearGradient>'; }).join('') +
+      '<radialGradient id="vlcpgl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="vlcpsh"><feGaussianBlur stdDeviation="8"/></filter></defs>' +
+      '<ellipse cx="' + cx + '" cy="' + (cy + dep + 12) + '" rx="' + (rx + 8) + '" ry="' + (ry + 6) + '" fill="#000" opacity=".5" filter="url(#vlcpsh)"/>';
+    var a0 = -PI / 2, SL = S.map(function (c, i) { var a1 = a0 + 2 * PI * c.v / tot, mid = (a0 + a1) / 2, off = c.k === selK && S.length > 1 ? (small ? 10 : 14) : 0, x = { i: i, c: c, a0: a0, a1: a1, mid: mid, ox: off * Math.cos(mid), oy: off * Math.sin(mid) * ry / rx }; a0 = a1; return x; });
+    var P = function (a, x) { return [cx + x.ox + rx * Math.cos(a), cy + x.oy + ry * Math.sin(a)]; };
+    SL.slice().sort(function (a, b) { return Math.sin(a.mid) - Math.sin(b.mid); }).forEach(function (x) {
+      [0, 2 * PI, -2 * PI].forEach(function (k) {
+        var s0 = Math.max(x.a0 + k, 0), s1 = Math.min(x.a1 + k, PI); if (s1 <= s0) return; var pts = [];
+        for (var t = 0; t <= 24; t++) pts.push(P(s0 + (s1 - s0) * t / 24, x));
+        s += '<path data-carp="' + esc(x.c.k) + '" d="M' + pts.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (p) { return f1(p[0]) + ' ' + f1(p[1] + dep); }).join(' L') + ' Z" fill="' + cpShade(x.c.col, .62) + '" stroke="#0b0f1a" stroke-width=".6"/>';
+      });
+      if (x.ox || x.oy) [x.a0, x.a1].forEach(function (a) { var p = P(a, x); s += '<path d="M' + f1(cx + x.ox) + ' ' + f1(cy + x.oy) + ' L' + f1(p[0]) + ' ' + f1(p[1]) + ' L' + f1(p[0]) + ' ' + f1(p[1] + dep) + ' L' + f1(cx + x.ox) + ' ' + f1(cy + x.oy + dep) + ' Z" fill="' + cpShade(x.c.col, .5) + '"/>'; });
+    });
+    SL.forEach(function (x) {
+      if (S.length === 1) { s += '<ellipse data-carp="' + esc(x.c.k) + '" cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#vlcpg0)" stroke="#0b0f1a" stroke-width="1.2"/>'; return; }
+      var p0 = P(x.a0, x), p1 = P(x.a1, x);
+      s += '<path data-carp="' + esc(x.c.k) + '" d="M' + f1(cx + x.ox) + ' ' + f1(cy + x.oy) + ' L' + f1(p0[0]) + ' ' + f1(p0[1]) + ' A' + rx + ' ' + ry + ' 0 ' + (x.a1 - x.a0 > PI ? 1 : 0) + ' 1 ' + f1(p1[0]) + ' ' + f1(p1[1]) + ' Z" fill="url(#vlcpg' + x.i + ')" stroke="#0b0f1a" stroke-width="1.2"/>';
+    });
+    s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#vlcpgl)" pointer-events="none"/>';
+    var outs = [];
+    SL.forEach(function (x) {
+      var pct = Math.round(100 * x.c.v / tot), ang = (x.a1 - x.a0) * 180 / PI, tw = Math.max(x.c.nm.length * fs * .62, 34), px = cx + x.ox + rx * .6 * Math.cos(x.mid), py = cy + x.oy + ry * .6 * Math.sin(x.mid);
+      if (S.length === 1) { px = cx; py = cy; }
+      if (ang >= (small ? 55 : 40) && tw <= rx * .9) s += '<text x="' + f1(px) + '" y="' + f1(py - 2) + '" font-size="' + fs + '" font-weight="900" fill="#0b0f1a" text-anchor="middle" pointer-events="none">' + esc(x.c.nm) + '</text><text x="' + f1(px) + '" y="' + f1(py + fs + 1) + '" font-size="' + (fs - 1) + '" font-weight="700" fill="#0b0f1a" text-anchor="middle" opacity=".8" pointer-events="none">' + pct + '%</text>';
+      else if (!small) outs.push({ x: x, pct: pct });   /* phone: no room outside — the table below names it */
+    });
+    [1, -1].forEach(function (side) {
+      var L = outs.filter(function (o) { return (Math.cos(o.x.mid) >= 0) === (side > 0); }).sort(function (a, b) { return Math.sin(a.x.mid) - Math.sin(b.x.mid); }), ys = [];
+      L.forEach(function (o) {
+        var x = o.x, ex = cx + x.ox + rx * Math.cos(x.mid), ey = cy + x.oy + ry * Math.sin(x.mid) + (Math.sin(x.mid) > 0 ? dep / 2 : 0), ty = Math.max(fs, cy + (ry + 26) * Math.sin(x.mid));
+        while (ys.some(function (q) { return Math.abs(ty - q) < fs + 6; })) ty += fs + 6; ys.push(ty);
+        var tx = cx + side * (rx + (small ? 26 : 34)), lc = x.c.k === '~none' ? '#8a93a8' : x.c.col;
+        s += '<polyline points="' + f1(ex) + ',' + f1(ey) + ' ' + f1(cx + side * (rx + (small ? 14 : 22))) + ',' + f1(ty) + ' ' + f1(tx) + ',' + f1(ty) + '" fill="none" stroke="' + lc + '" stroke-width="1.5"/><circle cx="' + f1(ex) + '" cy="' + f1(ey) + '" r="2.5" fill="#e8ecf4"/>' +
+          '<text x="' + f1(tx + side * 4) + '" y="' + f1(ty + 5) + '" font-size="' + fs + '" font-weight="800" fill="#e8ecf4" text-anchor="' + (side > 0 ? 'start' : 'end') + '" data-carp="' + esc(x.c.k) + '">' + esc(x.c.nm) + ' <tspan fill="#9aa4b8" font-weight="600">' + o.pct + '%</tspan></text>';
+      });
+    });
+    return s + '</svg>';
+  }
+  function cpHas(o) { return cpClasses(o).some(function (c) { return (o.classes.filter(function (x) { return nmKey(x.name) === nmKey(c); })[0] || { rows: [] }).rows.concat(((o.points || {})[nmKey(c)] || { rows: [] }).rows, ((o.multi || {})[nmKey(c)] || { rows: [] }).rows).some(function (r) { return !!splitName(r.name).c; }); }); }
+  function cpClassHas(o, cls) { var ck = nmKey(cls); return (o.classes.filter(function (x) { return nmKey(x.name) === ck; })[0] || { rows: [] }).rows.concat(((o.points || {})[ck] || { rows: [] }).rows, ((o.multi || {})[ck] || { rows: [] }).rows).some(function (r) { return !!splitName(r.name).c; }); }
+  function cpView(A) {
+    var o = A.o, all = !!cfg.carAll, me = A.me, mk = me ? pKey(me) : '', rows = [], basis = '', nCls = 0;
+    if (all) cpClasses(o).forEach(function (c) { if (!cpClassHas(o, c)) return; nCls++; rows = rows.concat(cpClassRows(A.evId, o, c, A.again).rows); });
+    else { var R = cpClassRows(A.evId, o, A.cls, A.again); rows = R.rows; basis = R.basis; }
+    if (!rows.length) return '<div class="vl-pnone">차 정보가 없어요</div>';
+    var S = cpSlices(rows), ctx = A.evId + '|' + (all ? '*' : nmKey(A.cls)), myR = me ? rows.filter(function (r) { return r.k === mk; })[0] : null;
+    var mySl = myR ? S.filter(function (c) { return c.rows.indexOf(myR) >= 0; })[0] : null;
+    var selK = carSel[ctx] !== undefined ? carSel[ctx] : (mySl ? mySl.k : S[0].k), sel = S.filter(function (c) { return c.k === selK; })[0];
+    var tb = all ? 'car' : (cfg.carTb === 'rank' && basis ? 'rank' : 'car'), tot = rows.length, named = S.filter(function (c) { return c.k !== '~none'; }).reduce(function (s, c) { return s + (c.k === '~etc' ? c.sub.split(' · ').length : 1); }, 0);
+    var h = '<div data-cpx="' + esc(ctx) + '"><div class="vl-cpsc"><button data-carsc="0" class="' + (all ? '' : 'on') + '">' + esc(A.cls) + ' <small>' + (all ? '' : tot + '대') + '</small></button><button data-carsc="1" class="' + (all ? 'on' : '') + '">전체 클래스' + (all ? ' <small>' + tot + '대</small>' : '') + '</button></div>';
+    h += '<div class="vl-cp' + (A.pit ? ' pit' : '') + (tb === 'rank' ? ' rk' : '') + '"><div class="vl-cppie">' + cpPie(S, selK, A.pit) + '</div><div class="vl-cpr"><div class="vl-cph"><b>' + esc(all ? '전체 클래스' : A.cls) + '</b><small>' + tot + '대 · 차 ' + named + '종류' + (all ? ' · ' + nCls + '개 클래스' : '') + '</small></div>';
+    if (!all) h += '<div class="vl-cptg">' + (basis ? '' : '') + '<button data-cartb="car" class="' + (tb === 'car' ? 'on' : '') + '">🚗 차종별</button><button data-cartb="rank" class="' + (tb === 'rank' ? 'on' : '') + '"' + (basis ? '' : ' disabled') + '>🏁 순위별</button></div>';
+    var medal = function (r) { return r >= 1 && r <= 3 ? ' m' + r : ''; };
+    if (tb === 'car') h += '<div class="vl-cpt">' + S.map(function (c) { return '<div class="vl-cpl' + (c.k === selK ? ' on' : '') + '" data-carp="' + esc(c.k) + '"><i style="background:' + c.col + '"></i><b>' + esc(c.nm) + (mySl === c ? ' <span class="vl-mk">🏎</span>' : '') + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + '</b><span>' + c.v + '대</span><em>' + Math.round(100 * c.v / tot) + '%</em></div>'; }).join('') + '</div>';
+    else {
+      var G = sel ? [sel].concat(S.filter(function (c) { return c !== sel; })) : S;
+      h += '<div class="vl-cpk">' + G.map(function (c) {
+        var top = c.rows.filter(function (r) { return r.rank > 0; }).sort(function (a, b) { return a.rank - b.rank; }).slice(0, 3);
+        return '<div class="vl-cpg' + (c === sel ? ' on' : '') + '"><div class="vl-cpn" data-carp="' + esc(c.k) + '"><i style="background:' + c.col + '"></i><b>' + esc(c.nm) + '</b><small>' + c.v + '대</small></div>' +
+          [0, 1, 2].map(function (j) { var r = top[j]; return r ? '<div class="vl-cpc' + (r.k === mk ? ' me' : '') + '"><b class="vl-cprb' + medal(r.rank) + '">' + r.rank + '위</b><span>' + esc(r.nm) + (r.k === mk ? ' <span class="vl-mk">🏎</span>' : '') + '</span></div>' : '<div class="vl-cpc em"></div>'; }).join('') + '</div>';
+      }).join('') + '</div><div class="vl-cpb">순위 = ' + esc(basis) + ' · 차마다 상위 3명</div>';
+    }
+    if (myR) h += '<div class="vl-cpme"><span class="vl-mk">🏎</span> ' + esc(myR.nm) + ' = ' + esc(myR.car || '차 이름 없음') + (mySl ? ' (같은 차 ' + mySl.v + '대' + (myR.rank && !all ? ' · ' + myR.rank + '위' : '') + ')' : '') + '</div>';
+    return h + '</div></div></div>';
+  }
   function resStages(A) {
     var o = A.o, ck = nmKey(A.cls), rk = o.ranks || [];
     var qr = rk.filter(function (r) { return stgOf(r.name) === 'qual'; }).sort(function (a, b) { return rnum(a.name) - rnum(b.name); });
     var sr = rk.filter(function (r) { return stgOf(r.name) === 'seed'; }).sort(function (a, b) { return rnum(a.name) - rnum(b.name); });
     var cm = evClassMains(o, A.cls);
-    var av = { fin: !!A.finT, main: cm.length > 0 || !!A.mainT, qual: qr.length > 0 || !!A.ptsT, seed: sr.length > 0 };
-    if (!av.fin && !av.main && !av.qual && !av.seed) return '<div class="vl-pnone">이 클래스의 결과가 아직 없어요</div>';
+    var av = { fin: !!A.finT, main: cm.length > 0 || !!A.mainT, qual: qr.length > 0 || !!A.ptsT, seed: sr.length > 0, car: false };
+    try { av.car = cpClassHas(o, A.cls) || (!!cfg.carAll && cpHas(o)); } catch (e) {}
+    if (!av.fin && !av.main && !av.qual && !av.seed && !av.car) return '<div class="vl-pnone">이 클래스의 결과가 아직 없어요</div>';
     /* a picked tab stays (any event); a live event opens on the stage running now (the latest one with results) */
     var want = stgPk && (!A.live || stgPk.ev === A.evId) ? stgPk.k : '';
-    var cur = av[want] ? want : STG.map(function (x) { return x[0]; }).filter(function (k) { return av[k] && !(k === 'fin' && A.finWait); })[0] || STG.map(function (x) { return x[0]; }).filter(function (k) { return av[k]; })[0];
+    var cur = av[want] ? want : STG.map(function (x) { return x[0]; }).filter(function (k) { return av[k] && k !== 'car' && !(k === 'fin' && A.finWait); })[0] || STG.map(function (x) { return x[0]; }).filter(function (k) { return av[k]; })[0];
     var muLs = A.mu ? Object.keys(A.muL || { A: 1 }).sort() : [];
     var sm = { main: muLs.length ? muLs.join(' · ') : cm.length ? cm.slice(0, 3).map(function (r) { return mainKo(r.label).replace(/메인$/, ''); }).reverse().join(' · ') + (cm.length > 3 ? ' …' : '') : '', qual: (A.ptsT ? '포인트' + (qr.length ? ' · ' : '') : '') + qr.map(function (r) { return 'R' + rnum(r.name); }).join(' · '), seed: sr.map(function (r) { return 'R' + rnum(r.name); }).join(' · ') };
-    var h = '<div class="vl-stg' + (av.seed ? '' : ' s3') + '">' + STG.filter(function (x) { return x[0] !== 'seed' || av.seed; }).map(function (x) {
+    var stgL = STG.filter(function (x) { return (x[0] !== 'seed' || av.seed) && (x[0] !== 'car' || av.car); });
+    var h = '<div class="vl-stg' + (av.seed ? '' : ' s3') + '" style="grid-template-columns:repeat(' + stgL.length + ',1fr);max-width:' + (stgL.length * 180) + 'px">' + stgL.map(function (x) {
       return '<button data-stg="' + x[0] + '" class="' + (x[0] === cur ? 'on' : '') + (av[x[0]] ? '' : ' dim') + '"' + (av[x[0]] ? '' : ' disabled') + '>' + x[1] + (sm[x[0]] && !A.pit ? '<small>' + esc(sm[x[0]]) + '</small>' : '') + '</button>';
     }).join('') + '</div>';
     if (!A.pit) h += '<div class="vl-stgn">← 최근 · 시간 순서</div>';
@@ -5335,7 +5444,8 @@ window.__vlAuto = true;
       return '<div class="px-sw"><table class="vl-lt rs-t"><thead><tr><th>#</th><th>선수</th>' + (seed ? '<th>Top 3</th><th>베스트</th>' : '<th>랩/시간</th><th>Top 3</th>') + (A.pit ? '' : (seed ? '<th>랩/시간</th>' : '<th>베스트</th>') + '<th>히트</th>') + '</tr></thead><tbody>' +
         L.map(function (r, i) { return '<tr' + mark(r.name) + '><td>' + (i + 1) + '</td><td>' + who(r.name) + '</td>' + (seed ? '<td><b>' + esc(r.t3 || '-') + '</b></td><td>' + esc(r.fast || '-') + '</td>' : '<td><b>' + esc(r.lt || '-') + '</b></td><td>' + esc(r.t3 || '-') + '</td>') + (A.pit ? '' : (seed ? '<td>' + esc(r.lt || '-') + '</td>' : '<td>' + esc(r.fast || '-') + '</td>') + '<td>' + esc(r.heat || '') + '</td>') + '</tr>'; }).join('') + '</tbody></table></div>';
     };
-    if (me && cur !== 'fin' && A.clsAll && A.clsAll.length) h += myRacesH(A.evId, o, A.cls, A.clsAll, me, A.pit, A.again, cur);
+    if (me && cur !== 'fin' && cur !== 'car' && A.clsAll && A.clsAll.length) h += myRacesH(A.evId, o, A.cls, A.clsAll, me, A.pit, A.again, cur);
+    if (cur === 'car') { try { h += cpView(A); } catch (e) { h += '<div class="vl-pnone">차 그래프를 그리지 못했어요</div>'; } return h; }
     if (cur === 'fin') h += A.finT;
     else if (cur === 'main') {
       var LM = [], defM = '';
@@ -5851,6 +5961,13 @@ window.__vlAuto = true;
   var myRfWant = 0;   /* v3.2.70: 1 = a tap on 결과 (read again if ≥ 10 s old) · 2 = 🔄 (now) — replaces the 30 s timer */
   $('vl_rb').addEventListener('click', function (e) { var x = e.target.closest && e.target.closest('[data-holdx]'); if (!x) return; hold.skip = sessId(SC()); renderRaceBoard(true); });
   ['vl_res', 'vl_my'].forEach(function (id) { $(id).addEventListener('click', function (e) {
+    var cb = e.target.closest && e.target.closest('[data-carp],[data-cartb],[data-carsc]');
+    if (cb && !cb.disabled) {
+      if (cb.hasAttribute('data-carsc')) { cfg.carAll = cb.getAttribute('data-carsc') === '1'; save(); }
+      else if (cb.hasAttribute('data-cartb')) { cfg.carTb = cb.getAttribute('data-cartb'); save(); }
+      else { var px = cb.closest('[data-cpx]'); if (px) carSel[px.getAttribute('data-cpx')] = cb.getAttribute('data-carp'); }
+      e.stopPropagation(); if (id === 'vl_res') renderRes(); else renderMy(); return;
+    }
     var b = e.target.closest && e.target.closest('[data-stg],[data-stgs]'); if (!b || b.disabled) return;
     if (b.hasAttribute('data-stg')) stgPk = { k: b.getAttribute('data-stg'), ev: id === 'vl_res' ? ev.sel : myDet }; else stgSub[b.getAttribute('data-ctx')] = b.getAttribute('data-stgs');
     e.stopPropagation(); if (id === 'vl_res') renderRes(); else renderMy();
