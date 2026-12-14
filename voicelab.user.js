@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.75
+// @version      3.2.76
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 159;   /* = VER below */
-  /* var VER = 159; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 160;   /* = VER below */
+  /* var VER = 160; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.75';
+  var VERSION = '3.2.76';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -597,7 +597,7 @@ window.__vlAuto = true;
     '#vl_root .vl-cp{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-start;background:#121829;border:1px solid #263049;border-radius:12px;padding:10px 14px}#vl_root .vl-cppie{flex:0 1 520px;min-width:0;display:flex;justify-content:center}#vl_root .vl-cp.rk .vl-cpr{flex:1 1 480px}#vl_root .vl-cpsvg{display:block;max-width:100%;height:auto}#vl_root .vl-cpsvg [data-carp]{cursor:pointer}#vl_root .vl-cpr{flex:1 1 320px;min-width:0;container-type:inline-size}#vl_root .vl-cp.pit .vl-cppie{flex:1 1 100%;display:flex;justify-content:center}#vl_root .vl-cp.pit .vl-cpr{flex:1 1 100%}' +
     '#vl_root .vl-cph{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}#vl_root .vl-cph b{font-size:18px}#vl_root .vl-cph small{color:#9aa4b8;font-size:14px}#vl_root .vl-cptg{display:inline-flex;border:1px solid #3a4766;border-radius:10px;overflow:hidden;margin:6px 0 8px}#vl_root .vl-cptg button{background:transparent;color:#c9d1e0;border:0;padding:6px 14px;font-size:15px;cursor:pointer}#vl_root .vl-cptg button.on{background:rgba(255,122,26,.16);color:#ff9a4a;box-shadow:inset 0 -2px #ff7a1a}#vl_root .vl-cptg button:disabled{color:#556;cursor:default}' +
     '#vl_root .vl-cpt{display:flex;flex-direction:column;gap:2px}#vl_root .vl-cpl{display:grid;grid-template-columns:14px minmax(0,1fr) max-content max-content;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:17px;cursor:pointer}#vl_root .vl-cpl.on{background:#1b2440;box-shadow:inset 3px 0 #ff7a1a}#vl_root .vl-cpl i,#vl_root .vl-cpn i{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}#vl_root .vl-cpl b small{display:block;font-weight:500;font-size:13px;color:#9aa4b8}#vl_root .vl-cpl span,#vl_root .vl-cpl em{text-align:right;font-style:normal;color:#e8ecf4}#vl_root .vl-cpl em{color:#c9d1e0;min-width:42px}' +
-    '#vl_root .vl-cpk{display:grid;grid-template-columns:repeat(4,max-content);column-gap:6px;align-items:center;justify-content:start}#vl_root .vl-cpg{display:contents}#vl_root .vl-cpn{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 4px;border-top:1px solid #26304a;cursor:pointer;font-size:17px;flex-wrap:wrap}#vl_root .vl-cpg:first-child>*{border-top:0}#vl_root .vl-cpw{margin-top:8px;font-size:15px;color:#c9d1e0;line-height:1.6}#vl_root .vl-cpw i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}#vl_root .vl-cpw b{color:#e8ecf4}#vl_root .vl-cpw .me{color:#ff9a4a;font-weight:800}#vl_root .vl-cpg.on .vl-cpn small{color:#ff9a4a}#vl_root .vl-cpn small{color:#9aa4b8;font-size:14px}#vl_root .vl-cpg.on .vl-cpn b{color:#ff9a4a}' +
+    '#vl_root .vl-cpk{display:grid;grid-template-columns:repeat(4,max-content);column-gap:6px;align-items:center;justify-content:start}#vl_root .vl-cpg{display:contents}#vl_root .vl-cpn{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 4px;border-top:1px solid #26304a;cursor:pointer;font-size:17px;flex-wrap:wrap}#vl_root .vl-cpg:first-child>*{border-top:0}#vl_root .vl-cpleg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:2px;font-size:15px;font-weight:800;color:#e8ecf4}#vl_root .vl-cpleg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer}#vl_root .vl-cpleg i{width:12px;height:12px;border-radius:3px}#vl_root .vl-cpleg em{font-style:normal;font-weight:600;color:#9aa4b8}#vl_root .vl-cp.pit .vl-cppie{flex-direction:column;align-items:center}#vl_root .vl-cpw{margin-top:8px;font-size:15px;color:#c9d1e0;line-height:1.6}#vl_root .vl-cpw i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}#vl_root .vl-cpw b{color:#e8ecf4}#vl_root .vl-cpw .me{color:#ff9a4a;font-weight:800}#vl_root .vl-cpg.on .vl-cpn small{color:#ff9a4a}#vl_root .vl-cpn small{color:#9aa4b8;font-size:14px}#vl_root .vl-cpg.on .vl-cpn b{color:#ff9a4a}' +
     '#vl_root .vl-cpc{display:flex;align-items:center;gap:6px;background:#1a2236;border-radius:8px;padding:4px 10px 4px 4px;font-size:16px;white-space:nowrap;margin:4px 0}#vl_root .vl-cpc.em{background:none}#vl_root .vl-cpc.me{color:#ff9a4a;font-weight:800;box-shadow:inset 0 0 0 1px #ff7a1a}#vl_root .vl-cprb{border-radius:5px;padding:1px 6px;font-size:14px;background:#26304a;color:#e8ecf4}#vl_root .vl-cprb.m1{background:#ffd54a;color:#2a1f00}#vl_root .vl-cprb.m2{background:#c0c7d6;color:#1a1f2e}#vl_root .vl-cprb.m3{background:#e0975a;color:#2a1400}' +
     '#vl_root .vl-cpb{color:#9aa4b8;font-size:13px;margin-top:6px}#vl_root .vl-cpme{margin-top:8px;font-size:15px;color:#ff9a4a}' +
     '@container (max-width:440px){#vl_root .vl-cpk{grid-template-columns:repeat(3,minmax(0,1fr))}#vl_root .vl-cpn{grid-column:1/-1;padding:8px 4px 2px}#vl_root .vl-cpc{flex-direction:column;gap:2px;padding:4px;white-space:normal;text-align:center;word-break:break-all}#vl_root .vl-cpc:not(.em){border-top:0}}' +
@@ -5345,9 +5345,16 @@ window.__vlAuto = true;
     return L;
   }
   function cpPie(S, selK, small) {
-    var W = small ? 300 : 520, H = small ? 196 : 310, cx = W / 2, cy = small ? 82 : 132, rx = small ? 132 : 148, ry = small ? 72 : 84, dep = small ? 22 : 30, fs = small ? 15 : 14;
-    var tot = S.reduce(function (s, c) { return s + c.v; }, 0), PI = Math.PI, f1 = function (v) { return v.toFixed(1); };
-    var s = '<svg class="vl-cpsvg" viewBox="0 0 ' + W + ' ' + H + '" style="width:' + W + 'px"><defs>' + S.map(function (c, i) { return '<linearGradient id="vlcpg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + cpShade(c.col, 1.15) + '"/><stop offset="1" stop-color="' + cpShade(c.col, .85) + '"/></linearGradient>'; }).join('') +
+    /* v3.2.76: phone — lines to the names like PC when the pie stays big enough (radius ≥ 70), else the names in a row under the pie */
+    var lineOK = !small, W = 520, H = 310, cx, cy = 132, rx = 148, ry = 84, dep = 30, fs = 14;
+    if (small) {
+      var pw = Math.max(240, Math.min(440, (window.innerWidth || 320) - 58)), ra = Math.min(120, pw / 2 - 26 - Math.max.apply(null, S.map(function (c) { return c.nm.length * 8.6; })));
+      if (ra >= 70) { lineOK = true; W = pw; H = 240; cy = 100; rx = ra; ry = ra * .58; dep = 16; }
+      else { W = Math.min(300, pw + 4); rx = W / 2 - 18; ry = rx * .55; cy = ry + 10; dep = 22; H = Math.round(cy + ry + dep + 22); fs = 15; }
+    }
+    cx = W / 2;
+    var leg = [], two = small && lineOK, tot = S.reduce(function (s, c) { return s + c.v; }, 0), PI = Math.PI, f1 = function (v) { return v.toFixed(1); };
+    var s = '<svg class="vl-cpsvg" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:' + W + 'px"><defs>' + S.map(function (c, i) { return '<linearGradient id="vlcpg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + cpShade(c.col, 1.15) + '"/><stop offset="1" stop-color="' + cpShade(c.col, .85) + '"/></linearGradient>'; }).join('') +
       '<radialGradient id="vlcpgl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="vlcpsh"><feGaussianBlur stdDeviation="8"/></filter></defs>' +
       '<ellipse cx="' + cx + '" cy="' + (cy + dep + 12) + '" rx="' + (rx + 8) + '" ry="' + (ry + 6) + '" fill="#000" opacity=".5" filter="url(#vlcpsh)"/>';
     var a0 = -PI / 2, SL = S.map(function (c, i) { var a1 = a0 + 2 * PI * c.v / tot, mid = (a0 + a1) / 2, off = c.k === selK && S.length > 1 ? (small ? 10 : 14) : 0, x = { i: i, c: c, a0: a0, a1: a1, mid: mid, ox: off * Math.cos(mid), oy: off * Math.sin(mid) * ry / rx }; a0 = a1; return x; });
@@ -5371,18 +5378,19 @@ window.__vlAuto = true;
       var pct = Math.round(100 * x.c.v / tot), ang = (x.a1 - x.a0) * 180 / PI, tw = Math.max(x.c.nm.length * fs * .62, 34), px = cx + x.ox + rx * .6 * Math.cos(x.mid), py = cy + x.oy + ry * .6 * Math.sin(x.mid);
       if (S.length === 1) { px = cx; py = cy; }
       if (ang >= (small ? 55 : 40) && tw <= rx * .9) s += '<text x="' + f1(px) + '" y="' + f1(py - 2) + '" font-size="' + fs + '" font-weight="900" fill="#0b0f1a" text-anchor="middle" pointer-events="none">' + esc(x.c.nm) + '</text><text x="' + f1(px) + '" y="' + f1(py + fs + 1) + '" font-size="' + (fs - 1) + '" font-weight="700" fill="#0b0f1a" text-anchor="middle" opacity=".8" pointer-events="none">' + pct + '%</text>';
-      else if (!small) outs.push({ x: x, pct: pct });   /* phone: no room outside — the table below names it */
+      else if (lineOK) outs.push({ x: x, pct: pct }); else leg.push(x.c, pct);
     });
     [1, -1].forEach(function (side) {
       var L = outs.filter(function (o) { return (Math.cos(o.x.mid) >= 0) === (side > 0); }).sort(function (a, b) { return Math.sin(a.x.mid) - Math.sin(b.x.mid); }), ys = [];
       L.forEach(function (o) {
         var x = o.x, ex = cx + x.ox + rx * Math.cos(x.mid), ey = cy + x.oy + ry * Math.sin(x.mid) + (Math.sin(x.mid) > 0 ? dep / 2 : 0), ty = Math.max(fs, cy + (ry + 26) * Math.sin(x.mid));
-        while (ys.some(function (q) { return Math.abs(ty - q) < fs + 6; })) ty += fs + 6; ys.push(ty);
-        var tx = cx + side * (rx + (small ? 26 : 34)), lc = x.c.k === '~none' ? '#8a93a8' : x.c.col;
-        s += '<polyline points="' + f1(ex) + ',' + f1(ey) + ' ' + f1(cx + side * (rx + (small ? 14 : 22))) + ',' + f1(ty) + ' ' + f1(tx) + ',' + f1(ty) + '" fill="none" stroke="' + lc + '" stroke-width="1.5"/><circle cx="' + f1(ex) + '" cy="' + f1(ey) + '" r="2.5" fill="#e8ecf4"/>' +
-          '<text x="' + f1(tx + side * 4) + '" y="' + f1(ty + 5) + '" font-size="' + fs + '" font-weight="800" fill="#e8ecf4" text-anchor="' + (side > 0 ? 'start' : 'end') + '" data-carp="' + esc(x.c.k) + '">' + esc(x.c.nm) + ' <tspan fill="#9aa4b8" font-weight="600">' + o.pct + '%</tspan></text>';
+        while (ys.some(function (q) { return Math.abs(ty - q) < (two ? 2 * fs + 6 : fs + 6); })) ty += two ? 2 * fs + 6 : fs + 6; ys.push(ty);
+        var tx = cx + side * (rx + (two ? 16 : 34)), lc = x.c.k === '~none' ? '#8a93a8' : x.c.col;
+        s += '<polyline points="' + f1(ex) + ',' + f1(ey) + ' ' + f1(cx + side * (rx + (two ? 8 : 22))) + ',' + f1(ty) + ' ' + f1(tx) + ',' + f1(ty) + '" fill="none" stroke="' + lc + '" stroke-width="1.5"/><circle cx="' + f1(ex) + '" cy="' + f1(ey) + '" r="2.5" fill="#e8ecf4"/>' +
+          '<text x="' + f1(tx + side * 4) + '" y="' + f1(ty + 5) + '" font-size="' + fs + '" font-weight="800" fill="#e8ecf4" text-anchor="' + (side > 0 ? 'start' : 'end') + '" data-carp="' + esc(x.c.k) + '">' + esc(x.c.nm) + (two ? '<tspan x="' + f1(tx + side * 4) + '" dy="' + (fs + 2) + '"' : ' <tspan') + ' fill="#9aa4b8" font-weight="600">' + o.pct + '%</tspan></text>';
       });
     });
+    if (leg.length) { var lg = ''; for (var q = 0; q < leg.length; q += 2) lg += '<span data-carp="' + esc(leg[q].k) + '"><i style="background:' + leg[q].col + '"></i>' + esc(leg[q].nm) + ' <em>' + leg[q + 1] + '%</em></span>'; return s + '</svg><div class="vl-cpleg">' + lg + '</div>'; }
     return s + '</svg>';
   }
   function cpHas(o) { return cpClasses(o).some(function (c) { return (o.classes.filter(function (x) { return nmKey(x.name) === nmKey(c); })[0] || { rows: [] }).rows.concat(((o.points || {})[nmKey(c)] || { rows: [] }).rows, ((o.multi || {})[nmKey(c)] || { rows: [] }).rows).some(function (r) { return !!splitName(r.name).c; }); }); }
