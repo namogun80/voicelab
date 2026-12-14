@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 156;   /* = VER below */
-  /* var VER = 156; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 157;   /* = VER below */
+  /* var VER = 157; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.72';
+  var VERSION = '3.2.73';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -717,7 +717,7 @@
     '#vl_root.vl-pit #vl_lxl .px-seg{margin:6px 0 8px}.pi-new{background:#12301f;border:1px solid #3ddc84;border-radius:10px;padding:7px 9px;font-size:14px;color:#c8f5d8;margin:4px 0 6px;cursor:pointer}';
 
   css.textContent +=
-    '#vl_ovt{display:none;flex:1 1 0;min-width:0;align-self:stretch;flex-direction:column;justify-content:center;gap:3px;margin:0 14px;padding:2px 12px;border-left:1px solid #2a3350;border-right:1px solid #2a3350;font-size:15px;color:#dfe4ee;white-space:nowrap;overflow:hidden;height:96px;box-sizing:border-box}' +
+    '#vl_ovt{display:none;flex:1 1 0;min-width:0;align-self:stretch;flex-direction:column;justify-content:center;gap:3px;margin:0 14px;padding:2px 12px;border-left:1px solid #2a3350;border-right:1px solid #2a3350;font-size:15px;color:#dfe4ee;white-space:nowrap;overflow:hidden;box-sizing:border-box;position:relative;min-height:148px}#vl_ovt .ov-in{position:absolute;left:12px;right:12px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;overflow:hidden}' +
     '#vl_ovt .ov-h{font-size:13px;color:#9aa4b8}#vl_ovt .ov-g{display:grid;grid-template-columns:auto auto minmax(0,max-content) auto auto minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:center;min-width:0}#vl_ovt .ov-r{display:contents}#vl_ovt .ov-g>.ov-r>*{height:22px;display:flex;align-items:center;min-width:0}#vl_ovt .ov-c,#vl_ovt .ov-b{gap:3px}#vl_ovt .ov-a{color:#9aa4b8}#vl_ovt .ov-l{color:#9aa4b8;min-width:34px}#vl_ovt .ov-n{color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block!important;line-height:22px}#vl_ovt .ov-r .vl-cn{margin:0}' +
     '#vl_ovt .ov-p{white-space:nowrap}#vl_ovt .ov-p em{font-style:normal;color:#3ddc84;font-weight:800}#vl_ovt .ov-b{color:#9aa4b8;display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;min-width:0}#vl_ovt .ov-bn{color:#b8c0d0;font-size:14px;margin:0 3px 0 1px}' +
     '#vl_ovt .ov-r.mine .ov-n{color:#ffb070}#vl_ovt .ov-r.new .ov-l{box-shadow:inset 3px 0 #3ddc84;padding-left:6px}#vl_ovt .ov-e{color:#9aa4b8;line-height:22px}' +
@@ -896,7 +896,7 @@
     '<div id="vl_cols"></div>' +
     '<div style="display:flex;gap:6px;margin:6px 0 4px"><button class="pb2" id="vl_colreset">기본 순서로</button></div></details>' +
     '<label class="ck" style="margin:2px 0 8px"><input type="checkbox" id="vl_lxall"> PC·아이패드 큰 화면에서도 평균 · Top 3 · 통과 시각 칸 보기 <small style="color:#999">(기본: 숨김 — 보드를 크게)</small></label>' +
-    '<label class="ck" style="margin:2px 0 8px"><input type="checkbox" id="vl_ovton"> 🔀 추월 표시 <small style="color:#999">(대회 중 · 위 띠 가운데 최근 3개 · 끄면 위 띠는 지금 모양 그대로)</small></label>' +
+    '<label class="ck" style="margin:2px 0 8px"><input type="checkbox" id="vl_ovton"> 🔀 추월 표시 <small style="color:#999">(대회 중 · 위 띠 가운데 최근 5개까지(자리만큼) · 끄면 위 띠는 지금 모양 그대로)</small></label>' +
     '<div class="sub"><span>🗺 트랙 지도 · 대회 중 화면 효과 (PC · 아이패드)</span></div>' +
     '<label class="ck" style="margin:2px 0 6px"><input type="checkbox" id="vl_mapon"> 🗺 트랙 지도 <small style="color:#999">(점 = 선수 · 위치는 마지막 통과 뒤 시간 ÷ 평균 랩으로 추정 · 점을 누르면 그 선수 · T 또는 위 띠 🗺 = 크게)</small></label>' +
     '<div class="vl-psr" style="margin:4px 0 6px 26px"><span style="width:auto">진행 방향 <small style="color:#999">(이 트랙만 기억)</small></span><button class="pb2" id="vl_mdcw">↻ 시계</button><button class="pb2" id="vl_mdccw">↺ 반시계</button></div>' +
@@ -2990,7 +2990,7 @@
     }
   });
   /* position changes of this race: "랩 12 · 김레이서 3 → 2위 (퐝노 추월)", newest first (wide screens, not practice) */
-  var ov = { sid: '', pos: {}, list: [] };
+  var ov = { sid: '', pos: {}, list: [] }, ovFit = 0;
   function ovUpdate(rows, prc) {
     var el = $('vl_ovt'); if (!el) return;
     var sc = SC(), sid = sc ? sessId(sc) : '';
@@ -3009,12 +3009,18 @@
     var show = root.classList.contains('vl-lx') && !prc && cfg.raceOn !== false && cfg.ovtOn !== false && rows.length > 1;
     /* top bar, between the class/round block and the clocks: the 3 latest, fixed height (nothing below moves) */
     var cw = el.clientWidth, noNm = cw > 0 && cw < 190, wide = cw >= 420;
-    var h = show ? '<div class="ov-h">🔀 추월 · 최근 3개 · 위가 최신</div>' + (ov.list.length ? '<div class="ov-g">' + ov.list.slice(0, 3).map(function (x, i) {
+    /* v3.2.73: as many as fit in the top bar's height, up to 5 (no row is cut) — the list never makes the bar taller */
+    var nF = Math.max(1, Math.min(5, ovFit || 3));
+    var h = show ? '<div class="ov-in"><div class="ov-h">🔀 추월 · 최근 ' + nF + '개 · 위가 최신</div>' + (ov.list.length ? '<div class="ov-g">' + ov.list.slice(0, nF).map(function (x, i) {
       var byT = x.by.map(function (b) { return pName(b.nm); }).join(', ');
       return '<div class="ov-r' + (i === 0 && Date.now() - x.t < 8000 ? ' new' : '') + (x.mine ? ' mine' : '') + '" title="랩 ' + x.L + ' · ' + esc(pName(x.txt)) + ' ' + x.from + ' → ' + x.to + '위 · ' + esc(byT) + ' 추월"><span class="ov-l">L' + x.L + '</span><span class="ov-c">' + cnH(x.car) + '</span>' + (noNm ? '' : '<b class="ov-n">' + esc(pName(x.txt)) + '</b>') + '<span class="ov-p">' + x.from + '→<em>' + x.to + '</em></span><span class="ov-a">↙</span><span class="ov-b">' +
         x.by.slice(0, wide ? 3 : 2).map(function (b) { return cnH(b.car, true) + (wide ? '<span class="ov-bn">' + esc(pName(b.nm)) + '</span>' : ''); }).join('') + (x.by.length > (wide ? 3 : 2) ? '<span class="ov-bn">+' + (x.by.length - (wide ? 3 : 2)) + '</span>' : '') + '</span></div>';
-    }).join('') + '</div>' : '<div class="ov-e">아직 추월 없음</div>') : '';
+    }).join('') + '</div>' : '<div class="ov-e">아직 추월 없음</div>') + '</div>' : '';
     if (el.innerHTML !== h) el.innerHTML = h; el.style.display = show ? 'flex' : 'none';
+    if (show) {   /* how many rows fit: (box height − title) ÷ row height */
+      var bh = el.clientHeight, th = (el.querySelector('.ov-h') || {}).offsetHeight || 18, c0 = el.querySelector('.ov-g>.ov-r>*'), rh = (c0 ? c0.offsetHeight : 22) + 3, nf = Math.max(1, Math.min(5, Math.floor((bh - 4 - th) / rh)));
+      if (bh > 0 && nf !== ovFit) { ovFit = nf; if (ov.list.length) return ovUpdate(rows, prc); }
+    }
     var hd = $('vl_hdr'); if (hd) hd.classList.toggle('vl-hov', show);
     ovPlace();
   }
