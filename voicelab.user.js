@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.77
+// @version      3.2.78
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 161;   /* = VER below */
-  /* var VER = 161; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 162;   /* = VER below */
+  /* var VER = 162; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.77';
+  var VERSION = '3.2.78';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -352,8 +352,9 @@ window.__vlAuto = true;
     '#vl_team .tmt .tot{font-weight:800;font-size:20px}#vl_team .tmt .tot2{font-weight:800;font-size:17px}#vl_team .tmb{height:8px;border-radius:4px;margin-top:3px}' +
     '#vl_team .rs{display:none;color:#aaa;font-size:14px;margin-top:2px}#vl_team .tmn{color:#aaa;font-size:14px;margin-top:6px;line-height:1.6}' +
     '#vl_team .tme{width:52px;background:#111;color:#fff;border:1px solid #555;border-radius:6px;padding:2px 4px;font-size:15px;text-align:right}' +
+    '#vl_team .tmt .tw{color:#ffc72c;font-weight:800}#vl_team .tmt tr.tsr{cursor:pointer}#vl_team .tmt tr.tsr.on td:first-child{color:#ffb070;font-weight:700}#vl_team .tmt .tsd{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}#vl_team .tmw{overflow-x:auto}' +
     '#vl_team .tmx{background:#3a1d1d;color:#ff8a8a;border:0;border-radius:6px;padding:0 6px;font-size:13px;cursor:pointer}#vl_team .tmlink{background:none;border:0;color:#ddd;text-decoration:underline;font-size:14px;cursor:pointer;padding:0}' +
-    '@media(max-width:500px){#vl_team .rc{display:none}#vl_team .rs{display:block}#vl_team .tmt th,#vl_team .tmt td{padding:6px 7px}}' +
+    '@media(max-width:500px){#vl_team .rc{display:none}#vl_team .tmwc{display:none}#vl_team .tmt tr.tsr td:first-child{white-space:normal;word-break:keep-all}#vl_team .rs{display:block}#vl_team .tmt th,#vl_team .tmt td{padding:6px 7px}}' +
     '.tmd{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}' +
     '#vl_rb td.c-nm .tmdb{width:13px;height:13px;box-shadow:0 0 0 2px #0008;cursor:pointer}' +
     '#vl_teamset .tmrow{display:flex;align-items:center;gap:8px;margin:6px 0}#vl_teamset .tmrow input[type=text]{background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:5px 8px;font-size:16px;width:130px}' +
@@ -424,7 +425,7 @@ window.__vlAuto = true;
     '#vl_brand,#vl_lxsp,#vl_lxft,#vl_head .vl-lxn{display:none}#vl_lxR,#vl_lxL{display:contents}#vl_lxl,#vl_lxg,#vl_lxm{display:none}' +
     '#vl_tms{display:none;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:7px 12px;background:#10162a;border:1px solid #232b40;border-radius:8px;margin:8px 0 2px;font-size:14px;color:#dfe4ee}' +
     '#vl_tms .tsh{color:#fff;font-size:14px}#vl_tms .tsi{white-space:nowrap}#vl_tms .tsi i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}' +
-    '#vl_tms .tsi b{font-size:16px;color:#fff;margin-left:3px}#vl_tms .tsi em{font-style:normal;color:#7dffa8;margin-left:4px;font-size:13px}#vl_tms .tsi.mine{color:#ffb070;font-weight:700}#vl_tms small{margin-left:auto;color:#b8c0d0;font-size:12px}' +
+    '#vl_tms .tsi b{font-size:16px;color:#fff;margin-left:3px}#vl_tms .tsi em{font-style:normal;color:#7dffa8;margin-left:4px;font-size:13px}#vl_tms .tsi.mine{color:#ffb070;font-weight:700}#vl_tms small{margin-left:auto;color:#b8c0d0;font-size:12px}#vl_tms .tsl{color:#b8c0d0;font-size:13px;white-space:nowrap}#vl_tms small.tlv{color:#3ddc84;font-size:13px}#vl_tms small.tfn{color:#ffc72c;font-size:13px}' +
     '#vl_big .bc-tq{background:#ffd400;color:#111;font-weight:900;border-radius:6px;padding:1px 7px;font-size:14px;flex:none;align-self:center}' +
     'table.vl-lt{border-collapse:collapse;font-variant-numeric:tabular-nums}table.vl-lt th{color:#999;font-size:12px;font-weight:600;text-align:right;white-space:nowrap}table.vl-lt td{text-align:right;white-space:nowrap}table.vl-lt td.lt-d{font-weight:600}table.vl-lt td.lt-p{color:#ffd27a;font-weight:700}' +
     '#vl_root.vl-lx #vl_panel{display:grid;grid-template-columns:212px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);background:#0b0f1a}' +
@@ -1498,7 +1499,7 @@ window.__vlAuto = true;
       var sw = function (c) { return '<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:' + c + ';margin:0 3px 0 0;vertical-align:0"></i>'; };
       $('vl_gs_color').innerHTML = sw(cfg.lapBest) + '베스트 · ' + sw(cfg.lapNear) + (+cfg.lapDev || 0.5) + '초 이내 · ' + sw(cfg.lapFar) + '그 이상';
       var tcp = null; try { tcp = tcCup(null, false); } catch (e) {}
-      $('vl_gs_team').textContent = !cfg.teamOn ? '꺼짐' : ['팀 ' + teams().length, ({ count: '출전 수 기준', custom: '직접 입력' }[cfg.ptsMode] || '고정표'), tcp ? tcp.name + ' · 레이스 ' + tcp.races.length + '개' : ''].filter(Boolean).join(' · ');
+      $('vl_gs_team').textContent = !cfg.teamOn ? '꺼짐' : ['팀 ' + teams().length, ({ count: '출전 수 기준', custom: '직접 입력' }[cfg.ptsMode] || '고정표'), tcp ? tcp.name + ' · 세션 ' + tcp.races.length + '개' : ''].filter(Boolean).join(' · ');
       $('vl_gs_gen').textContent = [cfg.wake && '화면 꺼짐 방지', cfg.syncUrl ? '☁ 드라이브 동기화' : '설정 파일'].filter(Boolean).join(' · ');
     } catch (e) {}
   }
@@ -1535,7 +1536,7 @@ window.__vlAuto = true;
       var a = (cfg.ptsCustom || []).slice(); if (b.id === 'vl_ptadd') a.push(Math.max(0, (+a[a.length - 1] || 1) - 1)); else if (a.length > 1) a.pop();
       cfg.ptsCustom = a; teamChanged(); return;
     }
-    if (b.id === 'vl_cupnew') { o = tcLoad(); o.cur = ''; tcSave(o); tcCup(o, true); teamChanged(); return; }
+    if (b.id === 'vl_cupnew') { o = tcLoad(); o.cur = ''; tcSave(o); tcCup(o, true); tlast = null; teamChanged(); return; }
     if (b.id === 'vl_tcopy') {
       var txt = teamText('\t'); if (!txt) { tmsg('아직 기록이 없어요'); return; }
       try { navigator.clipboard.writeText(txt).then(function () { tmsg('복사했어요 — 엑셀·메모에 붙여 넣기'); }, function () { tmsg('복사하지 못했어요'); }); } catch (x) { tmsg('복사하지 못했어요'); }
@@ -1550,7 +1551,7 @@ window.__vlAuto = true;
     }
     if (b.id === 'vl_tclr') {
       if (!b.getAttribute('data-ask')) { b.setAttribute('data-ask', '1'); b.textContent = '한 번 더 누르면 비움'; setTimeout(function () { b.removeAttribute('data-ask'); b.textContent = '이 팀전 비우기'; }, 4000); return; }
-      o = tcLoad(); cup = tcCup(o, false); if (cup) { cup.races = []; tcSave(o); } teamChanged(); return;
+      o = tcLoad(); cup = tcCup(o, false); if (cup) { cup.races = []; tcSave(o); } tlast = null; teamChanged(); return;
     }
   });
   $('vl_teamset').addEventListener('input', function (e) { if (e.target.id === 'vl_tmq') { tmQ = e.target.value.trim(); teamListRender(); } });
@@ -1562,16 +1563,17 @@ window.__vlAuto = true;
     if (el.classList.contains('tmc')) { var t2 = teams()[+el.getAttribute('data-ti')]; if (t2) { t2.color = el.value; cfg.teams = teams().slice(); teamChanged(); } return; }
     if (el.id === 'vl_ptsm') { cfg.ptsMode = el.value; teamChanged(); return; }
     if (el.classList.contains('tmpt')) { var a = (cfg.ptsCustom || []).slice(); a[+el.getAttribute('data-i')] = Math.max(0, +el.value || 0); cfg.ptsCustom = a; teamChanged(); return; }
-    if (el.id === 'vl_cupsel') { o = tcLoad(); if (o.cups[el.value]) { o.cur = el.value; tcSave(o); } teamChanged(); return; }
+    if (el.id === 'vl_cupsel') { o = tcLoad(); if (o.cups[el.value]) { o.cur = el.value; tcSave(o); } tlast = null; teamOpen = null; teamChanged(); return; }
     if (el.id === 'vl_cupname') { o = tcLoad(); cup = tcCup(o, false); if (cup) { cup.name = el.value.trim() || cup.name; tcSave(o); } teamChanged(); return; }
   });
   $('vl_team').addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    var b = e.target.closest && e.target.closest('button');
+    if (!b) { var tr = e.target.closest && e.target.closest('tr.tsr'); if (tr && !(e.target.closest && e.target.closest('input'))) { var k = tr.getAttribute('data-ri'); teamOpen = k === 'live' ? 'live' : +k; renderTeam(true); } return; }
     if (b.getAttribute('data-ed')) { teamEdit = !teamEdit; renderTeam(true); return; }
     var di = b.getAttribute('data-del');
     if (di !== null) {
       if (!b.getAttribute('data-ask')) { b.setAttribute('data-ask', '1'); b.textContent = '빼기?'; setTimeout(function () { if (b.isConnected) { b.removeAttribute('data-ask'); b.textContent = '✕'; } }, 4000); return; }
-      var o = tcLoad(), cup = tcCup(o, false); if (cup) { cup.races.splice(+di, 1); tcSave(o); } renderTeam(true); gsumSafe(); return;
+      var o = tcLoad(), cup = tcCup(o, false); if (cup) { cup.races.splice(+di, 1); tcSave(o); } tlast = null; teamOpen = null; renderTeam(true); gsumSafe(); return;
     }
   });
   $('vl_team').addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('tmdrv')) { cfg.teamDrvOpen = e.target.open; save(); } }, true);
@@ -1582,7 +1584,7 @@ window.__vlAuto = true;
     var r = rc.res.filter(function (x) { return x.n === n; })[0];
     if (!r) { r = { n: n, pos: 0, laps: 0, best: 0, fin: false }; rc.res.push(r); }
     if (el.value === '') delete r.adj; else r.adj = +el.value || 0;
-    tcSave(o); renderTeam(true);
+    tcSave(o); tlast = null; renderTeam(true);
   });
   $('vl_main').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mc]'); if (b) { md.sel = b.getAttribute('data-mc'); renderMain(true); } });
   $('vl_mstrip').addEventListener('click', function () { if (md.ok) setTab('main'); });
@@ -2884,17 +2886,17 @@ window.__vlAuto = true;
     var p = projAt(lst, lst.length - 1, D, lapBest(lst)); if (!p) return null;
     return { L: p.L, T: p.T, s: fmtLT(p) };
   }
-  /* 👥 one line with every team's place and points (the race on track counted as it stands) */
+  /* 👥 one line: this session only — every team's points in the race on track (or the session that just ended), nothing carried over */
   function teamStrip() {
     var el = $('vl_tms'); if (!el) return;
     var off = function () { if (el.innerHTML) el.innerHTML = ''; el.style.display = 'none'; };
     if (!cfg.teamOn || teams().length < 2) return off();
-    var cup = tcCup(tcLoad(), false), live = tcur.res && !tcur.stored && hasTeamDriver(tcur.res) ? { res: tcur.res, label: tcur.label } : null;
-    if (!cup && !live) return off();
-    var tb = teamTable(cup, live), mineN = Object.keys(cfg.sel || {}).filter(function (k) { return cfg.sel[k] && cfg.sel[k].on; })[0], mt = mineN ? teamOfName(mineN) : null;
-    var h = '<b class="tsh">👥 팀전</b>' + tb.teams.map(function (x, i) {
-      return '<span class="tsi' + (mt && mt.id === x.t.id ? ' mine' : '') + '"><i style="background:' + esc(x.t.color) + '"></i>' + (i + 1) + ' ' + esc(x.t.name) + ' <b>' + x.tot + '</b>' + (live ? '<em>+' + (x.now || 0) + '</em>' : '') + '</span>';
-    }).join('') + '<small>' + (live ? '합계 = 지난 ' + tb.nRaces + '레이스 + 이번 레이스 예상(초록)' : '레이스 ' + tb.nRaces + '개') + '</small>';
+    var S = teamShown(); if (!S) return off();
+    var st = sessTeams(S.res), mineN = Object.keys(cfg.sel || {}).filter(function (k) { return cfg.sel[k] && cfg.sel[k].on; })[0], mt = mineN ? teamOfName(mineN) : null;
+    var win = S.fin ? sessWin(st) : null;
+    var h = '<b class="tsh">👥 팀전</b>' + (S.label ? '<span class="tsl">' + esc(S.label) + '</span>' : '') + st.map(function (x, i) {
+      return '<span class="tsi' + (mt && mt.id === x.t.id ? ' mine' : '') + '"><i style="background:' + esc(x.t.color) + '"></i>' + (i + 1) + ' ' + esc(x.t.name) + ' <b>' + x.pts + '</b></span>';
+    }).join('') + (S.fin ? '<small class="tfn">🏁 확정' + (win ? ' · ' + esc(win.name) + ' 승' : '') + '</small>' : '<small class="tlv">● 지금 순위로 예상</small>');
     if (el.innerHTML !== h) el.innerHTML = h;
     el.style.display = 'flex';
   }
@@ -3784,29 +3786,32 @@ window.__vlAuto = true;
     }).sort(function (a, b) { return (a.pos || 999) - (b.pos || 999); });
   }
   function hasTeamDriver(res) { return res.some(function (r) { return r.laps > 0 && teamOfName(r.n); }); }
-  /* standings over the cup's races (+ the race on track, if given) */
-  function teamTable(cup, live) {
-    var T = {}; teams().forEach(function (t) { T[t.id] = { t: t, tot: 0, races: [], wins: 0, best: Infinity, now: null }; });
-    var D = {};
-    var races = (cup ? cup.races : []).concat(live ? [live] : []);
-    races.forEach(function (rc, ri) {
-      var pts = racePts(rc.res), sums = {}, win = rc.res.filter(function (r) { return r.pos === 1 && r.laps > 0; })[0];
-      rc.res.forEach(function (r) {
-        var tm = teamOfName(r.n); if (!tm || !T[tm.id]) return;
-        sums[tm.id] = (sums[tm.id] || 0) + (pts[r.n] || 0);
-        if (r.best > 0) T[tm.id].best = Math.min(T[tm.id].best, r.best);
-        var dd = D[r.n] || (D[r.n] = { n: r.n, t: tm, races: {}, tot: 0 });
-        dd.races[ri] = pts[r.n] || 0; dd.tot += pts[r.n] || 0;
-      });
-      if (win) { var wt = teamOfName(win.n); if (wt && T[wt.id]) T[wt.id].wins++; }
-      Object.keys(T).forEach(function (id) { var v = sums[id] || 0; T[id].tot += v; if (rc === live) T[id].now = v; else T[id].races.push(v); });
+  /* one session → every team's points in that session only (sorted; tie = the team with the better-placed driver) */
+  function sessTeams(res) {
+    var pts = racePts(res), T = {};
+    teams().forEach(function (t) { T[t.id] = { t: t, pts: 0, top: 999 }; });
+    res.forEach(function (r) {
+      var tm = teamOfName(r.n); if (!tm || !T[tm.id]) return;
+      T[tm.id].pts += pts[r.n] || 0;
+      if (r.laps > 0 && r.pos > 0) T[tm.id].top = Math.min(T[tm.id].top, r.pos);
     });
-    var list2 = Object.keys(T).map(function (k) { return T[k]; }).sort(function (a, b) { return b.tot - a.tot || b.wins - a.wins || a.best - b.best; });
-    var drv = Object.keys(D).map(function (k) { return D[k]; }).sort(function (a, b) { return b.tot - a.tot; });
-    return { teams: list2, drivers: drv, nRaces: cup ? cup.races.length : 0, live: !!live };
+    return Object.keys(T).map(function (k) { return T[k]; }).sort(function (a, b) { return b.pts - a.pts || a.top - b.top; });
+  }
+  function sessWin(st) { return st[0] && st[0].pts > 0 && (!st[1] || st[0].pts > st[1].pts || st[0].top < st[1].top) ? st[0].t : null; }
+  /* the session the team line shows: the race on track; once it is final, that result until the next team race starts (≤ 30 min) */
+  var tlast = null;
+  function teamShown() {
+    var liveOk = tcur.res && hasTeamDriver(tcur.res);
+    if (liveOk && !tcur.stored) return { res: tcur.res, label: tcur.label, fin: false };
+    if (liveOk && tcur.stored) return { res: tcur.res, label: tcur.label, fin: true };
+    if (tcur.res && tcur.res.some(function (r) { return r.laps > 0; })) return null;   /* a session without team drivers is running */
+    if (!tlast) { var cup = tcCup(tcLoad(), false), lr = cup && cup.races[cup.races.length - 1]; if (lr && Date.now() - lr.at < 1800000) tlast = { res: lr.res, label: lr.label, at: lr.at }; }
+    if (tlast && Date.now() - tlast.at < 1800000) return { res: tlast.res, label: tlast.label, fin: true };
+    return null;
   }
   /* called every tick: keeps the race on track, stores it in the cup when it is over */
-  function teamTick(all, sc, sid, prc, over) {
+  function teamTick(all, sc, sid, prc, over) { teamTick0(all, sc, sid, prc, over); try { teamStrip(); } catch (e) {} }
+  function teamTick0(all, sc, sid, prc, over) {
     if (!cfg.teamOn || teams().length < 2) { tcur = { id: '', res: null, said: tcur.said }; return; }
     var res = prc ? null : liveRes(all);
     if (tcur.id && tcur.id !== sid && tcur.res && tcur.over) teamStore(tcur);   /* the next race started: the last one is final */
@@ -3824,53 +3829,60 @@ window.__vlAuto = true;
     if (cup.races.some(function (r) { return r.id === rid; })) return;
     cup.races.push({ id: rid, label: c.label || '레이스', at: Date.now(), res: c.res.map(function (r) { return { n: r.n, pos: r.pos, laps: r.laps, best: r.best, fin: r.fin }; }) });
     tcSave(o);
+    var last = cup.races[cup.races.length - 1]; tlast = { res: last.res, label: last.label, at: last.at };
     if (cfg.teamSay !== false && cfg.voiceOn !== false && running) {
-      var tt = teamTable(cup, null).teams;
-      say('team', '팀 순위, ' + tt.map(function (x, i) { return (i + 1) + '위 ' + x.t.name + ' ' + x.tot + '점'; }).join(', '), -1);
+      var tt = sessTeams(last.res);
+      say('team', '이번 세션 팀 순위, ' + tt.map(function (x, i) { return (i + 1) + '위 ' + x.t.name + ' ' + x.pts + '점'; }).join(', '), -1);
     }
     renderTeam(true);
   }
-  function teamLiveSay(tb) {
-    if (!cfg.teamSayLive || !tb.live || cfg.voiceOn === false || !running) return;
-    var lead = tb.teams[0], sig = lead && tb.teams[1] && lead.tot > tb.teams[1].tot ? lead.t.id : '';
+  function teamLiveSay(st) {
+    if (!cfg.teamSayLive || !st || cfg.voiceOn === false || !running) return;
+    var lead = st[0], sig = lead && st[1] && lead.pts > st[1].pts ? lead.t.id : '';
     if (sig && tcur.said && sig !== tcur.said) say('team', lead.t.name + ' 팀 1위로', -1);
     if (sig) tcur.said = sig;
   }
-  var teamSig = '';
+  var teamSig = '', teamOpen = null;   /* teamOpen = index of the session whose drivers are shown ('live' = the race on track) */
   function renderTeam(force) {
     var box = $('vl_team'); if (!box) return;
     if (!cfg.teamOn || teams().length < 2) { box.innerHTML = ''; box.style.display = 'none'; teamSig = ''; return; }
     var o = tcLoad(), cup = tcCup(o, false);
     var live = tcur.res && !tcur.stored && hasTeamDriver(tcur.res) ? { res: tcur.res, label: tcur.label } : null;
-    if (!cup && !live) { box.style.display = 'block'; box.innerHTML = '<div class="tmh">👥 팀 순위 <small>레이스가 끝나면 자동으로 점수가 쌓여요 · 설정 › 👥 팀전에서 선수를 팀에 넣으세요</small></div>'; teamSig = ''; return; }
-    var tb = teamTable(cup, live);
-    teamLiveSay(tb);
-    var sig = JSON.stringify([tb, teamEdit, cfg.teams, cup && cup.name]);
+    if (!cup && !live) { box.style.display = 'block'; box.innerHTML = '<div class="tmh">👥 세션별 팀 점수 <small>세션(레이스)이 끝나면 자동으로 기록돼요 · 아래에서 선수를 팀에 넣으세요</small></div>'; teamSig = ''; return; }
+    var races = cup ? cup.races : [], nR = races.length, T = teams();
+    var lst = live ? sessTeams(live.res) : null;
+    teamLiveSay(lst);
+    var open = teamOpen === 'live' ? (live ? 'live' : nR - 1) : teamOpen === null || teamOpen >= nR ? (live ? 'live' : nR - 1) : teamOpen;
+    var sig = JSON.stringify([races.length, live, lst && lst.map(function (x) { return x.pts; }), open, teamEdit, cfg.teams, cup && cup.name, cfg.ptsMode, cfg.ptsFixed, cfg.ptsCustom, cfg.bonusBest, cfg.bonusFin, cfg.teamOf, races.map(function (r) { return r.res.map(function (x) { return x.adj; }); })]);
     if (sig === teamSig && !force) return; teamSig = sig;
-    var races = (cup ? cup.races : []), nR = races.length, max = Math.max(1, tb.teams[0] ? tb.teams[0].tot : 1);
-    var dot = function (t) { return '<i class="tmd" style="background:' + esc(t.color) + '"></i>'; };
-    var h = '<div class="tmh">👥 팀 순위 <small>' + esc(cup ? cup.name : '새 팀전') + (live ? ' · 레이스 ' + (nR + 1) + ' 진행 중 <b class="now">● 지금 순위로 예상</b>' : ' · 레이스 ' + nR + '개') + '</small></div>';
-    h += '<div class="tmw"><table class="tmt"><tr><th class="l">#</th><th class="l">팀</th><th>합계</th>' + (live ? '<th class="now">레이스 ' + (nR + 1) + '</th>' : '') +
-      races.map(function (r, i) { return '<th class="rc">' + (i + 1) + '</th>'; }).join('') + '<th class="l">1등</th></tr>';
-    tb.teams.forEach(function (x, i) {
-      h += '<tr><td class="l pos">' + (i + 1) + '</td><td class="l">' + dot(x.t) + '<b>' + esc(x.t.name) + '</b><div class="tmb" style="width:' + Math.max(4, Math.round(x.tot / max * 140)) + 'px;background:' + esc(x.t.color) + '"></div>' +
-        (nR ? '<div class="rs">레이스별 ' + x.races.join(' · ') + '</div>' : '') + '</td><td class="tot">' + x.tot + '</td>' + (live ? '<td class="now">+' + (x.now || 0) + '</td>' : '') +
-        x.races.map(function (v) { return '<td class="rc">' + v + '</td>'; }).join('') + '<td class="l">' + (x.wins ? new Array(x.wins + 1).join('🏆') : '') + '</td></tr>';
-    });
+    var dot = function (t) { return '<i class="tsd" style="background:' + esc(t.color) + '"></i>'; };
+    var row = function (key, label, res, isLive, ri) {
+      var st = sessTeams(res), by = {}, w = isLive ? null : sessWin(st), lead = isLive && sessWin(st);
+      st.forEach(function (x) { by[x.t.id] = x.pts; });
+      return '<tr class="tsr' + (String(open) === String(key) ? ' on' : '') + '" data-ri="' + key + '"><td class="l' + (isLive ? ' now' : '') + '">' + (isLive ? '● ' : '') + esc(label) +
+        (teamEdit && !isLive ? ' <button class="tmx" data-del="' + ri + '" title="이 세션 빼기">✕</button>' : '') + '</td>' +
+        T.map(function (t) { var v = by[t.id] || 0; return '<td class="' + (isLive ? 'now' : w && w.id === t.id ? 'tw' : '') + '">' + v + '</td>'; }).join('') +
+        '<td class="l tmwc">' + (isLive ? '<span style="color:#aaa">' + (lead ? '예상 ' + esc(lead.name) : '') + '</span>' : w ? '🏆 ' + esc(w.name) : '-') + '</td></tr>';
+    };
+    var h = '<div class="tmh">👥 세션별 팀 점수 <small>' + esc(cup ? cup.name : '새 팀전') + ' · 세션 ' + nR + '개' + (live ? ' · <b class="now">● 지금 세션 진행 중</b>' : '') + '</small></div>';
+    h += '<div class="tmw"><table class="tmt"><tr><th class="l">세션</th>' + T.map(function (t) { return '<th>' + dot(t) + esc(t.name) + '</th>'; }).join('') + '<th class="l tmwc">이긴 팀</th></tr>';
+    if (live) h += row('live', live.label || '지금 세션', live.res, true);
+    for (var i = nR - 1; i >= 0; i--) h += row(i, races[i].label || ('세션 ' + (i + 1)), races[i].res, false, i);
     h += '</table>';
-    h += '<details class="tmdrv"' + (cfg.teamDrvOpen === false ? '' : ' open') + '><summary>선수별 점수</summary><table class="tmt"><tr><th class="l">선수</th><th>합계</th>' + (live ? '<th class="now">레이스 ' + (nR + 1) + '</th>' : '') +
-      races.map(function (r, i) { return '<th class="rc">' + (i + 1) + '</th>'; }).join('') + '</tr>' +
-      tb.drivers.map(function (d) {
-        return '<tr><td class="l">' + dot(d.t) + esc(d.n) + (nR ? '<div class="rs">레이스별 ' + races.map(function (r, i) { return d.races[i] !== undefined ? d.races[i] : '-'; }).join(' · ') + '</div>' : '') + '</td><td class="tot2">' + d.tot + '</td>' +
-          (live ? '<td class="now">+' + (d.races[nR] || 0) + '</td>' : '') +
-          races.map(function (r, i) {
-            if (!teamEdit) return '<td class="rc">' + (d.races[i] !== undefined ? d.races[i] : '-') + '</td>';
-            return '<td class="rc"><input class="tme" type="number" data-ri="' + i + '" data-n="' + esc(d.n) + '" value="' + (d.races[i] !== undefined ? d.races[i] : '') + '"></td>';
-          }).join('') + '</tr>';
-      }).join('') + '</table></details></div>';
-    h += '<div class="tmn">' + ({ count: '출전 수 기준', custom: '직접 입력' }[cfg.ptsMode] || '고정표 ' + (cfg.ptsFixed || []).join('·')) + ' · 팀 점수 = 팀원 전원 합계' + (live ? ' · 레이스가 끝나면 확정' : '') + '</div>';
-    if (nR) h += '<div class="tmn">' + races.map(function (r, i) { return (i + 1) + ' = ' + esc(r.label) + (teamEdit ? ' <button class="tmx" data-del="' + i + '" title="이 레이스 빼기">✕</button>' : ''); }).join(' · ') +
-      ' · <button class="tmlink" data-ed="1">' + (teamEdit ? '✓ 고치기 끝' : '✎ 점수 고치기') + '</button></div>';
+    /* drivers of the open session */
+    var osess = open === 'live' ? live : races[open];
+    if (osess) {
+      var pts = racePts(osess.res), drv = osess.res.filter(function (r) { return teamOfName(r.n); }).sort(function (a, b) { return (a.laps > 0 ? a.pos || 999 : 999) - (b.laps > 0 ? b.pos || 999 : 999); });
+      var canEd = teamEdit && open !== 'live';
+      h += '<table class="tmt"><tr><th class="l">' + esc(osess.label || '세션') + ' 선수</th><th>등수</th><th>점수</th></tr>' + drv.map(function (r) {
+        var tm = teamOfName(r.n), v = pts[r.n] || 0;
+        return '<tr><td class="l">' + dot(tm) + esc(r.n) + '</td><td>' + (r.laps > 0 && r.pos ? r.pos : '- (랩 0)') + '</td><td class="tot2' + (open === 'live' ? ' now' : '') + '">' +
+          (canEd ? '<input class="tme" type="number" data-ri="' + open + '" data-n="' + esc(r.n) + '" value="' + (typeof r.adj === 'number' ? r.adj : v) + '">' : v) + '</td></tr>';
+      }).join('') + '</table>';
+    }
+    h += '</div>';
+    h += '<div class="tmn">' + ({ count: '출전 수 기준', custom: '직접 입력' }[cfg.ptsMode] || '고정표 ' + (cfg.ptsFixed || []).join('·')) + ' · 팀 점수 = 그 세션 팀원 포인트 합계(세션마다 새로, 이어서 더하지 않음) · 세션 줄을 누르면 선수별 점수' +
+      (live ? ' · 진행 중 세션은 끝나면 확정' : '') + (nR ? ' · <button class="tmlink" data-ed="1">' + (teamEdit ? '✓ 고치기 끝' : '✎ 점수 고치기 · 세션 빼기') + '</button>' : '') + '</div>';
     box.style.display = 'block'; box.innerHTML = h;
   }
   /* settings › 👥 팀전 (rebuilt when teams change) */
@@ -3897,13 +3909,13 @@ window.__vlAuto = true;
       (cfg.ptsMode === 'custom' ? '<button class="pb2" id="vl_ptadd" title="등수 추가">＋</button><button class="pb2" id="vl_ptdel" title="마지막 등수 빼기">−</button>' : '') + '<span class="pt" style="color:#999">그 아래 0</span></div>';
     h += '<div class="lim"><span style="color:#999">못 달린 선수(랩 0) 0점' + (cfg.ptsMode === 'fixed' ? ' · 직접 입력을 고르면 칸마다 숫자를 바꿀 수 있어요' : '') + '</span></div>' +
       '<label style="margin-top:6px"><input type="checkbox" id="vl_bbest">보너스 · 베스트랩 +1</label> <label><input type="checkbox" id="vl_bfin">완주 +1 <small style="color:#999">(🏁 종료 뒤 통과)</small></label></div>';
-    h += '<div class="sub"><span>팀 점수</span></div><div class="gap"><div>팀원 <b>전원 합계</b> · 동점이면 1등 횟수 → 팀 베스트랩</div></div>';
+    h += '<div class="sub"><span>팀 점수</span></div><div class="gap"><div><b>세션마다</b> 그 세션 팀원 포인트 합계 · 지난 세션 점수는 이어서 더하지 않음 · 동점이면 더 높은 순위 선수가 있는 팀</div></div>';
     h += '<div class="sub"><span>팀전 묶음</span></div><div class="gap"><div class="lim" style="margin:0;flex-wrap:wrap"><select id="vl_cupsel">' +
-      Object.keys(o.cups).map(function (id) { return '<option value="' + id + '"' + (id === o.cur ? ' selected' : '') + '>' + esc(o.cups[id].name) + ' (레이스 ' + o.cups[id].races.length + '개)</option>'; }).join('') +
+      Object.keys(o.cups).map(function (id) { return '<option value="' + id + '"' + (id === o.cur ? ' selected' : '') + '>' + esc(o.cups[id].name) + ' (세션 ' + o.cups[id].races.length + '개)</option>'; }).join('') +
       (Object.keys(o.cups).length ? '' : '<option value="">(아직 없음 — 첫 레이스가 끝나면 만들어져요)</option>') + '</select><button class="pb2" id="vl_cupnew">＋ 새 팀전</button></div>' +
       (cup ? '<div class="lim">이름 <input type="text" id="vl_cupname" value="' + esc(cup.name) + '" style="background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:4px 8px;font-size:15px;width:180px"></div>' : '') +
       '<label><input type="checkbox" id="vl_tauto">끝난 레이스 <b>자동으로 넣기</b></label><div class="lim"><span style="color:#999">🏁 레이스 종료 때 최종 순위 저장 · 팀 선수가 달린 레이스만 · 연습(Open Practice) 제외 · 클래스 상관없음</span></div>' +
-      '<label style="margin-top:6px"><input type="checkbox" id="vl_tsay">레이스가 끝나면 <b>팀 순위 음성</b></label><div class="lim"><span style="color:#999">“팀 순위, 1위 레드 54점, 2위 블루 51점”</span></div>' +
+      '<label style="margin-top:6px"><input type="checkbox" id="vl_tsay">세션이 끝나면 <b>팀 순위 음성</b></label><div class="lim"><span style="color:#999">“이번 세션 팀 순위, 1위 레드 15점, 2위 블루 11점”</span></div>' +
       '<label style="margin-top:6px"><input type="checkbox" id="vl_tsayl">레이스 중 팀 순위가 바뀌면 음성 <small style="color:#999">(“블루 팀 1위로”)</small></label>' +
       '<div class="lim" style="margin-top:8px;flex-wrap:wrap"><button class="pb2" id="vl_tcopy">📋 표 복사</button><button class="pb2" id="vl_tcsv">⬇ CSV</button><button class="pb2" id="vl_tclr">이 팀전 비우기</button><span id="vl_tmsg" style="color:#999"></span></div></div>';
     el.innerHTML = h;
@@ -3964,13 +3976,19 @@ window.__vlAuto = true;
     teamChanged();
   }
   function teamText(sep) {
-    var cup = tcCup(null, false); if (!cup) return '';
-    var tb = teamTable(cup, null), R = cup.races;
-    var L = [['순위', '팀', '합계'].concat(R.map(function (r, i) { return '레이스' + (i + 1) + ' ' + r.label; })).concat(['1등']).join(sep)];
-    tb.teams.forEach(function (x, i) { L.push([i + 1, x.t.name, x.tot].concat(x.races).concat([x.wins]).join(sep)); });
+    var cup = tcCup(null, false); if (!cup || !cup.races.length) return '';
+    var T = teams(), R = cup.races, q = function (v) { v = String(v); return sep === ',' && /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var L = [['세션'].concat(T.map(function (t) { return t.name; })).concat(['이긴 팀']).map(q).join(sep)];
+    R.forEach(function (r, i) {
+      var st = sessTeams(r.res), by = {}, w = sessWin(st); st.forEach(function (x) { by[x.t.id] = x.pts; });
+      L.push([(i + 1) + ' ' + r.label].concat(T.map(function (t) { return by[t.id] || 0; })).concat([w ? w.name : '']).map(q).join(sep));
+    });
     L.push('');
-    L.push(['선수', '팀', '합계'].concat(R.map(function (r, i) { return '레이스' + (i + 1); })).join(sep));
-    tb.drivers.forEach(function (d) { L.push([d.n, d.t.name, d.tot].concat(R.map(function (r, i) { return d.races[i] !== undefined ? d.races[i] : ''; })).join(sep)); });
+    L.push(['세션', '선수', '팀', '등수', '점수'].map(q).join(sep));
+    R.forEach(function (r, i) {
+      var pts = racePts(r.res);
+      r.res.forEach(function (x) { var tm = teamOfName(x.n); if (tm) L.push([(i + 1) + ' ' + r.label, x.n, tm.name, x.laps > 0 ? x.pos : '', pts[x.n] || 0].map(q).join(sep)); });
+    });
     return L.join('\n');
   }
   /* ---------- 🏆 main events ----------
