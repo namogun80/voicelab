@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.76
+// @version      3.2.77
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 160;   /* = VER below */
-  /* var VER = 160; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 161;   /* = VER below */
+  /* var VER = 161; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.76';
+  var VERSION = '3.2.77';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -480,6 +480,14 @@ window.__vlAuto = true;
     '#vl_root.vl-lx #vl_tab_prac .pr-row{display:inline-flex;margin:0 14px 10px 0;vertical-align:middle}#vl_root.vl-lx #vl_tab_prac .pb{font-size:14px;padding:7px 12px}' +
     '#vl_root.vl-lx #vl_pselbox{display:none !important}#vl_root.vl-lx #vl_tab_prac.vl-popen #vl_pselbox{display:block !important;background:#141a2a;border:1px solid #ff7a1a;border-radius:12px;padding:10px;margin-bottom:12px;max-height:60vh;overflow:auto}' +
     '#vl_root.vl-lx #vl_pclr{display:none}' +
+    '#vl_pchipx{display:none}#vl_root.vl-lx #vl_pchipx.on{display:inline-block;border:1px solid #ff7a1a;color:#ffb070;font-weight:800;font-size:15px;border-radius:999px;padding:6px 12px;margin-left:-2px}#vl_root.vl-pit #vl_pchipx{display:none!important}#vl_pdrv .vl-pdx{color:#ffb070;font-weight:700;border-color:#ff7a1a}' +
+    '.vl-pall-c{background:#141a2a;border:1px solid #232b40;border-radius:12px;padding:10px 12px;box-sizing:border-box}.vl-pall-c h5{margin:0 0 8px;font-size:16px;color:#fff;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.vl-pall-c h5 small{color:#9aa4b8;font-weight:400;font-size:13px}' +
+    '.vl-pall-c .vl-pady{display:inline-flex;flex-wrap:wrap;gap:4px}.vl-pall-c .vl-pady button,.vl-pall-c .vl-pady select{background:#1a2135;border:1px solid #2b3550;color:#cfd6e4;border-radius:8px;padding:3px 8px;font-size:13px;font-family:inherit}.vl-pall-c .vl-pady button.on{background:#ff7a1a;border-color:#ff7a1a;color:#111;font-weight:700}' +
+    '.vl-pall-pg{height:4px;background:#1d2540;border-radius:3px;margin:0 0 8px;overflow:hidden}.vl-pall-pg i{display:block;height:100%;background:#7fd4ff}' +
+    '#vl_root table.vl-pall{border-collapse:collapse;width:100%}#vl_root table.vl-pall th{color:#aab3c5;font-size:13px;font-weight:600;text-align:right;white-space:nowrap;padding:6px 8px;border-bottom:1px solid #2a3248;cursor:pointer;user-select:none;-webkit-user-select:none}#vl_root table.vl-pall th.vl-pl,#vl_root table.vl-pall td.vl-pl{text-align:left}#vl_root table.vl-pall th.on{color:#ff9a4a}' +
+    '#vl_root table.vl-pall td{text-align:right;white-space:nowrap;padding:7px 8px;border-bottom:1px solid #1c2336;font-size:15px;color:#e8ecf4;font-variant-numeric:tabular-nums;height:auto}#vl_root table.vl-pall td.vl-prk{color:#9aa4b8;width:1%;text-align:center}#vl_root table.vl-pall td.vl-pnm b{color:#fff}#vl_root table.vl-pall .vl-pcr{color:#9aa4b8;font-size:13px}#vl_root table.vl-pall td.vl-psc{color:#ffb070}' +
+    '#vl_root table.vl-pall .vl-p1{color:#d27cff;font-weight:800}#vl_root table.vl-pall td.vl-ppj{color:#7fd4ff}#vl_root table.vl-pall td.vl-ppj.vl-p1{color:#d27cff}#vl_root table.vl-pall .vl-pw{color:#6c7690}#vl_root table.vl-pall tr[data-pan]{cursor:pointer}#vl_root table.vl-pall tr[data-pan]:hover td{background:#1a2135}#vl_root table.vl-pall .vl-pst{color:#ffd166}.vl-pall-c .vl-pnote{color:#9aa4b8;font-size:12px;margin-top:8px}' +
+    '#vl_root.vl-pit .vl-pall-c{padding:8px 6px}#vl_root.vl-pit table.vl-pall th:first-child,#vl_root.vl-pit table.vl-pall td:first-child{padding-left:2px}#vl_root.vl-pit table.vl-pall th:last-child,#vl_root.vl-pit table.vl-pall td:last-child{padding-right:2px}#vl_root.vl-pit table.vl-pall th{padding:6px 4px;font-size:12px}#vl_root.vl-pit table.vl-pall td{padding:7px 4px;font-size:14px}#vl_root.vl-pit table.vl-pall td.vl-pnm{white-space:normal;word-break:keep-all;overflow-wrap:normal}#vl_root.vl-pit table.vl-pall td.vl-pnm b{display:block}#vl_root.vl-pit table.vl-pall td.vl-pl{text-align:left}#vl_root.vl-pit table.vl-pall td.vl-prk{padding:7px 2px}#vl_root.vl-pit table.vl-pall .vl-pcr{display:block;font-size:12px}' +
     '.vl-plx{display:grid;grid-template-columns:240px minmax(0,1fr) 320px;gap:14px;align-items:start}#vl_root.vl-lxmd .vl-plx{grid-template-columns:190px minmax(0,1fr) 250px}.px-sw{overflow-x:auto}#vl_root.vl-lxmd .px-kp{grid-template-columns:repeat(2,minmax(0,1fr))}' +
     '.vl-plx .px-mid,.vl-plx .px-right{display:flex;flex-direction:column;gap:12px;min-width:0}.vl-pnone{color:#bbb;font-size:15px;padding:16px 4px}' +
     '.px-day{display:flex;justify-content:space-between;gap:6px;padding:9px 10px;border-radius:10px;font-size:15px;border:1px solid transparent;cursor:pointer;margin-bottom:2px}.px-day:hover{background:#1a2135}.px-day.on{border-color:#ff7a1a;background:#1d1a17}' +
@@ -994,7 +1002,7 @@ window.__vlAuto = true;
     '<div id="vl_tab_prac">' +
     '<div class="pr-row"><span>기간</span><input type="date" id="vl_pf"><span>~</span><input type="date" id="vl_pt"></div>' +
     '<div class="pr-row"><button class="pb" data-r="t">오늘</button><button class="pb" data-r="7">7일</button><button class="pb" data-r="30">30일</button><button class="pb" data-r="90">90일</button><button class="pb" data-r="m">이번 달</button>' +
-    '<button class="pb pri" id="vl_pload">불러오기</button><button class="pb" id="vl_pchip"></button></div>' +
+    '<button class="pb pri" id="vl_pload">불러오기</button><button class="pb" id="vl_pchip"></button><button class="pb" id="vl_pchipx" title="선수 선택 해제">✕</button></div>' +
     '<div id="vl_ppk"><div class="pp-l">선수</div><div class="pi-row"><input id="vl_ppq" type="search" autocomplete="off" placeholder="이름 또는 초성 (예: ㄴㅎ)"><button id="vl_ppadd">바꾸기</button></div><div id="vl_ppsug"></div><div id="vl_ppchip"></div></div>' +
     '<div id="vl_pstat"></div>' +
     '<div id="vl_pselbox" style="display:none"><div class="sub" style="align-items:center"><span>선수 선택 (눌러서 켜기/끄기 · 여러 명 가능) <span id="vl_pcnt" style="color:#ff7a1a;margin-left:4px"></span></span><span style="display:flex;gap:6px"><button class="pb" id="vl_pclr">모두 해제</button><button class="pb" id="vl_ptog"></button></span></div>' +
@@ -4508,6 +4516,8 @@ window.__vlAuto = true;
       var x = P[k], cs = Object.keys(x.cars).map(function (c) { return x.cars[c]; });
       return '<button class="dch' + (k === cur ? ' on' : '') + '" data-n="' + esc(x.p) + '"><span class="sw" style="background:' + (k === cur ? '#ff7a1a' : 'transparent') + ';border:1px solid ' + (k === cur ? 'transparent' : '#44444c') + '"></span><span class="nm">' + esc(x.p) + '</span><span class="tp">' + (cs.length > 1 ? '차 ' + cs.length + '대' : esc(cs[0] || '')) + '</span><small>세션 ' + x.n + '</small></button>';
     }).join('') || '<div style="color:#888;font-size:13px;padding:6px">검색 결과가 없습니다.</div>';
+    if (cur && !q) $('vl_pdrv').insertAdjacentHTML('afterbegin', '<button class="dch vl-pdx" data-n=""><span class="sw" style="background:transparent;border:0"></span><span class="nm">✕ 선택 해제 (' + esc(pName(myName())) + ')</span><span class="tp"></span><small></small></button>');
+    try { var hs = $('vl_pselbox').querySelector('.sub > span'); if (hs && hs.firstChild) hs.firstChild.nodeValue = '선수 고르기 · 고른 선수를 다시 누르면 해제 '; } catch (e) {}
     $('vl_pcnt').textContent = ''; $('vl_pfav').innerHTML = '';
   }
   function hms(sec) {
@@ -4522,7 +4532,7 @@ window.__vlAuto = true;
     if (lxm) sel = myName() ? [myName()] : [];   /* LAP X: the driver picked anywhere */
     pchip(sel[0]);
     try { ppChip(); } catch (e) {}
-    if (!sel.length && root.classList.contains('vl-pit') && prac.rows.length) { var PL = ppPeople(); $('vl_pres').innerHTML = '<div class="pp-list"><div class="pi-lh">이 기간 선수 ' + PL.length + '명 · 가나다 · 눌러서 선택</div>' + PL.map(function (o) { return ppRow(o, false); }).join('') + '</div>'; return; }
+    if (!sel.length && lxm && prac.rows.length) { prac.aseq++; prac.aBusy = false; prac.sum = ''; pallDraw(true); return; }   /* v3.2.77: everyone of the day */
     if (!sel.length) { $('vl_pres').innerHTML = prac.rows.length ? '<div style="color:#888;font-size:13px;padding:8px 2px">위에서 선수 버튼을 누르면 기록을 정리해서 보여줍니다.</div>' : ''; return; }
     prac.aBusy = false; var seq = ++prac.aseq, rows = prac.rows.filter(function (r) { return sel.some(function (n) { return inSel(r, n); }); });
     var need = rows.filter(function (r) { return pc.t3[r[0]] === undefined || pc.cons[r[0]] === undefined || pc.laps[r[0]] === undefined; }).map(function (r) { return r[0]; });
@@ -4532,6 +4542,19 @@ window.__vlAuto = true;
     prac.aBusy = true; pstat('세션 기록(Top 3 · Consistency · 랩타임) 불러오는 중… 0/' + need.length, 0);
     var last = Date.now();
     pool(need, 4, function (id) {
+      return pcFetch(id);
+    }, function (n, all) {
+      if (seq !== prac.aseq) return;
+      pstat('세션 기록(Top 3 · Consistency · 랩타임) 불러오는 중… ' + n + '/' + all, n / all);
+      if (Date.now() - last > 1500) { last = Date.now(); draw(); }
+    }).then(function () {
+      if (seq !== prac.aseq) return;
+      prac.aBusy = false; prac.sum = ''; pcSave(); draw(); deskPrac();
+      if (!prac.sum) pstat(prac.loaded.replace('~', ' ~ ') + ' · 세션 ' + prac.rows.length + '개 중 선택한 선수 ' + rows.length + '개');
+    });
+  }
+  /* one practice session page → Top 3 · Consistency · laps (pc cache) */
+  function pcFetch(id) {
       return getDoc('/practice/?p=view_session&id=' + id).then(function (doc) {
         var v = '';
         doc.querySelectorAll('table tr').forEach(function (tr) { var th = tr.querySelector('th'), td = tr.querySelector('td'); if (th && td && /Top\s*3\s*Consec/i.test(th.textContent)) v = td.textContent.trim(); });
@@ -4544,15 +4567,6 @@ window.__vlAuto = true;
         try { if (lm) la = JSON.parse(lm[1]).map(function (x) { var v = Math.round(parseFloat(x.lap_time) * 1000) / 1000; return v > 0 ? (x.is_valid === '0' || x.is_valid === 0 ? -v : v) : 0; }).filter(function (v) { return v; }); } catch (e2) {}   /* invalid (*) laps stored negative */
         pc.laps[id] = la;
       });
-    }, function (n, all) {
-      if (seq !== prac.aseq) return;
-      pstat('세션 기록(Top 3 · Consistency · 랩타임) 불러오는 중… ' + n + '/' + all, n / all);
-      if (Date.now() - last > 1500) { last = Date.now(); draw(); }
-    }).then(function () {
-      if (seq !== prac.aseq) return;
-      prac.aBusy = false; prac.sum = ''; pcSave(); draw(); deskPrac();
-      if (!prac.sum) pstat(prac.loaded.replace('~', ' ~ ') + ' · 세션 ' + prac.rows.length + '개 중 선택한 선수 ' + rows.length + '개');
-    });
   }
   function f3(v) { return v > 0 ? v.toFixed(3) : '-'; }
   function lineChart(series, title, fmt, timeAxis, width) {
@@ -4992,7 +5006,7 @@ window.__vlAuto = true;
     st.setProperty('--vlUp', cfg.pcUp || PDEF.pcUp); st.setProperty('--vlDown', cfg.pcDown || PDEF.pcDown);
     st.setProperty('--vlTop', cfg.pcTop || PDEF.pcTop); st.setProperty('--vlCons', cfg.consCol || '#4fc3f7');
   }
-  function rePrac() { if (lastPrac) renderPractice(lastPrac[0], lastPrac[1]); }
+  function rePrac() { if (lxP() && !myName()) { if (prac.rows.length) pallDraw(); return; } if (lastPrac) renderPractice(lastPrac[0], lastPrac[1]); }
   [['vl_pcu', 'pcUp'], ['vl_pcd', 'pcDown'], ['vl_pct', 'pcTop'], ['vl_csc', 'consCol']].forEach(function (x) {
     var el = $(x[0]); el.value = /^#[0-9a-f]{6}$/i.test(cfg[x[1]]) ? cfg[x[1]] : (PDEF[x[1]] || '#4fc3f7');
     el.oninput = function () { cfg[x[1]] = el.value; save(); applyPracColors(); };
@@ -5048,7 +5062,7 @@ window.__vlAuto = true;
     var fv = e.target.closest && e.target.closest('[data-fav]'); if (fv) { e.stopPropagation(); favToggle(fv.getAttribute('data-fav')); return; }
     var bt = e.target.closest && e.target.closest('button[data-n]'); if (!bt) return;
     var n = bt.getAttribute('data-n'), i = cfg.pracSel.indexOf(n);
-    if (lxP()) { $('vl_tab_prac').classList.remove('vl-popen'); setPerson(n); return; }   /* LAP X: the one driver of every tab */
+    if (lxP()) { $('vl_tab_prac').classList.remove('vl-popen'); setPerson(n && pKey(n) !== pKey(myName()) ? n : ''); try { pracAnalyze(); } catch (e2) {} return; }   /* LAP X: the one driver of every tab · v3.2.77: ✕ row or the picked driver again = clear */
     else if (i < 0) cfg.pracSel.push(n); else cfg.pracSel.splice(i, 1);
     save(); renderDrivers(); pracAnalyze();
   });
@@ -6116,8 +6130,10 @@ window.__vlAuto = true;
   function pchip(n) {
     var b = $('vl_pchip'); if (!b) return;
     b.innerHTML = (n ? MK() + esc(pName(n)) : '선수 고르기') + ' ▾';
+    var x = $('vl_pchipx'); if (x) x.classList.toggle('on', !!n);
   }
-  $('vl_pchip').onclick = function () { $('vl_tab_prac').classList.toggle('vl-popen'); };
+  $('vl_pchip').onclick = function () { try { if (lxP()) renderDrivers(); } catch (e) {} $('vl_tab_prac').classList.toggle('vl-popen'); };
+  $('vl_pchipx').onclick = function () { $('vl_tab_prac').classList.remove('vl-popen'); setPerson(''); try { pracAnalyze(); } catch (e) {} };
   function pxLapShow(n) {
     var tr = root.querySelector('.px-sel tr[data-lapn="' + n + '"]'); if (!tr) return;
     try { tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { tr.scrollIntoView(); }
@@ -6835,9 +6851,92 @@ window.__vlAuto = true;
       c.style.maxHeight = '';   /* 2026-11-27: back to the full list (no inner scroll) */
     } catch (e) {}
   }
+  /* ---------- 👥 연습 기록 · 선수를 안 골랐을 때: 그날 모든 선수 베스트 · Top 3 · N분 예상, 제목 눌러 정렬 (v3.2.77) ---------- */
+  var pall = { day: '', seq: 0, busy: '', done: 0, all: 0, t: 0 };
+  function pallPjv(p) { return p ? p.n * 1e6 - p.t : -1e12; }
+  function pallDays() { var D = {}; (prac.rows || []).forEach(function (r) { var d = String(r[4] || '').slice(0, 10); if (d) (D[d] = D[d] || []).push(r); }); return D; }
+  function pallRows(dr) {
+    var G = {}, order = [];
+    dr.forEach(function (r) {
+      var x = splitName(r[1]); if (!x.p) return;
+      var k = pKey(x.p) + '|' + x.c.toLowerCase(), g = G[k];
+      if (!g) { g = G[k] = { p: x.p, c: x.c, n: 0, l: 0, b: NaN, bt: '', t3: NaN, pj: null, wt: 0, wp: 0 }; order.push(k); }
+      g.n++; g.l += +r[5] || 0;
+      var f = secs(r[7]); if (f > 0 && !(g.b <= f)) { g.b = f; g.bt = String(r[4] || '').slice(11, 16); }
+      var t = pc.t3[r[0]]; if (t === undefined) g.wt++; else { var tv = secs(t); if (tv > 0 && !(g.t3 <= tv)) g.t3 = tv; }
+      var pj = projOf(r[0]); if (pj === undefined) g.wp++; else if (pj && pallPjv(pj) > pallPjv(g.pj)) g.pj = pj;
+    });
+    return order.map(function (k) { return G[k]; });
+  }
+  function pallPjS(p, short) { if (!p) return '-'; var m = Math.floor(p.t / 60), r = p.t - m * 60; return (p.est ? '≈' : '') + p.n + '/' + m + ':' + (r < 10 ? '0' : '') + (short ? r.toFixed(1) : r.toFixed(3)); }
+  function pallHtml() {
+    var pit = root.classList.contains('vl-pit'), D = pallDays(), dl = Object.keys(D).sort().reverse(); if (!dl.length) return '';
+    if (dl.indexOf(pall.day) < 0) pall.day = dl[0];
+    var G = pallRows(D[pall.day]), K = cfg.pallK || 'b', S = cfg.pallD === -1 ? -1 : 1, pm = +cfg.projMin || 5, today = pall.day === todayS();
+    var val = { s: function (g) { return -g.n; }, l: function (g) { return -g.l; }, b: function (g) { return g.b > 0 ? g.b : null; }, t: function (g) { return g.t3 > 0 ? g.t3 : null; }, p: function (g) { return g.pj ? -pallPjv(g.pj) : null; } };
+    if (!val[K] && K !== 'n') K = 'b';
+    G.sort(function (a, b) {
+      if (K === 'n') return S * nmSort(a.p, b.p) || nmSort(a.c, b.c);
+      var x = val[K](a), y = val[K](b);
+      if (x === null || y === null) return ((x === null) - (y === null)) || nmSort(a.p, b.p);
+      return S * (x - y) || nmSort(a.p, b.p);
+    });
+    var mb = Infinity, mt = Infinity, mp = -1e12;
+    G.forEach(function (g) { if (g.b > 0 && g.b < mb) mb = g.b; if (g.t3 > 0 && g.t3 < mt) mt = g.t3; if (g.pj && pallPjv(g.pj) > mp) mp = pallPjv(g.pj); });
+    var th = function (k, t, c) { var on = K === k; return '<th data-pak="' + k + '" class="' + (c || '') + (on ? ' on' : '') + '">' + t + (on ? ' ' + (S > 0 ? '▲' : '▼') : '') + '</th>'; };
+    var W = '<span class="vl-pw">…</span>';
+    var rows = G.map(function (g, i) {
+      return '<tr data-pan="' + esc(g.p) + '">' + (pit ? '' : '<td class="vl-prk">' + (i + 1) + '</td>') + '<td class="vl-pl vl-pnm"><b>' + (isFav(g.p) ? '<span class="vl-pst">★</span> ' : '') + esc(g.p) + '</b>' + (g.c ? (pit ? '<span class="vl-pcr">' + esc(g.c) + '</span>' : ' <span class="vl-pcr">(' + esc(g.c) + ')</span>') : '') + '</td>' +
+        (pit ? '' : '<td class="vl-psc">' + g.n + '</td><td>' + g.l + '</td>') +
+        '<td' + (g.b === mb ? ' class="vl-p1"' : '') + '>' + (g.b > 0 ? fmtS(g.b) : '-') + (pit || !g.bt ? '' : ' <span class="vl-pcr">' + esc(g.bt) + '</span>') + '</td>' +
+        '<td' + (g.t3 === mt ? ' class="vl-p1"' : '') + '>' + (g.t3 > 0 ? fmtS(g.t3) : g.wt ? W : '-') + '</td>' +
+        '<td class="vl-ppj' + (g.pj && pallPjv(g.pj) === mp ? ' vl-p1' : '') + '">' + (g.pj ? pallPjS(g.pj, pit) : g.wp ? W : '-') + '</td></tr>';
+    }).join('');
+    var days = '';
+    if (dl.length > 1) {
+      var near = dl.slice(0, pit ? 4 : 7), more = dl.slice(near.length);
+      days = '<span class="vl-pady">' + near.map(function (d) { return '<button data-paday="' + d + '" class="' + (d === pall.day ? 'on' : '') + '">' + (d === todayS() ? '오늘' : pdate(d).slice(0, pit ? 5 : 9)) + '</button>'; }).join('') +
+        (more.length ? '<select data-padsel="1"><option value="">더 앞 날짜 ' + more.length + '일</option>' + more.map(function (d) { return '<option value="' + d + '"' + (d === pall.day ? ' selected' : '') + '>' + pdate(d) + '</option>'; }).join('') + '</select>' : '') + '</span>';
+    }
+    var busy = pall.busy === pall.day && pall.all, pg = busy ? '<div class="vl-pall-pg"><i style="width:' + Math.round(pall.done / pall.all * 100) + '%"></i></div>' : '';
+    return '<div class="vl-pall-c"><h5>👥 ' + (today ? '오늘 ' : '') + '모든 선수 · ' + G.length + '명' + (dl.length > 1 ? '' : ' <small>' + pdate(pall.day) + '</small>') + days +
+      '<span class="pjc"><button data-pjm="-1">−</button><input type="number" class="pjin" min="1" max="60" step="1" value="' + pm + '">분<button data-pjm="1">+</button></span><small>' + (pit ? '제목을 눌러 정렬' : '제목을 눌러 정렬 · 줄을 누르면 그 선수') + '</small></h5>' + pg +
+      '<div><table class="vl-pall"><thead><tr>' + (pit ? '' : '<th class="vl-prk">#</th>') + th('n', '선수', 'vl-pl') + (pit ? '' : th('s', '세션') + th('l', '랩')) + th('b', '베스트') + th('t', 'Top 3') + th('p', pm + '분 예상') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="vl-pnote">' + (busy ? 'Top 3 · 예상 불러오는 중… ' + pall.done + '/' + pall.all + ' 세션 (베스트는 바로)' : '보라 = 그 칸 1등 · Top 3 = 연속 3랩 합 · 예상 = 그날 세션 중 가장 좋은 ' + pm + '분 랩/시간(≈ = 세션이 ' + pm + '분보다 짧아 추정)' + ((cfg.favs || []).length ? ' · ★ 즐겨찾기' : '')) + '</div></div>';
+  }
+  function pallOn() { return lxP() && !myName() && cfg.tab === 'prac' && prac.rows.length; }
+  function pallDraw(load) {
+    var box = $('vl_pres'); if (!box || !lxP() || myName() || !prac.rows.length) return;
+    box.innerHTML = pallHtml(); pall.t = Date.now();
+    if (load) pallLoad();
+  }
+  function pallLoad() {
+    var D = pallDays(), day = pall.day, dr = D[day] || []; if (pall.busy === day) return;
+    var need = dr.filter(function (r) { return pc.t3[r[0]] === undefined || pc.laps[r[0]] === undefined; }).map(function (r) { return r[0]; });
+    if (!need.length) return;
+    var seq = ++pall.seq; pall.busy = day; pall.done = 0; pall.all = need.length; pallDraw();
+    pool(need, 4, function (id) { if (seq !== pall.seq) return; return pcFetch(id); }, function (n) {
+      if (seq !== pall.seq) return; pall.done = n;
+      if (Date.now() - pall.t > 1200 && pallOn()) pallDraw();
+    }).then(function () {
+      if (seq !== pall.seq) return;
+      pall.busy = ''; pall.all = 0; pcSave(); if (pallOn()) pallDraw();
+    });
+  }
+  $('vl_pres').addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.vl-pall-c')) return;
+    var h = e.target.closest('[data-pak]'), d = e.target.closest('[data-paday]'), r = e.target.closest('tr[data-pan]');
+    if (h) { var k = h.getAttribute('data-pak'); if ((cfg.pallK || 'b') === k) cfg.pallD = cfg.pallD === -1 ? 1 : -1; else { cfg.pallK = k; cfg.pallD = 1; } save(); pallDraw(); }
+    else if (d) { pall.day = d.getAttribute('data-paday'); if (pall.busy && pall.busy !== pall.day) { pall.seq++; pall.busy = ''; } pallDraw(true); }
+    else if (r) { var n = r.getAttribute('data-pan'); if (root.classList.contains('vl-pit')) ppPick(n, true); else { setPerson(n); try { pracAnalyze(); } catch (e2) {} } }
+  });
+  $('vl_pres').addEventListener('change', function (e) {
+    var t = e.target; if (!t.getAttribute || !t.getAttribute('data-padsel') || !t.value) return;
+    pall.day = t.value; if (pall.busy && pall.busy !== pall.day) { pall.seq++; pall.busy = ''; } pallDraw(true);
+  });
   function renderPracLx(name, rows) {
     var box = $('vl_pres');
-    if (!name) { prac.sum = ''; if (root.classList.contains('vl-pit') && prac.rows.length) { var PL = ppPeople(); box.innerHTML = '<div class="pp-list"><div class="pi-lh">이 기간 선수 ' + PL.length + '명 · 가나다 · 눌러서 선택</div>' + PL.map(function (o) { return ppRow(o, false); }).join('') + '</div>'; return; } box.innerHTML = prac.rows.length ? '<div class="vl-pnone">위의 <b>선수 고르기</b>를 눌러 선수를 고르세요.</div>' : ''; return; }
+    if (!name) { prac.sum = ''; if (prac.rows.length) { pallDraw(true); return; } box.innerHTML = ''; return; }
     var pit = root.classList.contains('vl-pit'), pk0 = pKey(name);
     var mine0 = rows.filter(function (r) { return pKey(r[1]) === pk0; }), cars = {}, carN = {};
     mine0.forEach(function (r) { var c = splitName(r[1]).c, ck = c.toLowerCase(); if (!c) return; cars[ck] = cars[ck] || c; carN[ck] = (carN[ck] || 0) + 1; });
