@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.80
+// @version      3.2.81
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 164;   /* = VER below */
-  /* var VER = 164; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 165;   /* = VER below */
+  /* var VER = 165; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.80';
+  var VERSION = '3.2.81';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -736,6 +736,7 @@ window.__vlAuto = true;
     '.sr-tg{display:inline-flex;border:1px solid #ff7a1a;border-radius:999px;overflow:hidden;margin-right:10px}.sr-tg button{background:none;border:0;color:#b8c0d0;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}.sr-tg button.on{background:#ff7a1a;color:#111}' +
     '.sr-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}.sr-bar .lab{color:#b8c0d0;font-size:14px;margin-left:8px}.pjc .sr-v{min-width:1.6ch;text-align:center;font-size:15px}' +
     '.sr-mg{background:#1a2135 !important;border:1px solid #2b3550 !important;color:#dfe4ee !important;border-radius:9px !important;padding:5px 8px !important;font-size:14px !important;height:auto !important;width:auto !important;margin:0 0 0 8px !important;font-family:inherit !important}' +
+    '.rs-from{color:#a8f0b8;font-size:14px;margin:6px 0;line-height:1.5}.rs-from small{display:block;color:#b8c0d0;font-size:13px}.rs-from button{background:none;border:0;padding:0;color:#ff9e5e;font:inherit;text-decoration:underline;cursor:pointer}.rs-xn{margin:6px 0 0;font-size:13px}' +
     '.sr-xev{background:#141a2c;border:1px dashed #3a4460;border-radius:10px;padding:7px 10px;margin:0 0 10px;color:#b8c0d0;font-size:14px}.sr-xev b{color:#ff9e5e}' +
     '#vl_root table.sr-t th,#vl_root table.sr-t td{white-space:nowrap;vertical-align:middle}#vl_root table.sr-t th.sr-ev{white-space:normal;min-width:64px;max-width:96px;line-height:1.25;cursor:pointer}#vl_root table.sr-t th.sr-ev:hover{color:#ff7a1a}' +
     'table.sr-t th.sr-ev b{display:block;color:#fff;font-size:14px}table.sr-t th.sr-ev small{display:block;color:#9aa4b8;font-size:12px;font-weight:500}table.sr-t th.sr-ev i{display:block;font-style:normal;color:#7d8698;font-size:12px}' +
@@ -5217,6 +5218,20 @@ window.__vlAuto = true;
     return pick.length ? pick[0].id : '';
   }
   function evIsToday(e) { return !!(e && e.id && e.id === evLiveId()); }
+  function evIsPrac(e) { return /practice|연습/i.test((e && e.name) || ''); }
+  /* the events of the period that 대회별 shows: no practice events · at least N drivers in the whole event (# Drivers) · today's event always — 종합 순위 uses these same events */
+  function resEvs() {
+    var mn = +cfg.resMin || 0, todayE = (ev.list || []).filter(evIsToday)[0] || null, inPer = (ev.list || []).filter(function (e) { return resPerOk(e.date || ''); }), per = [], xP = [], xM = [];
+    inPer.forEach(function (e) { if (evIsPrac(e)) xP.push(e); else if (e === todayE || !mn || (e.d || e.n || 0) >= mn) per.push(e); else xM.push(e); });
+    if (todayE && !evIsPrac(todayE) && per.indexOf(todayE) < 0) per.unshift(todayE);
+    return { per: per, inPer: inPer, todayE: todayE, xP: xP, xM: xM, mn: mn };
+  }
+  function resXline(R, long) {
+    var n = R.xP.length + R.xM.length; if (!n) return '';
+    var ls = function (a, cnt) { return a.slice(0, 6).map(function (e) { return esc(e.date.slice(5, 10).replace('-', '.')) + ' ' + esc(e.name) + (cnt ? ' <b>' + (e.d || e.n || 0) + '명</b>' : ''); }).join(' · ') + (a.length > 6 ? ' …' : ''); };
+    if (!long) return '<div class="sr-xev rs-xn">빠진 대회 ' + n + '개' + (R.xP.length ? ' · 연습 ' + R.xP.length : '') + (R.xM.length ? ' · 참가 ' + R.mn + '명 미만 ' + R.xM.length : '') + '</div>';
+    return '<div class="sr-xev">대회별 목록에서 빠진 대회 ' + n + '개' + (R.xP.length ? ' — 연습 ' + R.xP.length + '개: ' + ls(R.xP) : '') + (R.xM.length ? (R.xP.length ? ' / ' : ' — ') + '참가 ' + R.mn + '명 미만 ' + R.xM.length + '개: ' + ls(R.xM, 1) : '') + '</div>';
+  }
   /* Triple / Double A-Main standings page: legs per driver (place · points · laps/time) */
   function evParseMulti(doc) {
     var r = mainParseMulti(doc); if (!r) return null;
@@ -5658,10 +5673,7 @@ window.__vlAuto = true;
     var tog = '<span class="sr-tg"><button data-rmode="ev"' + (cfg.resMode !== 'sr' ? ' class="on"' : '') + '>📋 대회별</button><button data-rmode="sr"' + (cfg.resMode === 'sr' ? ' class="on"' : '') + '>🏆 종합 순위</button></span>';
     if (cfg.resMode === 'sr') { renderSeries(box, '<div class="rs-top">' + tog + '<span class="lab">기간</span>' + RPER.map(function (x) { return '<button class="rs-p' + ((cfg.resPer || 'year') === x[0] ? ' on' : '') + '" data-rper="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<span class="lab sp">선수</span><button class="rs-who" data-dpk="1">' + (me ? '<span class="vl-mk">🏎</span>' + esc(me) : '선수 고르기') + ' ▾</button></div>'); return; }
     /* period + at least N drivers (today's event always) */
-    var per = ev.list.filter(function (e) { return resPerOk(e.date || '') && (evIsToday(e) || !mn || (e.d || e.n || 0) >= mn); });
-    var perAll = ev.list.filter(function (e) { return resPerOk(e.date || ''); }).length;
-    var todayE = ev.list.filter(evIsToday)[0] || null;
-    if (todayE && per.indexOf(todayE) < 0) per.unshift(todayE);
+    var RE = resEvs(), per = RE.per, perAll = RE.inPer.length, todayE = RE.todayE;
     /* the driver's cars in this period (events read so far) */
     var cars = {}, joined = 0, msOf = {}, wait = 0;
     var offN = 0;
@@ -5683,7 +5695,7 @@ window.__vlAuto = true;
       lst.map(function (e) {
         var o = evGet(e.id, cache), ms = o && me ? evMineAll(o, me) : [], m = ms[0], td = e === todayE;
         return '<div class="rs-e' + (e.id === ev.sel ? ' on' : '') + '" data-ev="' + e.id + '"><b>' + esc(e.name) + (td ? ' <span class="rs-lv">● 진행 중</span>' : '') + '</b><span>' + (td ? (e.date.slice(0, 10) === todayS() ? '오늘 ' : '현지 ') : '') + esc(e.date.replace(/-/g, '.').slice(td ? 5 : 0, 10)) + ' · ' + (e.d || e.n) + '명</span>' + (m ? (ms.length > 1 ? '<em>' + ms.length + '종목</em>' : '') + ms.map(function (x) { return '<em class="cl">' + esc(x.cls) + (x.car ? ' <span class="vl-car">(' + esc(x.car) + ')</span>' : '') + ' · ' + evLine(x) + '</em>'; }).join('') : '') + '</div>';
-      }).join('') + (me && wait ? '<div class="rs-wait">⏳ 참가 확인 중 · ' + wait + '개 남음</div>' : '') + (me && offN ? '<div class="rs-wait">📴 저장 안 된 대회 ' + offN + '개 — 인터넷 연결 뒤 확인</div>' : '') + (!lst.length && !(me && (wait || offN)) ? '<div class="vl-pnone">' + (me ? '이 기간에 참가한 대회가 없어요' : '이 기간에 대회가 없어요') + '</div>' : '') + '</div>';
+      }).join('') + resXline(RE) + (me && wait ? '<div class="rs-wait">⏳ 참가 확인 중 · ' + wait + '개 남음</div>' : '') + (me && offN ? '<div class="rs-wait">📴 저장 안 된 대회 ' + offN + '개 — 인터넷 연결 뒤 확인</div>' : '') + (!lst.length && !(me && (wait || offN)) ? '<div class="vl-pnone">' + (me ? '이 기간에 참가한 대회가 없어요' : '이 기간에 대회가 없어요') + '</div>' : '') + '</div>';
     var o = ev.sel ? ev.data[ev.sel] || evGet(ev.sel, cache) : null, right, again = function () { setTimeout(function () { if (cfg.tab === 'res') renderRes(); }, 0); }, live = !!(todayE && ev.sel === todayE.id);
     if (!ev.sel) right = me ? resGraph(per, cache, CAR, joined, wait) : '<div class="vl-pnone"></div>';
     else if (!o) { right = '<div class="vl-pnone">' + (ev.off ? '📴 오프라인 — 이 대회는 저장된 결과가 없어요' : '대회 결과를 읽는 중…') + '</div>'; evLoad(ev.sel, again); }
@@ -5971,15 +5983,14 @@ window.__vlAuto = true;
   }
   function renderSeries(box, top) {
     var me = myName(), mk = pKey(me), cache = evCacheGet(), mn = +cfg.resMin || 0, M = cfg.srM || 'pt';
-    var inPer = ev.list.filter(function (e) { return resPerOk(e.date || ''); });
-    var per = inPer.filter(function (e) { return !mn || (e.d || e.n || 0) >= mn; }), perX = inPer.filter(function (e) { return per.indexOf(e) < 0; });
+    var RE = resEvs(), per = RE.per;   /* = the events 대회별 shows (its driver · car · search picks are not passed on) — no second filter here */
     var G = srGroups(per, cache), C = G.C, again = function () { if (cfg.tab === 'res' && cfg.resMode === 'sr') renderRes(); };
     var ks = Object.keys(C).sort(function (a, b) { return C[b].evs.length - C[a].evs.length || nmSort(C[a].name, C[b].name); });
     var mine = function (g) { return !!(me && g.drv[mk]); };
     if (!C[cfg.srCls]) cfg.srCls = (ks.filter(function (k) { return mine(C[k]); })[0] || ks[0] || '');
     var perN = RPER.filter(function (x) { return x[0] === (cfg.resPer || 'year'); })[0][1];
     var left = '<div class="vl-lxc rs-l"><div class="rs-lh"><h5>클래스<small>' + perN + ' · 대회 ' + per.length + '개</small></h5>' +
-      '<div class="rs-min">참가 <span class="pjc"><button data-rmin="-1">−</button><input type="number" class="rminin" min="0" max="99" value="' + mn + '">명<button data-rmin="1">+</button></span> 이상만</div></div>' +
+      '<div class="rs-from">📋 대회별 목록 대회 ' + per.length + '개로 계산<small>' + (mn ? '참가 ' + mn + '명 이상 · ' : '') + '연습 제외 · <button data-rmode="ev">대회별에서 바꾸기</button></small></div></div>' +
       ks.map(function (k) {
         var g = C[k], my = '';
         if (mine(g)) { var R = srRank(g, M === 'sp' ? 'pt' : M), ix = R.ok.map(function (d) { return d.k; }).indexOf(mk), dd = R.ok[ix] || R.out.filter(function (d) { return d.k === mk; })[0]; my = '<em>🏎 ' + esc(me) + ' ' + (ix >= 0 ? '<b class="sr-me">' + (ix + 1) + '위</b>' : '순위 밖') + ' · ' + (dd ? dd.n : 0) + '개 출전</em>'; }
@@ -5995,7 +6006,7 @@ window.__vlAuto = true;
         '<span class="lab">최소</span><span class="pjc"><button data-srmin="-1">−</button><b class="sr-v">' + MIN + '</b>개 대회<button data-srmin="1">+</button></span>' +
         '<select class="sr-mg" data-srmg="1"><option value="">다른 클래스와 합치기 ▾</option>' + ks.filter(function (k) { return k !== g.k; }).map(function (k) { return '<option value="' + esc(k) + '">' + esc(C[k].name) + ' (대회 ' + C[k].evs.length + '개)</option>'; }).join('') + '</select>' +
         kids.map(function (x) { return '<button class="rs-car" data-srun="' + esc(x) + '">합침: ' + esc(g.raw[x] || x) + ' ✕</button>'; }).join('') + '</div>' +
-        (perX.length ? '<div class="sr-xev">제외된 대회 ' + perX.length + '개 (참가 ' + mn + '명 미만): ' + perX.slice(0, 8).map(function (e) { return esc(e.date.slice(5, 10).replace('-', '.')) + ' ' + esc(e.name) + ' <b>' + (e.d || e.n || 0) + '명</b>'; }).join(' · ') + (perX.length > 8 ? ' …' : '') + '</div>' : '') +
+        resXline(RE, 1) +
         (M === 'sp' && R.miss ? '<div class="rs-wait">⏳ 예선 기록 읽는 중 · ' + R.miss + '쪽 남음</div>' : '');
       var sh = M === 'pt' ? '점수<span class="pjc sr-n"><small>좋은</small><button data-srn="-1">−</button><b class="sr-v">' + N + '</b>개<button data-srn="1">+</button></span>' : M === 'wr' ? '이긴 비율<small class="sr-hs">평균</small>' : M === 'h2h' ? '맞대결 승률' : '베스트 랩<small class="sr-hs">그날 1등 대비</small>';
       var th = '<tr><th>#</th><th>선수</th><th class="sr-sc">' + sh + '</th><th>대회</th><th>우승</th>' + g.evs.map(function (x) { return '<th class="sr-ev" data-ev="' + esc(x.e.id) + '" data-evc="' + esc(x.cls) + '" data-srgo="1" title="이 대회 결과 열기"><b>' + esc(x.e.date.slice(5, 10).replace('-', '.')) + '</b><small>' + esc(x.e.name) + '</small><i>' + (x.e.d || x.e.n || 0) + '명</i></th>'; }).join('') + '</tr>';
