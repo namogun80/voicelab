@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.81
+// @version      3.2.82
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 165;   /* = VER below */
-  /* var VER = 165; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 166;   /* = VER below */
+  /* var VER = 166; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.81';
+  var VERSION = '3.2.82';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -6400,7 +6400,7 @@ window.__vlAuto = true;
         var info = esc(r[2]) + ' · ' + esc(m.t) + ' · ' + esc((r[5] || '') + '/' + (r[6] || '')) + ' · ' + m.pos + '위' + (m.grid ? '(' + (m.k === '메인' ? '그리드' : '출발') + ' ' + m.grid + ')' : '') + ' · 베스트 ' + fmtS(f) + (ls ? ' · 가운데값 ' + ls.med.toFixed(3) : '') + (pc.t3[r[0]] ? ' · Top 3 ' + fmtS(secs(pc.t3[r[0]])) : '');
         var gr = lst.length > 1 ? '<h6>⏱ 랩타임 · 베스트 차 <small>위 = 빠름</small></h6>' + lapGapSvg(lst, [], pit ? 340 : 520, 180) + '<h6>🏁 랩마다 순위 <small>위 = 1위</small></h6>' + mrPosSvg(d.lp, pit ? 340 : 520, 130) : '';
         var det = '<div class="vl-mrd"><div class="dh"><span>' + info + '</span><a href="/results/?p=view_race_result&id=' + esc(m.rid) + '" target="_blank" rel="noopener">LiveRC ↗</a></div>' + tireBlock(r, x) +
-          (lst.length ? '<div class="vl-mrg"><div class="g">' + gr + '</div><div class="vl-lts">' + lapTbl(lst, true, true) + '</div></div>' : '<div class="vl-pnone">랩 기록이 없어요</div>') + '</div>';
+          (lst.length ? '<div class="vl-mrg"><div class="g">' + gr + '</div><div class="vl-lts">' + lapTbl(lst, true, false) + '</div></div>' : '<div class="vl-pnone">랩 기록이 없어요</div>') + '</div>';
         l1 += '<tr class="mrx"><td colspan="' + (pit ? 3 : 9) + '">' + det + '</td></tr>';
       }
       return l1;
