@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 163;   /* = VER below */
-  /* var VER = 163; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 164;   /* = VER below */
+  /* var VER = 164; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,9 +34,9 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.79';
+  var VERSION = '3.2.80';
   /* the ten alert tones (names here, sounds in TONES below) */
-  var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종', '출발 총성'];
+  var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
   var warnOld = false;
   var others = document.querySelectorAll('#vl_root');
@@ -50,7 +50,7 @@
   var cfg = { sel: {}, targets: '', all: false, sayName: true, sayLap: true, dec: 2, unit: false, pad: 2, sayTime: true, sayPos: false, sayBest: true, gapLead: true, gapLeadLaps: 0, gapAhead: true, gapAheadLaps: 0, rate: 1.1, wake: true, open: true, tab: 'set', colEl: true, colPace: true, colTop3: true, sortK: 'p', sortD: 1, pracFrom: '', pracTo: '', pracSel: [], closeOn: true, closeSec: 1, closeColor: '#ff2bd6', closeV2: 1, dingAhead: false, dingTone: 0, colOrder: null, colHide: null, trendSrc: 'best', graphSel: [], gShow: { pos: true, lap: true, avg: true, list: true }, gBackfill: true, paceColor: true, bhdColor: true, avgMode: 'top10', avgOut: 15, lastDiff: false, psK: 'd', psD: -1, pcUp: '#3ddc84', pcDown: '#ff7a7a', pcTop: '#d27cff', consOn: true, consPct: 90, consCol: '#4fc3f7', pgShow: { best: true, t3: true }, pdrvHide: false, full: null, pcolOrder: null, pcolHide: {}, projMin: 5, projOut: 0, lapDev: 0.5, lapNear: '#3ddc84', lapFar: '#ffa94d', lapBest: '#d27cff', trkRecent: [], trkHide: false, voice: 'def', runOn: false, runMin: 5, runSec: 0, fuelOn: false, fuelMin: 7, fuelSec: 0, pitWord: '피트 인', pitTarget: 10, pitFast: '#3ddc84', pitSlow: '#ff5252', favs: [], lineAfterPit: false, voiceOn: true, raceOn: true, runWord: '주행 완료', gOpen: {}, syncUrl: '', syncKey: '', _ts: 0, closeAfter: 3, lapLive: true, liveSec: 2, liveOk: '#3ddc84', liveNear: '#ffa94d', liveOver: '#ff5252', lapPass: true, qualOn: true, qualMode: 'auto', qualOpen: true, zoom: 100,
     teamOn: false, teams: [], teamOf: {}, ptsMode: 'fixed', ptsFixed: [10, 8, 6, 5, 4, 3, 2, 1], ptsCustom: [10, 8, 6, 5, 4, 3, 2, 1], bonusBest: false, bonusFin: false, teamAuto: true, teamSay: true, teamSayLive: false,
     gAllPrac: true, gVoice: true, gVoiceBold: true, mainSay: true,
-    nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, startGun: false, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, mapOn: true, mapBlue: true, mapDir: {}, lxG2: 'map', fxMove: true, fxPod: true, fxFast: true, fxFastSec: 5, fxFire: true, fxGauge: true, fxFlow: true, fxFinal: true, finSay: true, finWord: '레이스 종료', finPos: true,
+    nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, mapOn: true, mapBlue: true, mapDir: {}, lxG2: 'map', fxMove: true, fxPod: true, fxFast: true, fxFastSec: 5, fxFire: true, fxGauge: true, fxFlow: true, fxFinal: true, finSay: true, finWord: '레이스 종료', finPos: true,
     remOn: true, remAt: { 180: false, 120: true, 60: true, 30: true, 10: false }, posChg: true, gapBehind: true, behindSec: 1, autoFit: true, bigView: false, v227: 1,
     gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srMerge: {}, carAll: false, carTb: 'car' };
   var koVoice = null, koVoices = [], femVoices = [];
@@ -78,7 +78,12 @@
   /* v3.2.0: one driver, voice = lap time only — the one-driver options are fixed; gaps only on the same lap */
   cfg.voiceMerge = false; cfg.voiceLatest = true; cfg.selKeep = true; cfg.toneAuto = false; cfg.all = false; cfg.targets = ''; cfg.gapLeadLaps = 0; cfg.gapAheadLaps = 0;
   if (!(+cfg.closePct > 0)) cfg.closePct = 21;
-  if (!cfg.v3214) { cfg.v3214 = 1; cfg.qualMode = 'auto'; }   /* qualifier standings follow the event's own rule (LiveRC "Qual Points" → points) */
+  if (!cfg.v3214) { cfg.v3214 = 1; cfg.qualMode = 'auto'; }
+  if (!cfg.v3280) {   /* v3.2.80: the start gun (tone 10) is gone — anything set to it goes back to the default sound */
+    cfg.v3280 = 1; delete cfg.startGun;
+    [['passLead', 5], ['passOther', 2], ['passMe', 6]].forEach(function (x) { if (+cfg[x[0]] === 9) cfg[x[0]] = x[1]; });
+    Object.keys(cfg.sel || {}).forEach(function (k) { var o = cfg.sel[k]; if (o && +o.ti === 9) o.ti = 0; });
+  }   /* qualifier standings follow the event's own rule (LiveRC "Qual Points" → points) */
   if (cfg.pracCar && !cfg.car) cfg.car = cfg.pracCar; delete cfg.pracCar;
   /* v3.2.0: the voice driver is kept by the person's name (LiveRC "name car" → name) */
   if (!cfg.v320) {
@@ -551,7 +556,7 @@
     /* PC / iPad: no voice controls */
     '#vl_root:not(.vl-pit) .grp[data-g=voice],#vl_root:not(.vl-pit) #vl_go,#vl_root:not(.vl-pit) #vl_unl{display:none !important}' +
     '#vl_root:not(.vl-pit) label:has(#vl_finsay),#vl_root:not(.vl-pit) .lim:has(#vl_finw),#vl_root:not(.vl-pit) .lim:has(#vl_finpos),#vl_root:not(.vl-pit) label:has(#vl_finpos),' +
-    '#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_msay),#vl_root:not(.vl-pit) .gap:has(#vl_msay),#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_sgun),#vl_root:not(.vl-pit) .gap:has(#vl_sgun),' +
+    '#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_msay),#vl_root:not(.vl-pit) .gap:has(#vl_msay),' +
     '#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_remon),#vl_root:not(.vl-pit) .gap:has(#vl_remon),#vl_root:not(.vl-pit) .gap:has(#vl_tqsay),' +
     '#vl_root:not(.vl-pit) .sub2:has(+ .gap #vl_gl),#vl_root:not(.vl-pit) .gap:has(#vl_gl),#vl_root:not(.vl-pit) .gap:has(#vl_ga),#vl_root:not(.vl-pit) .gap:has(#vl_gbh),#vl_root:not(.vl-pit) .gap:has(#vl_posc),' +
     '#vl_root:not(.vl-pit) label:has(#vl_gcsay),#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_ding),#vl_root:not(.vl-pit) .gap:has(#vl_ding),#vl_root:not(.vl-pit) label:has(#vl_tsay),#vl_root:not(.vl-pit) label:has(#vl_tsayl){display:none !important}' +
@@ -835,7 +840,7 @@
     '<div style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px">랩타임 소수점<select id="vl_dec" style="background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:4px;font-size:15px"><option value="0">0자리 (23초)</option><option value="1">1자리 (23.6초)</option><option value="2">2자리 (23.69초)</option><option value="3">3자리 (23.698초)</option></select><span style="color:#999;font-size:12px">아래는 버림</span></div>' +
     '<div style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px">앞뒤 여유<select id="vl_pad" style="background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:4px;font-size:15px"><option value="0">없음</option><option value="1">짧게</option><option value="2">보통</option><option value="3">길게</option></select><span style="color:#999;font-size:12px">앞뒤가 잘리면 늘리세요</span></div>' +
     '<div style="display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0">알림음 크기<input type="range" id="vl_tvol" min="20" max="100" step="5" style="flex:1;accent-color:#ff7a1a"><b id="vl_tvv" style="width:44px"></b><button class="pb2" id="vl_tvt" title="알림음 들어 보기">▶</button></div>' +
-    '<div class="lim" style="margin:0 0 8px"><span style="color:#999">음성 크기는 그대로 · 알림음(띵·선수별 소리·출발 총성)만</span></div>' +
+    '<div class="lim" style="margin:0 0 8px"><span style="color:#999">음성 크기는 그대로 · 알림음(띵·선수별 소리·통과 알림음)만</span></div>' +
     '<div class="sub"><span>여러 명이 함께 지나갈 때</span></div>' +
     '<div class="gap"><label><input type="checkbox" id="vl_vmerge">1.5초 안에 함께 지나가면 <b>한 문장으로 묶어서</b></label>' +
     '<div class="lim"><span style="color:#999">“남호 23.4, 형준 23.6” · 끄면 한 명씩 차례로(앞 안내가 끝난 뒤 다음)</span></div>' +
@@ -860,14 +865,11 @@
     '<div class="sub"><span>🏆 메인전</span></div>' +
     '<div class="gap"><label><input type="checkbox" id="vl_msay">메인전 음성 — 범프권 진입·밖, “A메인 진출 · N번 그리드”, 전동 “종합 N위”</label>' +
     '<div class="lim"><span style="color:#999">오늘 대회에 메인 출전표(Main Events)가 있으면 🏆 메인 탭이 생겨요</span></div></div>' +
-    '<div class="sub"><span>🔫 레이스 출발</span></div>' +
-    '<div class="gap"><label><input type="checkbox" id="vl_sgun">레이스가 출발하면 <b>출발 총성</b> 한 번</label>' +
-    '<div class="lim"><span style="color:#999">남은 시간이 처음 줄기 시작할 때 · 안내 선수가 달리는 경기에서만 · Open Practice 제외</span> <button class="pb2" id="vl_sgunt">▶ 듣기</button></div></div>' +
     '<div class="sub"><span>⏱ 남은 시간 알림</span></div>' +
     '<div class="gap"><label><input type="checkbox" id="vl_remon">남은 시간을 음성으로 알림 <small style="color:#999">(안내 선수가 달리는 경기에서만 · Open Practice 제외)</small></label>' +
     '<div class="lim" id="vl_remat">' + [180, 120, 60, 30, 10].map(function (t) { return '<label><input type="checkbox" data-rt="' + t + '">' + (t >= 60 ? t / 60 + '분' : t + '초') + '</label>'; }).join(' ') + '</div></div>' +
-    '<div class="gap"><label><input type="checkbox" id="vl_tqsay">🏆 예선에서 TQ가 예상되면 남은 시간 알림 뒤에 함께 말하기</label>' +
-    '<div class="lim">문구 <input type="text" id="vl_tqword" style="width:140px;background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 6px;font-size:15px"> <span style="color:#999">예: “1분 남음, TQ 예상” · 안내 선수가 2명 이상이면 이름도</span></div></div>' +
+    '<div class="gap"><label><input type="checkbox" id="vl_tqsay">🏆 예선에서 <b>예상 등수</b>도 함께 말하기</label>' +
+    '<div class="lim">1위 문구 <input type="text" id="vl_tqword" style="width:140px;background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 6px;font-size:15px"> <span style="color:#999">2위부터 “N등 예상” · 🏁 레이스 종료 때도 “예선 N등 예상” · 안내 선수가 2명 이상이면 이름도</span></div></div>' +
     '<div class="sub" id="vl_gapsec"><span>📏 차이 안내 · Behind · 접전</span></div>' +
     '<div class="sub2">🔊 음성</div>' +
     '<div class="gap"><label><input type="checkbox" id="vl_gl">1위일 때 → 2위와의 차이</label>' +
@@ -1231,8 +1233,7 @@
   bind('vl_ding', 'dingAhead');
   $('vl_bigb').onclick = function () { cfg.bigView = !cfg.bigView; save(); renderRaceBoard(true); };
   bind('vl_nmulti', 'nameMulti'); bind('vl_selkeep', 'selKeep', function () { Object.keys(rows).forEach(rowSync); }); bind('vl_toneauto', 'toneAuto');
-  bind('vl_vmerge', 'voiceMerge'); bind('vl_msay', 'mainSay'); bind('vl_vlatest', 'voiceLatest'); bind('vl_sgun', 'startGun');
-  $('vl_sgunt').onclick = function () { playTone(9); };
+  bind('vl_vmerge', 'voiceMerge'); bind('vl_msay', 'mainSay'); bind('vl_vlatest', 'voiceLatest');
   /* 🔔 LAP X pass tones */
   (function () {
     var no = '<option value="-1">없음</option>';
@@ -1963,7 +1964,6 @@
     { p: [{ w: 'sine', f: 523, g: .18, a: .005, r: .35 }, { w: 'sine', f: 2093, g: .035, a: .003, r: .05 }] },        /* 마림바 */
     { p: [{ w: 'sine', f: 950, f2: 480, gl: .09, g: .13, a: .004, r: .16 }] },                 /* 물방울 */
     { p: [{ w: 'sine', f: 392, g: .14, a: .010, r: .75 }, { w: 'sine', f: 784, g: .035, a: .010, r: .45 }, { w: 'sine', f: 1082, g: .02, a: .006, r: .25 }] },   /* 낮은 종 */
-    { nz: [{ bp: 1400, q: 1.5, g: .22, a: .001, r: .035 }, { bp: 1250, q: 1.5, g: .18, a: .001, r: .04, t: .012 }, { bp: 1100, q: 1.2, g: .16, a: .002, r: .10, t: .024 }] }   /* 출발 총성 (cap gun “팡”) */
   ];
   var toneOut = null, toneCtxOf = null;
   function toneVol() { var v = +cfg.toneVol; return (v > 0 ? Math.min(100, v) : 70) / 100; }
@@ -2226,7 +2226,7 @@
         var used = {}; on.forEach(function (k) { var o = cfg.sel[k]; if (o.tone) used[+o.ti || 0] = 1; });
         on.forEach(function (k) {
           var o = cfg.sel[k]; if (o.tone !== undefined) return;
-          for (var i = 0; i < TONE_NAMES.length - 1; i++) if (!used[i]) { used[i] = 1; o.tone = true; o.ti = i; o.auto = true; if (touched.indexOf(k) < 0) touched.push(k); break; }   /* the start gun is never handed out */
+          for (var i = 0; i < TONE_NAMES.length; i++) if (!used[i]) { used[i] = 1; o.tone = true; o.ti = i; o.auto = true; if (touched.indexOf(k) < 0) touched.push(k); break; }
         });
       }
     }
@@ -3663,14 +3663,20 @@
       /* only today's event (the date heading of the newest event) */
       [].forEach.call(doc.querySelectorAll('h1,h2,h3,h4,h5,h6'), function (x) { var t = Date.parse(x.textContent.trim()); if (t > 0 && Math.abs(Date.now() - t) < 2 * 86400e3) today = true; });
       [].forEach.call(doc.querySelectorAll('a[href*="view_round_ranking"]'), function (a) { var m = a.textContent.match(/Qualifier Round\s*(\d+)\s*Rankings/i); if (m) links[+m[1]] = a.getAttribute('href'); });
-      [].forEach.call(doc.querySelectorAll('a[href*="view_heat_sheet"]'), function (a) { var m = a.textContent.match(/Qualifier Round\s*(\d+)/i); if (m && +m[1] === round) sheet = true; });
+      [].forEach.call(doc.querySelectorAll('a[href*="view_heat_sheet"]'), function (a) { var m = a.textContent.match(/Qualifier Round\s*(\d+)/i); if (m && +m[1] === round) sheet = a.getAttribute('href') || true; });
       var pl = [].slice.call(doc.querySelectorAll('a[href*="view_points"]')).filter(function (a) { return /qual/i.test(a.textContent); })[0];
       var bm = pl && pl.textContent.match(/(\d+)\s*of\s*(\d+)/i);
       if (!today || !(sheet || links[round])) { qd.ok = false; return null; }
       var ns = Object.keys(links).map(Number).filter(function (n) { return n <= round; }), got = {}, pts = null;
       var jobs = ns.map(function (n) { return fetch(links[n], { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) { got[n] = parseRanking(t, cls); }); });
       if (pl) jobs.push(fetch(pl.getAttribute('href'), { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) { pts = parsePoints(t, cls); }, function () {}));
-      return Promise.all(jobs).then(function () { if (qd.key === key) { qd.rounds = got; qd.points = pts; qd.hasPts = !!pl; qd.bestN = bm ? +bm[1] : 0; qd.ofN = bm ? +bm[2] : 0; qd.ok = true; } });
+      /* this round's heat sheet: drivers of this class in heats not run yet (their round is estimated from the round before) */
+      var left = null;
+      if (typeof sheet === 'string') jobs.push(fetch(sheet, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+        var hs = evParseSheet(new DOMParser().parseFromString(t, 'text/html')).filter(function (x) { return nmKey(x.label).indexOf(nmKey(cls)) === 0; });
+        if (hs.length) { left = {}; hs.forEach(function (x) { if (!x.done) x.rows.forEach(function (r) { left[nmKey(r.name)] = 1; }); }); }
+      }, function () {}));
+      return Promise.all(jobs).then(function () { if (qd.key === key) { qd.rounds = got; qd.points = pts; qd.hasPts = !!pl; qd.bestN = bm ? +bm[1] : 0; qd.ofN = bm ? +bm[2] : 0; qd.left = left; qd.ok = true; } });
     }).then(function () { qd.busy = false; qd.at = Date.now(); qd.err = ''; qd.html = ''; renderQual(); },
       function () { qd.busy = false; qd.at = Date.now(); qd.err = 'LiveRC 결과 페이지를 읽지 못했습니다'; qd.html = ''; renderQual(); });
   }
@@ -3687,6 +3693,17 @@
       if (lt && (running || !e.r[R])) { e.r[R] = lt; e.est[R] = true; }
     });
     return Object.keys(by).map(function (k) { return by[k]; });
+  }
+  /* v3.2.80: drivers whose heat of this round has not run yet → this round = their round before (else the one before that), so an early heat
+     is not ranked only against the drivers that have run. Heat sheet when read; otherwise everyone with an earlier round but none in this one. */
+  function qualFill(list, R) {
+    if (!(R > 1)) return list;
+    list.forEach(function (e) {
+      if (e.r[R] || e.live) return;
+      if (qd.left && !qd.left[nmKey(e.name)]) return;
+      for (var n = R - 1; n >= 1; n--) if (e.r[n]) { e.r[R] = e.r[n]; e.est[R] = true; e.prevEst = n; return; }
+    });
+    return list;
   }
   /* LiveRC tie-breaker (IFMAR, used for every event): counted scores best first, one by one → counted rounds' laps/time best first */
   function tbKey(e) { return (e.tbP || []).slice().sort(function (x, y) { return x - y; }).join(','); }
@@ -4270,8 +4287,9 @@
     var now = qualRank(qualEntries(sc, R, true), R, mode), before = qualRank(qualEntries(sc, R, false), R, mode), pos0 = {};
     before.forEach(function (e, i) { pos0[nmKey(e.name)] = i + 1; });
     /* for the 👤 big cards: predicted standing (and change) per driver, predicted TQ */
-    qd.pred = {}; qd.tq = now[0] && now[0].best ? now[0].name : '';
-    now.forEach(function (e, i) { var p0 = pos0[nmKey(e.name)]; qd.pred[nmKey(e.name)] = { rank: e.best ? i + 1 : 0, chg: e.best && p0 ? p0 - (i + 1) : 0 }; });
+    var nowP = mode === 'points' && R > 1 ? qualRank(qualFill(qualEntries(sc, R, true), R), R, mode) : now;   /* voice · big card: heats still to run counted with their round before */
+    qd.pred = {}; qd.tq = nowP[0] && nowP[0].best ? nowP[0].name : '';
+    nowP.forEach(function (e, i) { var p0 = pos0[nmKey(e.name)]; qd.pred[nmKey(e.name)] = { rank: e.best ? i + 1 : 0, chg: e.best && p0 ? p0 - (i + 1) : 0 }; });
     var rowCls = function (e) { return e.voice ? ' class="vl-qv"' : e.live ? ' class="vl-ql"' : ''; };
     var nmCell = function (e, tq) { return '<td class="vl-qn">' + (e.live ? '<i class="vl-qd"></i>' : '') + (e.voice ? MK() : '') + (tq ? '🏁 ' : '') + nmH(e.name) + (tq ? ' <small class="vl-qtq">TQ</small>' : '') + '</td>'; };
     var chg = function (e, i) { var p0 = pos0[nmKey(e.name)]; if (!p0 || p0 === i + 1) return '<td class="vl-qc">–</td>'; return p0 > i + 1 ? '<td class="vl-qc vl-qup">▲' + (p0 - i - 1) + '</td>' : '<td class="vl-qc vl-qdn">▼' + (i + 1 - p0) + '</td>'; };
@@ -7456,6 +7474,8 @@
     passQ = { pri: pri, tone: tone };
     setTimeout(function () { var q = passQ; passQ = null; try { if (actx && actx.state !== 'running') { actx.resume(); passSum(); } playTone(q.tone, true); } catch (e) {} }, 150);
   }
+  /* 🏆 predicted qualifying standing for the voice: 1st = “TQ 예상”, others “N등 예상” ('' when there is none yet) */
+  function qPredWord(d) { var q = qd && qd.pred && qd.pred[nmKey(nameOf(d))]; if (!q || !(q.rank > 0)) return ''; return q.rank === 1 ? (cfg.tqWord || 'TQ 예상') : q.rank + '등 예상'; }
   function remWord(T) { return T >= 60 ? (T % 60 ? Math.floor(T / 60) + '분 ' + (T % 60) + '초' : T / 60 + '분') : T + '초'; }
   function fixD(x) { return x.toFixed(Math.max(1, Math.min(2, +cfg.dec || 1))); }
   /* practice run summary: best (site F:), VoiceLab average, share of laps within the set seconds of the best */
@@ -7489,11 +7509,6 @@
     } else if (running && cfg.voiceOn !== false && cfg.raceOn !== false && cfg.remOn !== false && !prcNow && nVoice && remNow > 0 && rs.rem === rs.rem) {
       [180, 120, 60, 30, 10].forEach(function (T) { if ((cfg.remAt || {})[T] && !rs.remAnn[T] && rs.rem > T && remNow <= T) { rs.remAnn[T] = 1; remMsg = remWord(T) + ' 남음'; } });
     }
-    /* 🔫 race start: the clock sat still at the full time, then starts running down (not when the page is opened mid-race) */
-    if (remNow > 0 && remNow === rs.rem) rs.still = (rs.still || 0) + 1;
-    if (running && cfg.startGun && cfg.voiceOn !== false && cfg.raceOn !== false && !prcNow && nVoice && !rs.gun && remNow > 0 && rs.rem === rs.rem && remNow < rs.rem && (rs.still || 0) >= 4 &&
-        !all.some(function (d) { return (+d.laps || 0) > 0; })) { rs.gun = 1; playTone(9); }
-    if (remNow > 0 && remNow < rs.rem) rs.still = 0;
     var clkRun = remNow > 0 && rs.rem > 0 && remNow < rs.rem;   /* the race clock is counting down (before the start the elapsed time can still be the last race's) */
     if (clkRun) rs.clk = 1;
     rs.rem = remNow;
@@ -7562,7 +7577,11 @@
         var bc = all.filter(function (x) { return +x.position === pos + 1; })[0], bg = bc ? gapInfo(bc, d, raceClock(all)) : null;
         if (bg && bg.laps === 0 && bg.time >= 0 && bg.time <= closeSecNow() + 0.0005) parts.push('뒤차 ' + bg.time.toFixed(1) + '초');
       } catch (e) {}
-      if (finNow && race && cfg.finSay !== false) extra.push((cfg.finWord || '레이스 종료') + (cfg.finPos !== false ? ', ' + (pos || rs.fin[key]) + '등' : ''));
+      if (finNow && race && cfg.finSay !== false) {
+        if (cfg.tqSay !== false && qualRound(sc)) try { renderQual(); } catch (e) {}   /* this last lap counted in the prediction */
+        var fq = cfg.tqSay !== false && qualRound(sc) ? qPredWord(d) : '';   /* 🏆 + predicted qualifying standing: “예선 TQ 예상” / “예선 7등 예상” */
+        extra.push((cfg.finWord || '레이스 종료') + (cfg.finPos !== false ? ', ' + (pos || rs.fin[key]) + '등' : '') + (fq ? ', 예선 ' + fq : ''));
+      }
       extra.forEach(function (x) { parts.push(x); });
       if (extra.length && !(t.nm === undefined ? cfg.sayName : t.nm) && parts.indexOf(name) < 0 && nVoice > 1) parts.unshift(name);   /* several drivers: say whose pit / run it is */
       var msg = parts.filter(Boolean).join(', ');
@@ -7570,9 +7589,10 @@
       vsaid[key] = laps; say(key, msg, t.tone ? +t.ti || 0 : -1, hf, true);   /* tone first, then the words — through the queue, ahead of extras */
     });
     if (dingNow) ding();
-    if (remMsg && cfg.tqSay !== false && cfg.tqWord && !prcNow && qd && qd.pred) {   /* 🏆 qualifier: a voice driver heading for TQ → “1분 남음, TQ 예상” */
-      var tqN = all.filter(function (d) { var q = match(d) && qd.pred[nmKey(nameOf(d))]; return q && q.rank === 1; }).map(function (d) { return (match(d).alias) || nameOf(d); });
-      if (tqN.length) remMsg += ', ' + cfg.tqWord;
+    if (remMsg && cfg.tqSay !== false && !prcNow && qualRound(sc) && qd && qd.pred) {   /* 🏆 qualifier: “1분 남음, TQ 예상” / “1분 남음, 7등 예상” (names when several voice drivers) */
+      var qW = all.filter(function (d) { return match(d) && !rs.fin[keyOf(d)]; }).map(function (d) { var w = qPredWord(d); return w ? { n: match(d).alias || nameOf(d), w: w } : null; }).filter(Boolean);
+      if (qW.length === 1 && (cfg.nameMulti && nVoice < 2)) remMsg += ', ' + qW[0].w;
+      else if (qW.length) remMsg += ', ' + qW.map(function (x) { return x.n + ' ' + x.w; }).join(', ');
     }
     if (remMsg) say('rem', remMsg, -1);
     try { teamTick(all, sc, sid, prcNow, over); } catch (e) {}
