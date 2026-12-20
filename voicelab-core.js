@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 166;   /* = VER below */
-  /* var VER = 166; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 167;   /* = VER below */
+  /* var VER = 167; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.82';
+  var VERSION = '3.2.83';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -52,7 +52,7 @@
     gAllPrac: true, gVoice: true, gVoiceBold: true, mainSay: true,
     nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, mapOn: true, mapBlue: true, mapDir: {}, lxG2: 'map', fxMove: true, fxPod: true, fxFast: true, fxFastSec: 5, fxFire: true, fxGauge: true, fxFlow: true, fxFinal: true, finSay: true, finWord: '레이스 종료', finPos: true,
     remOn: true, remAt: { 180: false, 120: true, 60: true, 30: true, 10: false }, posChg: true, gapBehind: true, behindSec: 1, autoFit: true, bigView: false, v227: 1,
-    gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srMerge: {}, carAll: false, carTb: 'car' };
+    gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqFirst: true, tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srMerge: {}, carAll: false, carTb: 'car' };
   var koVoice = null, koVoices = [], femVoices = [];
   var VPRESET = { def: { i: -1, pitch: 1, rate: 1 }, f1: { i: 0, pitch: 1.05, rate: 1 }, f2: { i: 1, pitch: 1.22, rate: 1.03 }, f3: { i: 2, pitch: 0.9, rate: 0.95 } };
   var CFG_KEYS = Object.keys(cfg), CFG_DEF = JSON.parse(JSON.stringify(cfg));
@@ -215,7 +215,7 @@
     '#vl_qual .vl-qsh{font-size:12px;font-weight:800;color:#fff;padding:6px 10px;background:#16161b;border-top:1px solid #26262c}#vl_qual .vl-qsh small{color:#888;font-weight:400}' +
     '#vl_qual .vl-qt{display:table;border-collapse:collapse;width:auto;font-variant-numeric:tabular-nums}#vl_qual .vl-qt tr{display:table-row;float:none;opacity:1}#vl_qual .vl-qt th,#vl_qual .vl-qt td{display:table-cell;padding:5px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #1c1c21;font-size:14px;color:#e6e6ea;float:none}' +
     '#vl_qual .vl-qt th{background:#202026;color:#aaa;font-size:11px;font-weight:700}#vl_qual .vl-qt tr:nth-child(odd) td{background:#121216}#vl_qual .vl-qt .vl-qn{text-align:left}#vl_qual .vl-qt .vl-qp{text-align:center;font-weight:800}#vl_qual .vl-qt .vl-qc{text-align:center;color:#666}' +
-    '#vl_qual .vl-qup{color:#3ddc84 !important;font-weight:700}#vl_qual .vl-qdn{color:#ff6b6b !important;font-weight:700}#vl_qual .vl-qw{color:#777 !important}#vl_qual td.vl-qe,#vl_qual td.vl-qe b{color:#3ddc84}#vl_qual td small{font-size:10px;margin-left:4px;color:#3ddc84}' +
+    '#vl_qual .vl-qup{color:#3ddc84 !important;font-weight:700}#vl_qual .vl-qdn{color:#ff6b6b !important;font-weight:700}#vl_qual .vl-qw{color:#777 !important}#vl_qual td.vl-qe,#vl_qual td.vl-qe b{color:#3ddc84}#vl_qual td.vl-qe2,#vl_qual td.vl-qe2 b{color:#7fc8ff}#vl_qual td small{font-size:10px;margin-left:4px;color:#3ddc84}' +
     '#vl_qual tr.vl-ql td{background:#12301f !important}#vl_qual tr.vl-ql .vl-qn{color:#3ddc84;font-weight:700}#vl_qual tr.vl-qv td{background:#2a1838 !important}#vl_qual tr.vl-qv .vl-qn{color:#d27cff;font-weight:800}' +
     '#vl_qual .vl-qd{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:6px;box-shadow:0 0 6px #3ddc84}#vl_qual .vl-qtq{color:#ff7a1a !important;margin-left:2px !important;font-size:11px !important}#vl_qual .vl-qtie{color:#ffb74d !important}' +
     '#vl_bigb{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.35);border-radius:6px;color:inherit;font-size:13px;font-weight:700;padding:2px 7px;cursor:pointer;opacity:.75;align-self:center;white-space:nowrap}#vl_bigb.on{opacity:1;background:rgba(0,0,0,.5)}' +
@@ -557,7 +557,7 @@
     '#vl_root:not(.vl-pit) .grp[data-g=voice],#vl_root:not(.vl-pit) #vl_go,#vl_root:not(.vl-pit) #vl_unl{display:none !important}' +
     '#vl_root:not(.vl-pit) label:has(#vl_finsay),#vl_root:not(.vl-pit) .lim:has(#vl_finw),#vl_root:not(.vl-pit) .lim:has(#vl_finpos),#vl_root:not(.vl-pit) label:has(#vl_finpos),' +
     '#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_msay),#vl_root:not(.vl-pit) .gap:has(#vl_msay),' +
-    '#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_remon),#vl_root:not(.vl-pit) .gap:has(#vl_remon),#vl_root:not(.vl-pit) .gap:has(#vl_tqsay),' +
+    '#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_remon),#vl_root:not(.vl-pit) .gap:has(#vl_remon),#vl_root:not(.vl-pit) .gap:has(#vl_tqsay),#vl_root:not(.vl-pit) .gap:has(#vl_tqfirst),' +
     '#vl_root:not(.vl-pit) .sub2:has(+ .gap #vl_gl),#vl_root:not(.vl-pit) .gap:has(#vl_gl),#vl_root:not(.vl-pit) .gap:has(#vl_ga),#vl_root:not(.vl-pit) .gap:has(#vl_gbh),#vl_root:not(.vl-pit) .gap:has(#vl_posc),' +
     '#vl_root:not(.vl-pit) label:has(#vl_gcsay),#vl_root:not(.vl-pit) .sub:has(+ .gap #vl_ding),#vl_root:not(.vl-pit) .gap:has(#vl_ding),#vl_root:not(.vl-pit) label:has(#vl_tsay),#vl_root:not(.vl-pit) label:has(#vl_tsayl){display:none !important}' +
     /* one-driver app: options for several drivers are gone; gaps only on the same lap; 접전 seconds automatic */
@@ -871,6 +871,7 @@
     '<div class="lim" id="vl_remat">' + [180, 120, 60, 30, 10].map(function (t) { return '<label><input type="checkbox" data-rt="' + t + '">' + (t >= 60 ? t / 60 + '분' : t + '초') + '</label>'; }).join(' ') + '</div></div>' +
     '<div class="gap"><label><input type="checkbox" id="vl_tqsay">🏆 예선에서 <b>예상 등수</b>도 함께 말하기</label>' +
     '<div class="lim">1위 문구 <input type="text" id="vl_tqword" style="width:140px;background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 6px;font-size:15px"> <span style="color:#999">2위부터 “N등 예상” · 🏁 레이스 종료 때도 “예선 N등 예상” · 안내 선수가 2명 이상이면 이름도</span></div></div>' +
+    '<div class="gap"><label><input type="checkbox" id="vl_tqfirst">🏆 레이스 중 예상 랩이 처음 나와 예선 등수가 바뀌면 한 번 말하기</label><div class="lim"><span style="color:#999">예: “예선 7등 예상” (출발 전 계산은 지난 최고 라운드 기록)</span></div></div>' +
     '<div class="sub" id="vl_gapsec"><span>📏 차이 안내 · Behind · 접전</span></div>' +
     '<div class="sub2">🔊 음성</div>' +
     '<div class="gap"><label><input type="checkbox" id="vl_gl">1위일 때 → 2위와의 차이</label>' +
@@ -1279,7 +1280,7 @@
   function tsrcHint() { $('vl_tsrch').textContent = cfg.trendSrc === 'avg' ? 'Last Lap이 평균 랩보다 빠르면 초록, 느리면 빨강 · 괄호 안에 평균과의 차이 (예 21.200 (+0.140))' : cfg.trendSrc === 'best' ? 'Last Lap을 베스트 랩과의 차이로 — 베스트 보라 · 세션 랩타임 기준 초 이하 초록 · 그 이상 주황, 괄호 안에 차이 (기준·색은 🎨 랩타임 색)' : 'Pace가 빨라지면 초록, 느려지면 빨강 (Pace 칸에 표시)'; }
   $('vl_tsrc').value = cfg.trendSrc === 'avg' || cfg.trendSrc === 'best' ? cfg.trendSrc : 'pace'; tsrcHint(); $('vl_tsrc').onchange = function () { cfg.trendSrc = this.value; save(); tsrcHint(); renderRaceBoard(true); };
   bind('vl_bhdc', 'bhdColor', function () { renderRaceBoard(true); });
-  bind('vl_gcshow', 'gcShow', function () { renderRaceBoard(true); }); bind('vl_gcsay', 'gcSay'); bind('vl_tqsay', 'tqSay');
+  bind('vl_gcshow', 'gcShow', function () { renderRaceBoard(true); }); bind('vl_gcsay', 'gcSay'); bind('vl_tqsay', 'tqSay'); bind('vl_tqfirst', 'tqFirst');
   $('vl_gcmin').value = cfg.gcMin; $('vl_gcmin').onchange = function () { var v = +this.value; if (v >= 0) { cfg.gcMin = v; save(); renderRaceBoard(true); } };
   $('vl_tqword').value = cfg.tqWord || ''; $('vl_tqword').oninput = function () { cfg.tqWord = this.value; save(); };
   $('vl_avgo').value = String(cfg.avgOut === undefined ? 15 : cfg.avgOut); $('vl_avgo').onchange = function () { cfg.avgOut = +this.value; save(); lastGSig = ''; renderRaceBoard(true); };
@@ -3690,19 +3691,21 @@
       var nm = nameOf(d); if (!nm) return;
       var e = get(nm); e.live = true; e.voice = !!match(d); e.name = nm;
       if (!withLive) { if (running) delete e.r[R]; return; }
-      var lt = projLT(d) || (+d.laps > 0 && secs(d.elapsedTime) / +d.laps >= 3 ? ltParse(d.laps + '/' + short(d.elapsedTime)) : null);   /* start-line crossing only (1 lap, 2 s) → waiting */
+      var lt = liveLT(d);
       if (lt && (running || !e.r[R])) { e.r[R] = lt; e.est[R] = true; }
     });
     return Object.keys(by).map(function (k) { return by[k]; });
   }
+  /* this heat's live estimate for one driver: the projection, else laps/time so far — none after a start-line crossing only (1 lap, 2 s) */
+  function liveLT(d) { return projLT(d) || (+d.laps > 0 && secs(d.elapsedTime) / +d.laps >= 3 ? ltParse(d.laps + '/' + short(d.elapsedTime)) : null); }
   /* v3.2.80: drivers whose heat of this round has not run yet → this round = their round before (else the one before that), so an early heat
      is not ranked only against the drivers that have run. Heat sheet when read; otherwise everyone with an earlier round but none in this one. */
   function qualFill(list, R) {
     if (!(R > 1)) return list;
-    list.forEach(function (e) {
-      if (e.r[R] || e.live) return;
-      if (qd.left && !qd.left[nmKey(e.name)]) return;
-      for (var n = R - 1; n >= 1; n--) if (e.r[n]) { e.r[R] = e.r[n]; e.est[R] = true; e.prevEst = n; return; }
+    list.forEach(function (e) {   /* v3.2.83: their best round so far (not just the one before); on track with no estimate yet = the same */
+      if (e.r[R]) return;
+      if (!e.live && qd.left && !qd.left[nmKey(e.name)]) return;
+      var b = bestOf(e, R - 1); if (b.lt) { e.r[R] = b.lt; e.est[R] = true; e.prevEst = b.n; }
     });
     return list;
   }
@@ -4285,16 +4288,17 @@
     if (!qd.busy && Date.now() - qd.at > 60000) qualFetch(cls, R, key);
     if (!qd.ok) { if (box.innerHTML) box.innerHTML = ''; qd.html = ''; qd.pred = {}; qd.tq = ''; return; }
     var mode = cfg.qualMode === 'points' || cfg.qualMode === 'best' ? cfg.qualMode : (qd.hasPts ? 'points' : 'best');   /* auto: the event's own rule */
-    var now = qualRank(qualEntries(sc, R, true), R, mode), before = qualRank(qualEntries(sc, R, false), R, mode), pos0 = {};
+    var now = qualRank(mode === 'points' && R > 1 ? qualFill(qualEntries(sc, R, true), R) : qualEntries(sc, R, true), R, mode), before = qualRank(qualEntries(sc, R, false), R, mode), pos0 = {};
     before.forEach(function (e, i) { pos0[nmKey(e.name)] = i + 1; });
     /* for the 👤 big cards: predicted standing (and change) per driver, predicted TQ */
-    var nowP = mode === 'points' && R > 1 ? qualRank(qualFill(qualEntries(sc, R, true), R), R, mode) : now;   /* voice · big card: heats still to run counted with their round before */
+    var nowP = now;   /* v3.2.83: table, big card and voice all count the heats still to run with their best round */
     qd.pred = {}; qd.tq = nowP[0] && nowP[0].best ? nowP[0].name : '';
     nowP.forEach(function (e, i) { var p0 = pos0[nmKey(e.name)]; qd.pred[nmKey(e.name)] = { rank: e.best ? i + 1 : 0, chg: e.best && p0 ? p0 - (i + 1) : 0 }; });
     var rowCls = function (e) { return e.voice ? ' class="vl-qv"' : e.live ? ' class="vl-ql"' : ''; };
     var nmCell = function (e, tq) { return '<td class="vl-qn">' + (e.live ? '<i class="vl-qd"></i>' : '') + (e.voice ? MK() : '') + (tq ? '🏁 ' : '') + nmH(e.name) + (tq ? ' <small class="vl-qtq">TQ</small>' : '') + '</td>'; };
     var chg = function (e, i) { var p0 = pos0[nmKey(e.name)]; if (!p0 || p0 === i + 1) return '<td class="vl-qc">–</td>'; return p0 > i + 1 ? '<td class="vl-qc vl-qup">▲' + (p0 - i - 1) + '</td>' : '<td class="vl-qc vl-qdn">▼' + (i + 1 - p0) + '</td>'; };
-    var ltCell = function (e, n, bold) { var v = e.r[n]; if (!v) return '<td class="vl-qw">' + (n === R && e.wait ? '대기' : '-') + '</td>'; return '<td' + (e.est[n] ? ' class="vl-qe"' : '') + '>' + (bold ? '<b>' + esc(v.s) + '</b>' : esc(v.s)) + (e.est[n] && bold ? '<small>예상</small>' : '') + '</td>'; };
+    var qeC = function (e, n) { return e.est[n] ? (n === R && e.prevEst ? 'vl-qe2' : 'vl-qe') : ''; };   /* sky = best round so far, green = this heat's estimate */
+    var ltCell = function (e, n, bold) { var v = e.r[n]; if (!v) return '<td class="vl-qw">' + (n === R && e.wait ? '대기' : '-') + '</td>'; var pe = n === R && e.prevEst; return '<td' + (e.est[n] ? ' class="' + qeC(e, n) + '"' : '') + '>' + (bold ? '<b>' + esc(v.s) + '</b>' : esc(v.s)) + (pe ? '<small>지난 최고 R' + e.prevEst + '</small>' : e.est[n] && bold ? '<small>예상</small>' : '') + '</td>'; };
     var rs = []; for (var n = 1; n <= R; n++) rs.push(n);
     var h, sum = '', mine = now.filter(function (e) { return e.voice; });
     /* wide screens: each table shows 10 places, the rest scrolls inside (CSS + fitWidths); the voice driver's row stays pinned at the bottom */
@@ -4313,13 +4317,13 @@
       var rr = now.filter(function (e) { return e.r[R]; }).sort(function (a, b) { return ltCmp(a.r[R], b.r[R]); }).concat(now.filter(function (e) { return !e.r[R]; }));
       var PR = ptsRule();
       var t1 = '<div class="vl-qs"><div class="vl-qsh">이번 라운드 예상 <small>— ' + R + '라운드 · 모든 선수 랩/시간 순 → 포인트</small></div><table class="vl-qt"><tr><th>순위</th><th class="vl-qn">NAME</th><th>랩/시간</th><th>포인트</th></tr>' +
-        rr.map(function (e, i) { var w = !e.r[R]; return '<tr' + rowCls(e) + (w ? ' style="color:#777"' : '') + '><td class="vl-qp">' + (w ? '-' : i + 1) + '</td>' + nmCell(e, false) + ltCell(e, R, false) + '<td class="' + (e.est[R] ? 'vl-qe' : '') + '"><b>' + (w ? '-' : e.pts[R] + '점') + '</b></td></tr>'; }).join('') + '</table></div>';
+        rr.map(function (e, i) { var w = !e.r[R]; return '<tr' + rowCls(e) + (w ? ' style="color:#777"' : '') + '><td class="vl-qp">' + (w ? '-' : i + 1) + '</td>' + nmCell(e, false) + ltCell(e, R, false) + '<td class="' + qeC(e, R) + '"><b>' + (w ? '-' : e.pts[R] + '점') + '</b></td></tr>'; }).join('') + '</table></div>';
       var t2 = '<div class="vl-qs"><div class="vl-qsh">포인트 합계 예상 순위 <small>— 합계 ' + (PR.low ? '적은' : '많은') + ' 순' + (PR.best ? ' · 좋은 ' + PR.best + '라운드만' : '') + ' · 동점이면 최고 랩/시간</small></div><table class="vl-qt"><tr><th>예상</th><th>변동</th><th class="vl-qn">NAME</th>' + rs.map(function (n) { return '<th>R' + n + '</th>'; }).join('') + '<th>합계</th><th>최고 기록</th></tr>' +
         now.map(function (e, i) {
           var has = Object.keys(e.pts).length, tie = has && !e.wait && now.filter(function (x) { return Object.keys(x.pts).length && !x.wait && x.tot === e.tot; });
           var tieTxt = tie && tie.length > 1 ? '<small class="vl-qtie">동점 ' + e.tot + ' → ' + (tie.some(function (x) { return x !== e && tbKey(x) === tbKey(e); }) ? '기록' : '포인트') + ' ' + (tie.indexOf(e) + 1) + '위</small>' : '';
           return '<tr' + rowCls(e) + '><td class="vl-qp">' + (has ? i + 1 : '-') + '</td>' + chg(e, i) + nmCell(e, i === 0 && has) +
-            rs.map(function (n) { return e.pts[n] !== undefined ? '<td class="' + (e.est[n] ? 'vl-qe' : '') + (e.drop && e.drop[n] ? ' vl-qx' : '') + '"' + (e.drop && e.drop[n] ? ' title="합계에 안 들어감 (좋은 ' + qd.bestN + '라운드만)"' : '') + '>' + e.pts[n] + '</td>' : '<td class="vl-qw">' + (n === R ? '대기' : '-') + '</td>'; }).join('') +
+            rs.map(function (n) { return e.pts[n] !== undefined ? '<td class="' + qeC(e, n) + (e.drop && e.drop[n] ? ' vl-qx' : '') + '"' + (e.drop && e.drop[n] ? ' title="합계에 안 들어감 (좋은 ' + qd.bestN + '라운드만)"' : '') + '>' + e.pts[n] + '</td>' : '<td class="vl-qw">' + (n === R ? '대기' : '-') + '</td>'; }).join('') +
             '<td><b>' + (has ? e.tot + (e.wait ? '+' : '') : '-') + '</b></td><td>' + (e.best ? esc(e.best.s) : '-') + tieTxt + '</td></tr>';
         }).join('') + '</table></div>';
       h = '<div class="vl-qpair">' + qscIn(t1, rr.length) + qscIn(t2, now.length) + '</div>';
@@ -4347,7 +4351,7 @@
     var html = '<div class="vl-qbox' + (open ? ' vl-qo' : '') + '"><div class="vl-qh" data-qt="1"><span class="vl-qar">' + (open ? '▾' : '▸') + '</span><b class="vl-qtt">🏆 예선 순위</b><span class="vl-qm vl-qm-' + mode + '">' + (mode === 'points' ? '포인트' : '베스트 랩/시간') + '</span>' +
       '<span class="vl-qi">' + esc(cls) + ' · ' + R + '라운드' + (open ? ' · ' + now.length + '명' : '') + '</span><span class="vl-qb">' + (open ? '숨기기' : '보기') + '</span></div>' +
       (!open && foldRows ? '<table class="vl-qt vl-qfold">' + foldRows + '</table>' : '') +
-      (open ? h + '<div class="vl-qsrc">' + (mode === 'points' ? (function () { var r = ptsRule(); return '포인트 규칙: ' + (r.src === 'event' ? '이 대회(LiveRC Qual Points)' : '기본 — 1라운드 결과가 올라오면 대회 규칙으로 자동 변경') + ' · ' + r.txt + ' · ' + (r.low ? '적은' : '많은') + ' 순' + (r.best ? ' · 좋은 ' + r.best + '/' + (qd.ofN || '?') + '라운드 합산(회색 취소선 = 제외)' : '') + '<br>'; })() + '초록 숫자 = 지금 레이스 기록으로 예상한 값 · 대기 = 이번 라운드 아직 안 뜀(합계 뒤 +)' : '최고 기록 = 모든 예선 라운드 중 가장 좋은 랩/시간 · 지금 뛰는 선수는 예상 기록 반영') + ' · 변동 = 이번 레이스 시작 전과 비교' + (qd.err ? ' · ⚠ ' + esc(qd.err) : '') + '</div>' : '') + '</div>';
+      (open ? h + '<div class="vl-qsrc">' + (mode === 'points' ? (function () { var r = ptsRule(); return '포인트 규칙: ' + (r.src === 'event' ? '이 대회(LiveRC Qual Points)' : '기본 — 1라운드 결과가 올라오면 대회 규칙으로 자동 변경') + ' · ' + r.txt + ' · ' + (r.low ? '적은' : '많은') + ' 순' + (r.best ? ' · 좋은 ' + r.best + '/' + (qd.ofN || '?') + '라운드 합산(회색 취소선 = 제외)' : '') + '<br>'; })() + '초록 숫자 = 지금 레이스 기록으로 예상한 값 · 하늘색 = 이번 라운드를 아직 안 뛴 선수의 지난 최고 라운드 기록 · 대기 = 이번 라운드 아직 안 뜀(합계 뒤 +)' : '최고 기록 = 모든 예선 라운드 중 가장 좋은 랩/시간 · 지금 뛰는 선수는 예상 기록 반영') + ' · 변동 = 이번 레이스 시작 전과 비교' + (qd.err ? ' · ⚠ ' + esc(qd.err) : '') + '</div>' : '') + '</div>';
     if (html !== qd.html) {
       var st = [].map.call(box.querySelectorAll('.vl-qsc'), function (e) { return e.scrollTop; });   /* live updates must not jump the list back to the top */
       qd.html = html; box.innerHTML = html;
@@ -7605,6 +7609,19 @@
       if (qW.length === 1 && (cfg.nameMulti && nVoice < 2)) remMsg += ', ' + qW[0].w;
       else if (qW.length) remMsg += ', ' + qW.map(function (x) { return x.n + ' ' + x.w; }).join(', ');
     }
+    /* 🏆 v3.2.83: the first estimate of this heat moved a voice driver's predicted standing → “예선 7등 예상” once */
+    if (running && cfg.tqSay !== false && cfg.tqFirst !== false && cfg.voiceOn !== false && cfg.raceOn !== false && !prcNow && qualRound(sc) && qd && qd.pred) try {
+      rs.qpf = rs.qpf || {}; var qpRe = false;
+      all.forEach(function (d) {
+        var t = match(d), k = keyOf(d), st = rs.qpf[k]; if (!t || st === 2 || rs.fin[k]) return;
+        var q = qd.pred[nmKey(nameOf(d))];
+        if (!projLT(d)) { if (!liveLT(d)) rs.qpf[k] = { r0: q && q.rank || 0 }; return; }   /* waits for a real projection (not laps so far) */
+        if (!st) { rs.qpf[k] = 2; return; }   /* opened mid-race: nothing to compare with */
+        if (!qpRe) { qpRe = true; try { renderQual(); } catch (e) {} q = qd.pred[nmKey(nameOf(d))]; }
+        rs.qpf[k] = 2;
+        if (q && q.rank > 0 && st.r0 > 0 && q.rank !== st.r0) { var w = qPredWord(d); if (w) say(k + ':qp', ((!cfg.nameMulti || nVoice > 1) ? (t.alias || nameOf(d)) + ', ' : '') + '예선 ' + w, -1, holdFor(k)); }
+      });
+    } catch (e) {}
     if (remMsg) say('rem', remMsg, -1);
     try { teamTick(all, sc, sid, prcNow, over); } catch (e) {}
     if (Date.now() - md.at > 60000 && !md.busy) mainFetch();   /* also during Open Practice: the 🏆 tab shows as soon as the line-up is up */
