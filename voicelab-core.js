@@ -1,6 +1,6 @@
 (function () {
-  var VER0 = 168;   /* = VER below */
-  /* var VER = 168; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 169;   /* = VER below */
+  /* var VER = 169; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -34,7 +34,7 @@
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.84';
+  var VERSION = '3.2.85';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -52,7 +52,7 @@
     gAllPrac: true, gVoice: true, gVoiceBold: true, mainSay: true,
     nameMulti: true, selKeep: true, toneAuto: true, toneVol: 70, voiceMerge: true, voiceLatest: true, sayDelta: false, runSum: true, finOn: true, ovtOn: true, mapOn: true, mapBlue: true, mapDir: {}, lxG2: 'map', fxMove: true, fxPod: true, fxFast: true, fxFastSec: 5, fxFire: true, fxGauge: true, fxFlow: true, fxFinal: true, finSay: true, finWord: '레이스 종료', finPos: true,
     remOn: true, remAt: { 180: false, 120: true, 60: true, 30: true, 10: false }, posChg: true, gapBehind: true, behindSec: 1, autoFit: true, bigView: false, v227: 1,
-    gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqFirst: true, ovWhen: 'end', tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srMerge: {}, carAll: false, carTb: 'car' };
+    gcShow: true, gcSay: true, gcMin: 0.05, tqSay: true, tqFirst: true, ovWhen: 'end', tqWord: 'TQ 예상', v2294: 1, v300: 1, v320: 1, closePct: 21, closeMin: 1, car: '', carD: '', resPer: 'year', resMin: 5, pitPv: 'tbl', selQ: '', resMode: 'ev', srM: 'pt', srN: 5, srMin: 2, srCls: '', srSel: { b: 1, x: {} }, srSelO: true, srMerge: {}, carAll: false, carTb: 'car' };
   var koVoice = null, koVoices = [], femVoices = [];
   var VPRESET = { def: { i: -1, pitch: 1, rate: 1 }, f1: { i: 0, pitch: 1.05, rate: 1 }, f2: { i: 1, pitch: 1.22, rate: 1.03 }, f3: { i: 2, pitch: 0.9, rate: 0.95 } };
   var CFG_KEYS = Object.keys(cfg), CFG_DEF = JSON.parse(JSON.stringify(cfg));
@@ -715,6 +715,8 @@
     '.sr-tg{display:inline-flex;border:1px solid #ff7a1a;border-radius:999px;overflow:hidden;margin-right:10px}.sr-tg button{background:none;border:0;color:#b8c0d0;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}.sr-tg button.on{background:#ff7a1a;color:#111}' +
     '.sr-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}.sr-bar .lab{color:#b8c0d0;font-size:14px;margin-left:8px}.pjc .sr-v{min-width:1.6ch;text-align:center;font-size:15px}' +
     '.sr-mg{background:#1a2135 !important;border:1px solid #2b3550 !important;color:#dfe4ee !important;border-radius:9px !important;padding:5px 8px !important;font-size:14px !important;height:auto !important;width:auto !important;margin:0 0 0 8px !important;font-family:inherit !important}' +
+    '.pjc button[disabled],.sr-pkh button[disabled]{opacity:.45;cursor:default}.sr-pk{padding:10px 12px}.sr-pkh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.sr-pkh h5{margin:0 6px 0 0}.sr-pkh h5 b{color:#ff9e5e}.sr-pkh .fo{margin-left:auto}.sr-pkl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}' +
+    '.sr-pi{display:inline-flex;align-items:center;gap:7px;max-width:100%;background:#141a2c;border:1px solid #3a4460;color:#b8c0d0;border-radius:9px;padding:6px 10px;font-size:14px;cursor:pointer;font-family:inherit;text-align:left}.sr-pi i{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid #6b7690;font-style:normal;font-size:13px;line-height:18px;text-align:center;box-sizing:content-box;color:transparent}.sr-pi.on{border-color:#ff7a1a;color:#fff}.sr-pi.on i{background:#ff7a1a;border-color:#ff7a1a;color:#111;font-weight:800}.sr-pi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sr-pi small{font-size:13px;color:#b8c0d0;white-space:nowrap}' +
     '.rs-from{color:#a8f0b8;font-size:14px;margin:6px 0;line-height:1.5}.rs-from small{display:block;color:#b8c0d0;font-size:13px}.rs-from button{background:none;border:0;padding:0;color:#ff9e5e;font:inherit;text-decoration:underline;cursor:pointer}.rs-xn{margin:6px 0 0;font-size:13px}' +
     '.sr-xev{background:#141a2c;border:1px dashed #3a4460;border-radius:10px;padding:7px 10px;margin:0 0 10px;color:#b8c0d0;font-size:14px}.sr-xev b{color:#ff9e5e}' +
     '#vl_root table.sr-t th,#vl_root table.sr-t td{white-space:nowrap;vertical-align:middle}#vl_root table.sr-t th.sr-ev{white-space:normal;min-width:64px;max-width:96px;line-height:1.25;cursor:pointer}#vl_root table.sr-t th.sr-ev:hover{color:#ff7a1a}' +
@@ -5904,8 +5906,8 @@
     (o.mainRaces || []).forEach(function (r) { if (nmKey(r.name).indexOf(nmKey(x.cls)) !== 0) return; (o.races[r.id] || []).forEach(function (y) { var v = toSec(y.fast), p = pKey(y.name); if (v > 0 && (!out[p] || v < out[p])) out[p] = v; }); });
     return { f: out, miss: miss };
   }
-  function srRank(g, M, again) {
-    var N = +cfg.srN || 5, MIN = +cfg.srMin || 2, D = {}, E = g.evs.length;
+  function srRank(g, M, again, min) {
+    var N = +cfg.srN || 5, MIN = min || +cfg.srMin || 2, D = {}, E = g.evs.length;
     g.evs.forEach(function (x, i) {
       var cnt = x.rows.length;
       x.rows.forEach(function (r) {
@@ -5964,29 +5966,34 @@
     if (M === 'sp') return '<td class="' + w + '"><b>' + c.pos + '등</b><small>' + (c.f ? c.f.toFixed(3) + ' · +' + c.sp.toFixed(2) + '%' : '-') + '</small></td>';
     return '<td class="' + w + '"><b>' + c.pos + '등</b></td>';
   }
+  /* the events picked for 종합 순위: b 1 = all but x, b 0 = only x (a new event follows b) */
+  function srSel() { var v = cfg.srSel; return v && v.x ? v : (cfg.srSel = { b: 1, x: {} }); }
+  function srOn(id) { var v = srSel(); return !!v.b !== !!v.x[id]; }
+  var srCur = '';
   function renderSeries(box, top) {
     var me = myName(), mk = pKey(me), cache = evCacheGet(), mn = +cfg.resMin || 0, M = cfg.srM || 'pt';
-    var RE = resEvs(), per = RE.per;   /* = the events 대회별 shows (its driver · car · search picks are not passed on) — no second filter here */
+    var RE = resEvs(), all = RE.per, per = all.filter(function (e) { return srOn(e.id); }), part = per.length < all.length;   /* = the events 대회별 shows (its driver · car · search picks are not passed on) — no second filter here */
     var G = srGroups(per, cache), C = G.C, again = function () { if (cfg.tab === 'res' && cfg.resMode === 'sr') renderRes(); };
     var ks = Object.keys(C).sort(function (a, b) { return C[b].evs.length - C[a].evs.length || nmSort(C[a].name, C[b].name); });
     var mine = function (g) { return !!(me && g.drv[mk]); };
-    if (!C[cfg.srCls]) cfg.srCls = (ks.filter(function (k) { return mine(C[k]); })[0] || ks[0] || '');
+    srCur = C[cfg.srCls] ? cfg.srCls : (ks.filter(function (k) { return mine(C[k]); })[0] || ks[0] || '');   /* the picked class is kept while its events are off */
+    var cap = function (g) { var m = +cfg.srMin || 2; return part ? Math.max(1, Math.min(m, g.evs.length)) : m; };
     var perN = RPER.filter(function (x) { return x[0] === (cfg.resPer || 'year'); })[0][1];
     var left = '<div class="vl-lxc rs-l"><div class="rs-lh"><h5>클래스<small>' + perN + ' · 대회 ' + per.length + '개</small></h5>' +
-      '<div class="rs-from">📋 대회별 목록 대회 ' + per.length + '개로 계산<small>' + (mn ? '참가 ' + mn + '명 이상 · ' : '') + '연습 제외 · <button data-rmode="ev">대회별에서 바꾸기</button></small></div></div>' +
+      '<div class="rs-from">📋 ' + (part ? '대회별 목록 ' + all.length + '개 중 고른 ' : '대회별 목록 대회 ') + per.length + '개로 계산<small>' + (mn ? '참가 ' + mn + '명 이상 · ' : '') + '연습 제외 · <button data-rmode="ev">대회별에서 바꾸기</button></small></div></div>' +
       ks.map(function (k) {
         var g = C[k], my = '';
-        if (mine(g)) { var R = srRank(g, M === 'sp' ? 'pt' : M), ix = R.ok.map(function (d) { return d.k; }).indexOf(mk), dd = R.ok[ix] || R.out.filter(function (d) { return d.k === mk; })[0]; my = '<em>🏎 ' + esc(me) + ' ' + (ix >= 0 ? '<b class="sr-me">' + (ix + 1) + '등</b>' : '순위 밖') + ' · ' + (dd ? dd.n : 0) + '개 출전</em>'; }
-        return '<div class="rs-e' + (k === cfg.srCls ? ' on' : '') + '" data-srcls="' + esc(k) + '"><b>' + esc(g.name) + '</b><span>대회 ' + g.evs.length + '개 · 선수 ' + g.nd + '명</span>' + my + '</div>';
-      }).join('') + (G.wait ? '<div class="rs-wait">⏳ 대회 결과 읽는 중 · ' + G.wait + '개 남음</div>' : '') + (!ks.length && !G.wait ? '<div class="vl-pnone">이 기간에 결과가 있는 대회가 없어요</div>' : '') + '</div>';
-    var g = C[cfg.srCls], right;
-    if (!g) right = '<div class="vl-pnone">' + (G.wait ? '대회 결과를 읽는 중…' : '클래스가 없어요') + '</div>';
+        if (mine(g)) { var R = srRank(g, M === 'sp' ? 'pt' : M, null, cap(g)), ix = R.ok.map(function (d) { return d.k; }).indexOf(mk), dd = R.ok[ix] || R.out.filter(function (d) { return d.k === mk; })[0]; my = '<em>🏎 ' + esc(me) + ' ' + (ix >= 0 ? '<b class="sr-me">' + (ix + 1) + '등</b>' : '순위 밖') + ' · ' + (dd ? dd.n : 0) + '개 출전</em>'; }
+        return '<div class="rs-e' + (k === srCur ? ' on' : '') + '" data-srcls="' + esc(k) + '"><b>' + esc(g.name) + '</b><span>대회 ' + g.evs.length + '개 · 선수 ' + g.nd + '명</span>' + my + '</div>';
+      }).join('') + (G.wait ? '<div class="rs-wait">⏳ 대회 결과 읽는 중 · ' + G.wait + '개 남음</div>' : '') + (!ks.length && !G.wait ? '<div class="vl-pnone">' + (all.length && !per.length ? '대회를 고르면 클래스가 나와요' : '이 기간에 결과가 있는 대회가 없어요') + '</div>' : '') + '</div>';
+    var g = C[srCur], right;
+    if (!g) right = '<div class="vl-pnone">' + (G.wait ? '대회 결과를 읽는 중…' : all.length && !per.length ? '위에서 대회를 하나 이상 골라 주세요' : '클래스가 없어요') + '</div>';
     else {
-      var R = srRank(g, M, again), N = +cfg.srN || 5, MIN = +cfg.srMin || 2, lead = R.ok[0];
+      var R = srRank(g, M, again, cap(g)), N = +cfg.srN || 5, MIN = cap(g), raw = +cfg.srMin || 2, lead = R.ok[0];
       var kids = Object.keys(cfg.srMerge || {}).filter(function (x) { return srKeyOf(x) === g.k && x !== g.k; });
-      right = '<div class="rs-h"><b>' + esc(g.name) + ' · ' + esc(perN) + ' 종합 순위</b><span>대회 ' + g.evs.length + '개 · 선수 ' + g.nd + '명 · 순위 ' + R.ok.length + '명</span></div>' +
+      right = '<div class="rs-h"><b>' + esc(g.name) + ' · ' + esc(perN) + (part ? ' 고른 대회' : '') + ' 종합 순위</b><span>대회 ' + g.evs.length + '개 · 선수 ' + g.nd + '명 · 순위 ' + R.ok.length + '명</span></div>' +
         '<div class="sr-bar">' + SRM.map(function (x) { return '<button class="rs-p' + (M === x[0] ? ' on' : '') + '" data-srm="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
-        '<span class="lab">최소</span><span class="pjc"><button data-srmin="-1">−</button><b class="sr-v">' + MIN + '</b>개 대회<button data-srmin="1">+</button></span>' +
+        '<span class="lab">최소</span><span class="pjc"><button data-srmin="' + (MIN - 1 - raw) + '"' + (MIN <= 1 ? ' disabled' : '') + '>−</button><b class="sr-v">' + MIN + '</b>개 대회<button data-srmin="1"' + (MIN < raw || (part && MIN >= g.evs.length) ? ' disabled title="고른 대회 수까지만"' : '') + '>+</button></span>' +
         '<select class="sr-mg" data-srmg="1"><option value="">다른 클래스와 합치기 ▾</option>' + ks.filter(function (k) { return k !== g.k; }).map(function (k) { return '<option value="' + esc(k) + '">' + esc(C[k].name) + ' (대회 ' + C[k].evs.length + '개)</option>'; }).join('') + '</select>' +
         kids.map(function (x) { return '<button class="rs-car" data-srun="' + esc(x) + '">합침: ' + esc(g.raw[x] || x) + ' ✕</button>'; }).join('') + '</div>' +
         resXline(RE, 1) +
@@ -6000,22 +6007,30 @@
         ' · 동점 = 우승 수 → 좋은 순위 수 → 최근 대회 · 대회 이름을 누르면 그 대회 결과</div></div>';
     }
     var ol = box.querySelector('.rs-l'), st = ol ? ol.scrollTop : 0;
-    box.innerHTML = top + '<div class="vl-res">' + left + '<div class="rs-r">' + right + '</div></div>';
+    var pk = '';
+    if (all.length) {
+      var iN = me ? all.filter(function (e) { var o = evGet(e.id, cache); return o && srClassRows(o).some(function (c) { return c.rows.some(function (r) { return pKey(r.name) === mk; }); }); }).length : 0, op = cfg.srSelO !== false,
+        mw = me ? all.filter(function (e) { return !evGet(e.id, cache) && !(ev.fail && ev.fail[e.id]); }).length : 0;
+      pk = '<div class="vl-lxc sr-pk"><div class="sr-pkh"><h5>계산할 대회 <b>' + per.length + '</b> / ' + all.length + '개</h5><button class="rs-p" data-srall="1">모두 선택</button><button class="rs-p" data-srall="0">모두 선택 해제</button>' +
+        (mw ? '<button class="rs-p" disabled>🏎 내가 나간 대회만 · 확인 중 ' + mw + '</button>' : iN ? '<button class="rs-p" data-srall="me">🏎 내가 나간 대회만 ' + iN + '</button>' : '') + '<button class="rs-p fo" data-srfo="1">' + (op ? '접기 ▴' : '대회 고르기 ▾') + '</button></div>' +
+        (op ? '<div class="sr-pkl">' + all.map(function (e) { var on = srOn(e.id); return '<button class="sr-pi' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + on + '" data-srpk="' + esc(e.id) + '"><i>✓</i><span>' + esc(e.date.slice(cfg.resPer === 'all' ? 2 : 5, 10).replace(/-/g, '.')) + ' ' + esc(e.name) + '</span><small>' + (e.d || e.n || 0) + '명</small></button>'; }).join('') + '</div>' : '') + '</div>';
+    }
+    box.innerHTML = top + '<div class="vl-res">' + left + '<div class="rs-r">' + pk + right + '</div></div>';
     var nl = box.querySelector('.rs-l'); if (nl) nl.scrollTop = st;
     /* read the period's events in the background, 4 at a time */
-    var todo = per.filter(function (e) { return !evGet(e.id, cache) && !ev.loading[e.id]; }).slice(0, Math.max(0, 4 - Object.keys(ev.loading).filter(function (k) { return /^\d+$/.test(k); }).length));
+    var todo = per.concat(all.filter(function (e) { return per.indexOf(e) < 0; })).filter(function (e) { return !evGet(e.id, cache) && !ev.loading[e.id]; }).slice(0, Math.max(0, 4 - Object.keys(ev.loading).filter(function (k) { return /^\d+$/.test(k); }).length));
     todo.forEach(function (e) { evLoad(e.id, again); });
   }
   function setRmin(v) { v = Math.round(+v); if (!(v >= 0 && v <= 99)) return; cfg.resMin = v; save(); renderRes(); }
   $('vl_res').addEventListener('change', function (e) {
     if (e.target.classList && e.target.classList.contains('rminin')) setRmin(e.target.value);
-    else if (e.target.getAttribute && e.target.getAttribute('data-srmg') && e.target.value) { cfg.srMerge = cfg.srMerge || {}; cfg.srMerge[e.target.value] = cfg.srCls; save(); renderRes(); }
+    else if (e.target.getAttribute && e.target.getAttribute('data-srmg') && e.target.value) { cfg.srMerge = cfg.srMerge || {}; cfg.srMerge[e.target.value] = srCur; save(); renderRes(); }
   });
   $('vl_res').addEventListener('click', function (e) {
     if (mrClick(e, renderRes)) return;
     var a = e.target.closest && e.target.closest('[data-ev]'), c = e.target.closest && e.target.closest('[data-cls]');
     var rp = e.target.closest && e.target.closest('[data-rper]'), rc = e.target.closest && e.target.closest('[data-rcar]'), rm = e.target.closest && e.target.closest('[data-rmin]');
-    var sx = e.target.closest && e.target.closest('[data-rmode],[data-srcls],[data-srm],[data-srmin],[data-srn],[data-srun],[data-srgo]');
+    var sx = e.target.closest && e.target.closest('[data-rmode],[data-srcls],[data-srm],[data-srmin],[data-srn],[data-srun],[data-srgo],[data-srpk],[data-srall],[data-srfo]');
     if (sx) {
       var at = function (k) { return sx.getAttribute(k); };
       if (at('data-rmode') !== null) cfg.resMode = at('data-rmode');
@@ -6023,6 +6038,10 @@
       else if (at('data-srm') !== null) cfg.srM = at('data-srm');
       else if (at('data-srmin') !== null) cfg.srMin = Math.max(1, Math.min(20, (+cfg.srMin || 2) + (+at('data-srmin'))));
       else if (at('data-srn') !== null) cfg.srN = Math.max(1, Math.min(30, (+cfg.srN || 5) + (+at('data-srn'))));
+      else if (at('data-srpk') !== null) { var v = srSel(), id = at('data-srpk'); if (v.x[id]) delete v.x[id]; else v.x[id] = 1; }
+      else if (at('data-srfo') !== null) cfg.srSelO = cfg.srSelO === false;
+      else if (at('data-srall') === 'me') { var mx = {}, k0 = pKey(myName()), cc = evCacheGet(); resEvs().per.forEach(function (e) { var o = evGet(e.id, cc); if (o && srClassRows(o).some(function (c) { return c.rows.some(function (r) { return pKey(r.name) === k0; }); })) mx[e.id] = 1; }); cfg.srSel = { b: 0, x: mx }; }
+      else if (at('data-srall') !== null) cfg.srSel = { b: +at('data-srall'), x: {} };
       else if (at('data-srun') !== null) { delete (cfg.srMerge || {})[at('data-srun')]; }
       else if (at('data-srgo') !== null) { cfg.resMode = 'ev'; ev.picked = true; ev.sel = at('data-ev'); ev.cls = at('data-evc') || ''; ev.jump = true; }
       save(); renderRes(); return;
