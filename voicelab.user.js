@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         보이스랩 - LiveRC 음성 랩타임
 // @namespace    voicelab
-// @version      3.2.87
+// @version      3.2.88
 // @description  LiveRC 라이브 스코어링에서 선택한 선수의 랩타임을 음성으로 안내 (모든 LiveRC 트랙)
 // @match        https://*.liverc.com/*
 // @match        http://*.liverc.com/*
@@ -20,8 +20,8 @@
 // ==/UserScript==
 window.__vlAuto = true;
 (function () {
-  var VER0 = 171;   /* = VER below */
-  /* var VER = 171; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
+  var VER0 = 172;   /* = VER below */
+  /* var VER = 172; — VoiceLab Windows app 2.27–2.29 reads the core version from this line: keep it equal to VER0 */
   if (window.__voiceLap && !((+window.__voiceLap.ver || 0) < VER0)) { window.__voiceLap.toggle(); return; }   /* same or newer copy running: a bookmark click toggles it */
   /* Tampermonkey on Chrome MV3 may run us in an isolated world: read LiveRC data through the real page window */
   var W = (typeof unsafeWindow !== 'undefined' && unsafeWindow) || window;
@@ -55,7 +55,7 @@ window.__vlAuto = true;
   if (!document.body) return;
   var tMed = { el: null, url: {}, busy: {}, last: 0, err: '' };
   var VER = VER0;   /* bump when the panel changes */
-  var VERSION = '3.2.87';
+  var VERSION = '3.2.88';
   /* the ten alert tones (names here, sounds in TONES below) */
   var TONE_NAMES = ['부드러운 띵', '낮은 퐁', '짧은 톡', '나무 똑', '맑은 핑', '띵동', '마림바', '물방울', '낮은 종'];
   function toneOpts() { return TONE_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join(''); }
@@ -745,7 +745,7 @@ window.__vlAuto = true;
     'table.sr-t th.sr-ev b{display:block;color:#fff;font-size:14px}table.sr-t th.sr-ev small{display:block;color:#9aa4b8;font-size:12px;font-weight:500}table.sr-t th.sr-ev i{display:block;font-style:normal;color:#7d8698;font-size:12px}' +
     'table.sr-t td.sr-sc b{color:#3ddc84;font-size:17px}table.sr-t td.sr-sc small{display:block;color:#9aa4b8;font-size:12px}table.sr-t th.sr-sc .sr-n{margin-top:4px}table.sr-t th.sr-sc .sr-n small{color:#b8c0d0;font-weight:600;padding-left:4px}.sr-hs{display:block;color:#9aa4b8;font-size:12px;font-weight:500}' +
     '#vl_root table.sr-t td.u b{color:#fff}#vl_root table.sr-t td.u small{color:#3ddc84;font-weight:800;font-size:13px}#vl_root table.sr-t td.sr-w b{color:#ffd54a}#vl_root table.sr-t td.x.sr-w b{color:#7d8698}table.sr-t td.na{color:#4a5266}.sr-wn{color:#ffd54a}table.sr-t tr.sr-o td{color:#8b93a6}table.sr-t tr.sr-sep td{color:#9aa4b8;font-size:13px;text-align:left !important;background:#0e1322}' +
-    '.tp-o{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.tp-o>span{display:inline-flex;align-items:center;gap:6px;color:#b8c0d0;font-size:14px}.tp-y{font-size:16px}.tp-r{display:flex;gap:6px;align-items:stretch;max-width:760px}.tp-r .sr-pi{min-width:0;flex:1}.tp-sg{display:inline-flex;flex:none}.tp-sg .rs-p:first-child{border-radius:9px 0 0 9px}.tp-sg .rs-p+.rs-p{border-radius:0 9px 9px 0;border-left:0}#vl_root.vl-pit .tp-r u.no{display:none}#vl_root.vl-pit .tp-r{flex-wrap:wrap;margin-bottom:5px}#vl_root.vl-pit .tp-r .sr-pi{flex:1 1 100%}#vl_root.vl-pit .tp-r .tp-sg,#vl_root.vl-pit .tp-r select{flex:1 1 100%;width:100% !important}#vl_root.vl-pit .tp-r .tp-sg .rs-p{flex:1;padding:8px}.pit-tg .sr-tg button{flex:1 1 auto;padding:7px 4px;white-space:nowrap}.tp-o.cl{gap:8px}.tp-o.cl .tx{color:#dfe4ee;font-size:14px}table.tp-t th:nth-child(2),table.tp-t td:nth-child(2){position:sticky;left:0;background:#141a2b;z-index:1}.tp-r select{flex:none;width:200px !important;height:auto !important;margin:0 !important;background:#1a2135 !important;border:1px solid #3a4460 !important;border-radius:9px !important;color:#dfe4ee !important;font-size:14px !important;padding:5px 6px !important;font-family:inherit !important}.tp-l .sr-pkl,.tp-l .sr-pkf{max-width:760px}' +
+    '.tp-mg{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.tp-mg .sr-mg{margin:0 !important;max-width:100%}#vl_root.vl-pit .tp-mg{margin:8px 0}#vl_root.vl-pit .tp-mg .sr-mg{width:100% !important;padding:8px !important}.tp-mg .rs-car{white-space:normal;text-align:left;overflow-wrap:anywhere}.tp-o{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.tp-o>span{display:inline-flex;align-items:center;gap:6px;color:#b8c0d0;font-size:14px}.tp-y{font-size:16px}.tp-r{display:flex;gap:6px;align-items:stretch;max-width:760px}.tp-r .sr-pi{min-width:0;flex:1}.tp-sg{display:inline-flex;flex:none}.tp-sg .rs-p:first-child{border-radius:9px 0 0 9px}.tp-sg .rs-p+.rs-p{border-radius:0 9px 9px 0;border-left:0}#vl_root.vl-pit .tp-r u.no{display:none}#vl_root.vl-pit .tp-r{flex-wrap:wrap;margin-bottom:5px}#vl_root.vl-pit .tp-r .sr-pi{flex:1 1 100%}#vl_root.vl-pit .tp-r .tp-sg,#vl_root.vl-pit .tp-r select{flex:1 1 100%;width:100% !important}#vl_root.vl-pit .tp-r .tp-sg .rs-p{flex:1;padding:8px}.pit-tg .sr-tg button{flex:1 1 auto;padding:7px 4px;white-space:nowrap}.tp-o.cl{gap:8px}.tp-o.cl .tx{color:#dfe4ee;font-size:14px}table.tp-t th:nth-child(2),table.tp-t td:nth-child(2){position:sticky;left:0;background:#141a2b;z-index:1}.tp-r select{flex:none;width:200px !important;height:auto !important;margin:0 !important;background:#1a2135 !important;border:1px solid #3a4460 !important;border-radius:9px !important;color:#dfe4ee !important;font-size:14px !important;padding:5px 6px !important;font-family:inherit !important}.tp-l .sr-pkl,.tp-l .sr-pkf{max-width:760px}' +
     'table.tp-t .tp-tot b{color:#3ddc84;font-size:19px}table.tp-t .tp-tot small{display:block;color:#ffd54a;font-size:12px;font-weight:700}table.tp-t .tp-up{color:#ff6b6b;font-weight:800}table.tp-t .tp-dn{color:#6aa9ff;font-weight:800}table.tp-t .tp-new{color:#ffd54a;font-weight:800;font-size:13px}#vl_root table.tp-t td.tp-tq small i{font-style:normal;color:#7fd4ff}#vl_root table.tp-t td.x b{color:#8b93a6}#vl_root table.tp-t td.x small{color:#8b93a6;text-decoration:line-through}table.tp-t td.po{color:#b8c0d0;font-size:13px}table.tp-t th.sr-ev em{display:block;font-style:normal;color:#7fd4ff;font-size:12px}table.tp-t tr.tp-g td{border-top:2px solid #3a4460}.tp-ru{margin:0;padding:0 0 0 20px}' +
     '.rs-min{white-space:nowrap}.sr-lg{color:#b8c0d0;font-size:13px;margin-top:8px;line-height:1.6}.rs-e em b.sr-me{display:inline;color:#ff7a1a}';
 
@@ -6124,17 +6124,26 @@ window.__vlAuto = true;
     tpYr = ys.indexOf(+cfg.tpY) >= 0 ? +cfg.tpY : ys[ys.length - 1] || +todayS().slice(0, 4);   /* nothing picked: the latest year with events */
     var yi = ys.indexOf(tpYr), all = tpEvs(tpYr), G = srGroups(all, cache), C = G.C;
     var ks = Object.keys(C).sort(function (a, b) { return C[b].evs.length - C[a].evs.length || C[b].nd - C[a].nd || nmSort(C[a].name, C[b].name); });
-    tpCur = C[cfg.tpCls] ? cfg.tpCls : (ks.filter(function (k) { return me && C[k].drv[mk]; })[0] || ks[0] || '');
+    tpCur = C[srKeyOf(cfg.tpCls || '')] ? srKeyOf(cfg.tpCls) : (ks.filter(function (k) { return me && C[k].drv[mk]; })[0] || ks[0] || '');
     var top = (pit ? pitTog('tp') : '') + '<div class="rs-top">' + (pit ? '' : tog) + '<span class="pjc tp-y"><button data-tp="y" data-v="' + (ys[yi - 1] || '') + '"' + (ys[yi - 1] ? '' : ' disabled') + ' aria-label="이전 해">‹</button><b class="sr-v">' + tpYr + '년</b><button data-tp="y" data-v="' + (ys[yi + 1] || '') + '"' + (ys[yi + 1] ? '' : ' disabled') + ' aria-label="다음 해">›</button></span><span class="lab sp">선수</span><button class="rs-who" data-dpk="1">' + (me ? '<span class="vl-mk">🏎</span>' + esc(me) : '선수 고르기') + ' ▾</button></div>';
     var S = tpSet(), E = [], g = C[tpCur];
     all.slice().reverse().forEach(function (e) {
       if (S.x[e.id]) return; var o = evGet(e.id, cache); if (!o) return;
-      var R = srClassRows(o), own = R.filter(function (c) { return srKeyOf(c.cls) === tpCur; })[0], alt = S.p[e.id] && R.filter(function (c) { return srKeyOf(c.cls) === (S.p[e.id] === '1' ? tpCur : S.p[e.id]); })[0];
+      var R = srClassRows(o), own = R.filter(function (c) { return srKeyOf(c.cls) === tpCur; })[0], alt = S.p[e.id] && R.filter(function (c) { return srKeyOf(c.cls) === (S.p[e.id] === '1' ? tpCur : srKeyOf(S.p[e.id])); })[0];
       if (alt) E.push({ e: e, o: o, cls: alt.cls, rows: alt.rows, po: 1 }); else if (own) E.push({ e: e, o: o, cls: own.cls, rows: own.rows });
     });
     var mn = '<div class="rs-min">참가 <span class="pjc"><button data-tp="min" data-v="-1">−</button><b class="sr-v">' + (+cfg.tpMin || 0) + '</b>명<button data-tp="min" data-v="1">+</button></span> 이상 대회</div>', wait = G.wait ? '<div class="rs-wait">⏳ 대회 결과 읽는 중 · ' + G.wait + '개 남음</div>' : '';
     var left = '<div class="vl-lxc rs-l"><div class="rs-lh"><h5>클래스<small>' + tpYr + '년 · 대회 ' + all.length + '개</small></h5></div>' + (pit ? (ks.length ? '<select class="sr-pc" data-tpcl="1">' + ks.map(function (k) { return '<option value="' + esc(k) + '"' + (k === tpCur ? ' selected' : '') + '>' + esc(C[k].name) + ' (대회 ' + C[k].evs.length + '개)</option>'; }).join('') + '</select>' : '') + mn :
       mn + ks.map(function (k) { return '<div class="rs-e' + (k === tpCur ? ' on' : '') + '" data-tp="cls" data-v="' + esc(k) + '"><b>' + esc(C[k].name) + '</b><span>대회 ' + C[k].evs.length + '개 · 선수 ' + C[k].nd + '명</span></div>'; }).join('')) + wait + '</div>';
+    /* same class under another name: one shared setting with 종합 순위 (cfg.srMerge); a class that ran in the same event is marked */
+    var mg = '';
+    if (g) {
+      var kids = Object.keys(cfg.srMerge || {}).filter(function (x) { return x !== tpCur && srKeyOf(x) === tpCur; }), ids = {}; g.evs.forEach(function (x) { ids[x.e.id] = 1; });
+      var rest = ks.filter(function (k) { return k !== tpCur; }).map(function (k) { return { k: k, n: C[k].evs.filter(function (x) { return ids[x.e.id]; }).length }; }).sort(function (a, b) { return !!a.n - !!b.n; });
+      mg = (rest.length || kids.length ? '<div class="tp-mg">' : '') + (rest.length ? '<select class="sr-mg" data-tpmg="1"><option value="">다른 클래스와 합치기 ▾</option>' + rest.map(function (q) { return '<option value="' + esc(q.k) + '">' + esc(C[q.k].name) + ' (대회 ' + C[q.k].evs.length + '개' + (q.n ? ' · 같은 대회에 둘 다 있음' : '') + ')</option>'; }).join('') + '</select>' : '') +
+        kids.map(function (x) { return '<button class="rs-car" data-srun="' + esc(x) + '" title="합치기 풀기">합침: ' + esc(g.raw[x] || x) + ' ✕</button>'; }).join('') + (rest.length || kids.length ? '</div>' : '');
+    }
+    if (pit && mg) left = left.replace(mn, mg + mn);
     var right;
     if (!g) right = '<div class="vl-pnone">' + (G.wait ? '대회 결과를 읽는 중…' : '참가 ' + (+cfg.tpMin || 0) + '명 이상인 대회가 없어요. 인원을 줄여 보세요') + '</div>';
     else {
@@ -6155,7 +6164,7 @@ window.__vlAuto = true;
           E.map(function (x, i) { var c = d.res[i]; return !c ? '<td class="na">-</td>' : c.po ? '<td class="po">참가</td>' : '<td class="' + (d.used[i] ? 'u' : 'x') + (c.pos === 1 ? ' sr-w' : '') + (c.tq ? ' tp-tq' : '') + '"><b>' + c.pos + '등</b><small>' + c.pts + (c.tq ? ' <i>TQ</i>' : '') + '</small></td>'; }).join('') + '</tr>';
       };
       var T = tpAll ? L : L.filter(function (d, i) { return i < 20 || d.rk <= 20; }), mine = me && T.every(function (d) { return d.k !== mk; }) ? L.filter(function (d) { return d.k === mk; })[0] : null, nc = 6 + E.length + (pv.length ? 1 : 0);
-      right = '<div class="rs-h"><b>' + tpYr + ' ' + esc(g.name) + ' TOP 20</b><span>득점 대회 ' + sc.length + '개 · 선수 ' + L.length + '명</span></div>' + opt +
+      right = '<div class="rs-h"><b>' + tpYr + ' ' + esc(g.name) + ' TOP 20</b><span>득점 대회 ' + sc.length + '개 · 선수 ' + L.length + '명</span></div>' + (pit ? '' : mg) + opt +
         '<div class="vl-lxc"><div class="px-sw"><table class="vl-lt rs-t rs-m sr-t tp-t"><thead>' + th + '</thead><tbody>' + T.map(row).join('') + (mine ? '<tr class="sr-sep"><td colspan="' + nc + '">고른 선수</td></tr>' + row(mine) : '') + '</tbody></table></div>' +
         (L.length > 20 ? '<div class="sr-pkb"><button class="rs-p" data-tp="more">' + (tpAll ? '20등까지만 보기 ▴' : '전체 ' + L.length + '명 보기 ▾') + '</button></div>' : '') +
         '<div class="sr-lg">득점 = 1등부터 ' + TPP.join(' · ') + ', 11등부터 0점' + (N ? ' · 좋은 ' + N + '개만 합산' : ' · 전부 합산') + (cfg.tpAtt !== false ? ' · 참가한 대회마다 +1' : '') + (cfg.tpTq !== false ? ' · 예선 1등(TQ) +1' : '') + (pv.length ? ' · 변동 = 마지막 대회 전과 비교' : '') + '<br>동점 = ' + (cfg.tpTie === false ? '공동 순위' : '① 우승 → 2등 → 3등 횟수 ② ' + (N ? '합산에서 빠진 대회 중 높은 득점(' + (N + 1) + '번째부터)' : '빠진 대회 득점(좋은 대회만 합산할 때)') + ' ③ 마지막 대회 등수, 같으면 그 앞 대회 · 다 같으면 공동 순위') + ' · 대회 이름을 누르면 그 대회 결과</div></div>';
@@ -6179,7 +6188,8 @@ window.__vlAuto = true;
   }
   function setRmin(v) { v = Math.round(+v); if (!(v >= 0 && v <= 99)) return; cfg.resMin = v; save(); renderRes(); }
   $('vl_res').addEventListener('change', function (e) {
-    if (e.target.getAttribute && e.target.getAttribute('data-tpcl')) { cfg.tpCls = e.target.value; save(); renderRes(); }
+    if (e.target.getAttribute && e.target.getAttribute('data-tpmg')) { if (e.target.value) { cfg.srMerge = cfg.srMerge || {}; cfg.srMerge[e.target.value] = tpCur; save(); renderRes(); } }
+    else if (e.target.getAttribute && e.target.getAttribute('data-tpcl')) { cfg.tpCls = e.target.value; save(); renderRes(); }
     else if (e.target.getAttribute && e.target.getAttribute('data-tpad')) { tpSet().p[e.target.getAttribute('data-tpad')] = e.target.value; if (!e.target.value) delete tpSet().p[e.target.getAttribute('data-tpad')]; save(); renderRes(); }
     else if (e.target.classList && e.target.classList.contains('rminin')) setRmin(e.target.value);
     else if (e.target.getAttribute && e.target.getAttribute('data-srcl')) { cfg.srCls = e.target.value; save(); renderRes(); }
